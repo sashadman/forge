@@ -13,6 +13,8 @@ import SiteNavbar from '@/components/layout/SiteNavbar'
 import ThemedPublicPage from '@/components/theme/ThemedPublicPage'
 import ThemedPublicSection from '@/components/theme/ThemedPublicSection'
 import { siteConfig } from '@/config/site'
+import { READINESS_SIGN_IN, ROUTES } from '@/lib/role-flow'
+import { createClient } from '@/lib/supabase/server'
 
 export const metadata: Metadata = {
   title: `Career Seeker — ${siteConfig.name}`,
@@ -33,7 +35,8 @@ const seekerMissions = [
     title: 'Build readiness',
     description:
       'Strengthen your application readiness before applying to real jobs or apprenticeships.',
-    href: '/dashboard/readiness',
+    href: ROUTES.seekerReadiness,
+    signedOutHref: READINESS_SIGN_IN,
     icon: Trophy,
     level: 'Level 2',
   },
@@ -71,7 +74,11 @@ const seekerMissions = [
   },
 ]
 
-export default function CareerSeekerPage() {
+export default async function CareerSeekerPage() {
+  const {
+    data: { user },
+  } = await createClient().auth.getUser()
+
   return (
     <ThemedPublicPage>
       <SiteNavbar />
@@ -135,7 +142,7 @@ export default function CareerSeekerPage() {
                 return (
                   <Link
                     key={mission.title}
-                    href={mission.href}
+                    href={user ? mission.href : mission.signedOutHref ?? mission.href}
                     className="group card card-hover p-6"
                   >
                     <div className="flex items-start justify-between gap-4">

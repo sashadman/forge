@@ -36,7 +36,14 @@ async function checkJobsRedirect() {
 
 async function checkReadinessRedirect() {
   const html = await getHtml('/career-seeker')
-  assert.match(html, /href="\/dashboard\/readiness"/)
+  const mission = html
+    .match(/<a\b[^>]*>[\s\S]*?<\/a>/gi)
+    ?.find(link => link.includes('Build readiness'))
+  assert.ok(mission, 'Missing Build readiness card')
+  assert.match(mission, /href="\/auth\/sign-in\?next=\/dashboard\/readiness"/)
+  const signInHtml = await getHtml('/auth/sign-in?next=/dashboard/readiness')
+  assert.match(signInHtml, /Sign in to your account/)
+
   const response = await fetch(new URL('/dashboard/readiness', site), { redirect: 'manual' })
   assert.equal(response.status, 307, 'Signed-out visitors should be sent to sign in')
   const location = response.headers.get('location')

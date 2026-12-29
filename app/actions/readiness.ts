@@ -3,6 +3,7 @@
 import { randomUUID } from 'crypto'
 import { revalidatePath } from 'next/cache'
 import { redirect } from 'next/navigation'
+import { READINESS_SIGN_IN, ROUTES } from '@/lib/role-flow'
 import { createClient } from '@/lib/supabase/server'
 import type {
   ReadinessItemStatus,
@@ -47,7 +48,7 @@ async function getAuthenticatedUserId() {
   } = await supabase.auth.getUser()
 
   if (!user) {
-    redirect('/auth/sign-in?next=/dashboard/readiness')
+    redirect(READINESS_SIGN_IN)
   }
 
   return user.id
@@ -55,7 +56,7 @@ async function getAuthenticatedUserId() {
 
 function revalidateReadinessViews() {
   revalidatePath('/dashboard')
-  revalidatePath('/dashboard/readiness')
+  revalidatePath(ROUTES.seekerReadiness)
 }
 
 async function getCurrentReadinessItem({

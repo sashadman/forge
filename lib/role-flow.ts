@@ -20,6 +20,7 @@ export const ROUTES = {
 
   careerSeeker: '/career-seeker',
   seekerDashboard: '/dashboard',
+  seekerReadiness: '/dashboard/readiness',
 
   providerClaim: '/training-providers/claim',
   providerDashboard: '/training-providers/dashboard',
@@ -37,6 +38,8 @@ export const ROUTES = {
   signUp: '/auth/sign-up',
   authRedirect: '/auth/redirect',
 } as const
+
+export const READINESS_SIGN_IN = `${ROUTES.signIn}?next=${ROUTES.seekerReadiness}`
 
 const SAFE_INTERNAL_PATH_PATTERN = /^\/(?!\/)/
 

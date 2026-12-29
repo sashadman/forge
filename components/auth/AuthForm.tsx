@@ -2,7 +2,6 @@
 
 import { siteConfig } from '@/config/site'
 import { FormEvent, type ReactNode, useState } from 'react'
-import { useRouter } from 'next/navigation'
 import Image from 'next/image'
 import Link from 'next/link'
 import {
@@ -26,7 +25,6 @@ type AuthFormProps = {
 }
 
 export default function AuthForm({ mode }: AuthFormProps) {
-  const router = useRouter()
   const supabase = createClient()
 
   const [fullName, setFullName] = useState('')
@@ -97,7 +95,6 @@ export default function AuthForm({ mode }: AuthFormProps) {
       }
 
       const next = new URLSearchParams(window.location.search).get('next')
-      router.refresh()
       window.location.href = next?.startsWith('/dashboard/')
         ? `/auth/redirect?next=${encodeURIComponent(next)}`
         : '/auth/redirect'
