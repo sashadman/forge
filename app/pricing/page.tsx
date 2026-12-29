@@ -5,31 +5,34 @@ import SiteNavbar from '@/components/layout/SiteNavbar'
 import PricingCards from '@/components/pricing/PricingCards'
 import ThemedPublicPage from '@/components/theme/ThemedPublicPage'
 import ThemedPublicSection from '@/components/theme/ThemedPublicSection'
+import { partnerFeesWaived } from '@/lib/billing/plans'
 import { siteConfig } from '@/config/site'
 
 export const metadata: Metadata = {
   title: `Pricing — ${siteConfig.name}`,
   description:
-    'Pricing for employers, training providers, and workforce partners using Ara Skills.',
+    partnerFeesWaived
+      ? 'Employers and training providers can join Ara Skills as early partners for free. No credit card required.'
+      : 'Pricing for employers, training providers, and workforce partners using Ara Skills.',
 }
 
 const pricingPrinciples = [
   {
     title: 'Free for career seekers',
     description:
-      'Career seekers should be able to explore pathways, save programs, and apply without a paywall.',
+      'Explore trades, save training programs, and apply for jobs for free.',
     icon: ShieldCheck,
   },
   {
-    title: 'Paid employer tools',
+    title: partnerFeesWaived ? 'Employers · $0/month' : 'Employer tools',
     description:
-      'Employers pay for reviewed opportunities, applicant workflows, and stronger hiring visibility.',
+      'Create a profile, submit jobs and apprenticeships for review, and manage applications.',
     icon: Building2,
   },
   {
-    title: 'Provider visibility and accuracy',
+    title: partnerFeesWaived ? 'Training providers · $0/month' : 'Provider tools',
     description:
-      'Training providers pay for enhanced profiles, program updates, inquiry tracking, and analytics.',
+      'Claim your organization, submit programs for review, and keep listings up to date.',
     icon: GraduationCap,
   },
 ]
@@ -47,13 +50,15 @@ export default function PricingPage() {
             <p className="eyebrow-dark">Pricing</p>
 
             <h1 className="page-title-dark mt-6">
-              Simple plans for organizations building skilled-trades pathways.
+              {partnerFeesWaived
+                ? 'Join Ara Skills free as an early partner.'
+                : 'Plans for employers and training providers.'}
             </h1>
 
             <p className="lead-text-dark mt-6 max-w-3xl">
-              Career seekers use {siteConfig.name} for free. Employers, training
-              providers, and workforce partners pay for visibility, workflow tools,
-              verified data, and stronger hiring or training pipelines.
+              {partnerFeesWaived
+                ? 'We’re waiving fees for employers and training providers while we grow the directory and reach more career seekers. No credit card required. You’ll only pay if you choose a paid plan later.'
+                : 'Career seekers use Ara Skills for free. Employers and training providers can choose a plan below.'}
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
@@ -95,11 +100,13 @@ export default function PricingPage() {
         </div>
       </section>
 
-      <ThemedPublicSection className="section-padding">
-        <div className="section-shell">
-          <PricingCards />
-        </div>
-      </ThemedPublicSection>
+      {!partnerFeesWaived && (
+        <ThemedPublicSection className="section-padding">
+          <div className="section-shell">
+            <PricingCards />
+          </div>
+        </ThemedPublicSection>
+      )}
     </ThemedPublicPage>
   )
 }

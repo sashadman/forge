@@ -2,9 +2,8 @@ import type { Metadata } from 'next'
 import { GraduationCap } from 'lucide-react'
 import SiteNavbar from '@/components/layout/SiteNavbar'
 import NextStepPanel from '@/components/ui/NextStepPanel'
-import ProgramsExplorer, {
-  type Program,
-} from '@/components/programs/ProgramsExplorer'
+import ProgramsExplorer from '@/components/programs/ProgramsExplorer'
+import { getPublicPrograms, PAGE_SIZE } from '@/lib/training-data/public-programs'
 import { createClient } from '@/lib/supabase/server'
 import { siteConfig } from '@/config/site'
 import BackLink from '@/components/ui/BackLink'
@@ -17,51 +16,12 @@ export const metadata: Metadata = {
     'Search training programs, apprenticeships, community college pathways, workforce programs, and public-source listings by location, category, and verified status.',
 }
 
-type RpcSupabase = {
-  rpc: (
-    fn: string,
-    args: Record<string, unknown>
-  ) => Promise<{
-    data: DirectoryProgramRecord[] | null
-    error: unknown
-  }>
-}
-
-type DirectoryProgramRecord = {
-  directory_id: string
-  record_kind: 'program' | 'candidate'
-  program_id: string | null
-  candidate_id: string | null
-  slug: string | null
-  name: string
-  provider_name: string
-  program_type: string
-  trade_slug: string
-  location: string
-  state: string
-  duration: string | null
-  cost: string | null
-  description: string
-  website_url: string | null
-  source_url: string | null
-  review_status: string
-  data_origin: string | null
-  source_candidate_id: string | null
-  provider_profile_id: string | null
-  published_at: string | null
-  updated_at: string | null
-  verification_rank: number
-  total_count: number
-}
-
 type ProgramsPageProps = {
-  searchParams?: {
-    q?: string
-    page?: string
-    programType?: string
-    state?: string
-    verified?: string
-  }
+  searchParams?: Record<string, string | string[] | undefined>
+}
+
+function param(value: string | string[] | undefined) {
+  return typeof value === 'string' ? value.trim() : ''
 }
 
 const PROGRAM_TYPES = [
@@ -73,81 +33,29 @@ const PROGRAM_TYPES = [
   'employer_training',
 ] as const
 
-function cleanSearchQuery(value: string) {
-  return value.replace(/[,%]/g, ' ').trim()
-}
-
-function getSafeProgramType(value: string) {
-  return PROGRAM_TYPES.includes(value as (typeof PROGRAM_TYPES)[number])
-    ? value
-    : 'all'
-}
-
-function normalizeDirectoryProgram(program: DirectoryProgramRecord): Program {
-  return {
-    directory_id: program.directory_id,
-    record_kind: program.record_kind,
-    program_id: program.program_id,
-    candidate_id: program.candidate_id,
-    slug: program.slug,
-    name: program.name,
-    provider_name: program.provider_name,
-    program_type: program.program_type,
-    trade_slug: program.trade_slug,
-    location: program.location,
-    state: program.state,
-    duration: program.duration,
-    cost: program.cost,
-    description: program.description,
-    website_url: program.website_url,
-    source_url: program.source_url,
-    review_status: program.review_status,
-    data_origin: program.data_origin,
-    source_candidate_id: program.source_candidate_id,
-    provider_profile_id: program.provider_profile_id,
-    published_at: program.published_at,
-    updated_at: program.updated_at,
-    verification_rank: program.verification_rank,
-  }
-}
-
 export default async function ProgramsPage({ searchParams }: ProgramsPageProps) {
   const supabase = createClient()
-  const rpcSupabase = supabase as unknown as RpcSupabase
-
-  const searchQuery = cleanSearchQuery(searchParams?.q?.trim() ?? '')
-  const selectedProgramType = getSafeProgramType(
-    searchParams?.programType ?? 'all'
-  )
-  const selectedState = searchParams?.state ?? 'all'
-  const selectedVerifiedOnly = searchParams?.verified === 'true'
-  const selectedVerification = selectedVerifiedOnly ? 'admin_reviewed' : 'all'
-
-  const parsedPage = Number(searchParams?.page ?? '1')
-  const pageSize = 50
+  const searchQuery = param(searchParams?.q).slice(0, 120)
+  const selectedProgramType =
+    PROGRAM_TYPES.find(type => type === param(searchParams?.programType)) ?? 'all'
+  const selectedState = param(searchParams?.state) || 'all'
+  const selectedVerifiedOnly = param(searchParams?.verified) !== 'false'
+  const parsedPage = Number(param(searchParams?.page))
   const currentPage =
-    Number.isFinite(parsedPage) && parsedPage > 0 ? parsedPage : 1
+    Number.isSafeInteger(parsedPage) && parsedPage > 0 && parsedPage <= 100000
+      ? parsedPage
+      : 1
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  const { data: directoryData, error: directoryError } =
-    await rpcSupabase.rpc('search_public_training_programs', {
-      search_text: searchQuery,
-      program_type_filter: selectedProgramType,
-      state_filter: selectedState,
-      verification_filter: selectedVerification,
-      page_number: currentPage,
-      page_size: pageSize,
-    })
-
-  if (directoryError) {
-    console.error('Failed to load training program directory:', directoryError)
-  }
-
-  const normalizedPrograms = (directoryData ?? []).map(normalizeDirectoryProgram)
-  const totalPrograms = directoryData?.[0]?.total_count ?? 0
+  const [{ data: { user } }, directory] = await Promise.all([
+    supabase.auth.getUser(),
+    getPublicPrograms(supabase, {
+      q: searchQuery,
+      programType: selectedProgramType,
+      state: selectedState,
+      verifiedOnly: selectedVerifiedOnly,
+      page: currentPage,
+    }),
+  ])
 
   let savedProgramIds: string[] = []
 
@@ -175,25 +83,23 @@ export default async function ProgramsPage({ searchParams }: ProgramsPageProps) 
       <section className="hero-dark">
         <div className="hero-fade" />
 
-        <div className="section-shell relative py-24">
+        <div className="section-shell relative py-12">
           <BackLink
             href="/trades"
             label="Back to career paths"
             variant="light"
           />
 
-          <div className="mt-10 max-w-4xl">
+          <div className="mt-6 max-w-4xl">
             <p className="eyebrow-dark">Training programs</p>
 
             <h1 className="page-title-dark mt-6">
-              Compare training options before you apply.
+              Compare skilled-trades training programs.
             </h1>
 
             <p className="lead-text-dark mt-6 max-w-3xl">
-              Browse apprenticeships, pre-apprenticeships, workforce programs,
-              training providers, and public-source listings. Verified records
-              are highlighted, while general listings remain searchable for
-              research and comparison.
+              Start with reviewed programs, or include public sources to expand
+              your search. Check dates, costs, and enrollment with the provider.
             </p>
           </div>
         </div>
@@ -201,6 +107,23 @@ export default async function ProgramsPage({ searchParams }: ProgramsPageProps) 
 
       <ThemedPublicSection className="pb-20">
         <div className="section-shell">
+          <div className="pt-8">
+            <ProgramsExplorer
+              key={JSON.stringify([searchQuery, selectedProgramType, selectedState, selectedVerifiedOnly])}
+              programs={directory.programs}
+              unavailable={directory.unavailable}
+              reviewedOnlyFallback={directory.reviewedOnlyFallback}
+              savedProgramIds={savedProgramIds}
+              searchQuery={searchQuery}
+              currentPage={currentPage}
+              totalPrograms={directory.total}
+              pageSize={PAGE_SIZE}
+              selectedProgramType={selectedProgramType}
+              selectedState={selectedState}
+              selectedVerifiedOnly={selectedVerifiedOnly}
+            />
+          </div>
+
           <div className="pt-8">
             <NextStepPanel
               title="Training should connect to a real career path."
@@ -210,20 +133,6 @@ export default async function ProgramsPage({ searchParams }: ProgramsPageProps) 
               secondaryHref="/trades"
               secondaryLabel="Compare career paths"
               icon={<GraduationCap className="h-6 w-6" />}
-            />
-          </div>
-
-          <div className="mt-8">
-            <ProgramsExplorer
-              programs={normalizedPrograms}
-              savedProgramIds={savedProgramIds}
-              searchQuery={searchQuery}
-              currentPage={currentPage}
-              totalPrograms={totalPrograms}
-              pageSize={pageSize}
-              selectedProgramType={selectedProgramType}
-              selectedState={selectedState}
-              selectedVerifiedOnly={selectedVerifiedOnly}
             />
           </div>
 

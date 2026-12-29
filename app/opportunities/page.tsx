@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { BriefcaseBusiness, GraduationCap } from 'lucide-react'
+import { GraduationCap } from 'lucide-react'
 import SiteNavbar from '@/components/layout/SiteNavbar'
-import NextStepPanel from '@/components/ui/NextStepPanel'
 import OpportunitiesExplorer from '@/components/opportunities/OpportunitiesExplorer'
+import { getPublicListings } from '@/lib/opportunities/public-listings'
 import { createClient } from '@/lib/supabase/server'
 import { siteConfig } from '@/config/site'
 import ThemedPublicPage from '@/components/theme/ThemedPublicPage'
@@ -12,53 +12,16 @@ import ThemedPublicSection from '@/components/theme/ThemedPublicSection'
 export const metadata: Metadata = {
   title: `Jobs & Apprenticeships — ${siteConfig.name}`,
   description:
-    'Browse real skilled-trades jobs, apprenticeships, trainee roles, and workforce opportunities when they become available.',
+    'Browse real skilled-trades jobs, apprenticeships, trainee roles, and workforce opportunities from employers and public job boards.',
 }
 
 export default async function OpportunitiesPage() {
   const supabase = createClient()
 
-  const {
-    data: { user },
-  } = await supabase.auth.getUser()
-
-  const { data: opportunities, error: opportunitiesError } = await supabase
-    .from('opportunities')
-    .select(
-      `
-      id,
-      title,
-      slug,
-      opportunity_type,
-      trade_slug,
-      location,
-      state,
-      pay_range,
-      schedule,
-      description,
-      application_url,
-      external_url,
-      source_name,
-      source_attribution,
-      verification_status,
-      employers (
-        name,
-        slug,
-        is_verified
-      )
-    `
-    )
-    .eq('is_active', true)
-    .in('verification_status', [
-      'source_verified',
-      'admin_reviewed',
-      'employer_verified',
-    ])
-    .order('created_at', { ascending: false })
-
-  if (opportunitiesError) {
-    console.error('Failed to load jobs and apprenticeships:', opportunitiesError)
-  }
+  const [{ data: { user } }, directory] = await Promise.all([
+    supabase.auth.getUser(),
+    getPublicListings(supabase),
+  ])
 
   let savedOpportunityIds: string[] = []
 
@@ -89,19 +52,20 @@ export default async function OpportunitiesPage() {
       <section className="hero-dark">
         <div className="hero-fade" />
 
-        <div className="section-shell relative py-24">
+        <div className="section-shell relative py-12">
           <div className="max-w-4xl">
             <p className="eyebrow-dark">Jobs & apprenticeships</p>
 
             <h1 className="page-title-dark mt-6">
-              Find real skilled-trades openings when they are ready to apply.
+              Find a skilled-trades job or apprenticeship.
             </h1>
 
             <p className="lead-text-dark mt-6 max-w-3xl">
-              Explore skilled-trades opportunities from Ara Skills employers
-              and trusted external hiring sources. Direct-posted jobs can be
-              managed through Ara Skills. External opportunities will take you
-              to the original employer or partner application page.
+              Browse reviewed listings and openings from employers’ job boards.
+              Each listing shows where to apply.{' '}
+              <Link href="/for-employers" className="underline underline-offset-4">
+                Post a job
+              </Link>
             </p>
           </div>
         </div>
@@ -110,20 +74,9 @@ export default async function OpportunitiesPage() {
       <ThemedPublicSection className="pb-20">
         <div className="section-shell">
           <div className="pt-8">
-            <NextStepPanel
-              title="Ready to take action? Start with reviewed listings."
-              description="Some jobs are posted directly by employers, while others link to trusted external hiring pages. We label the source clearly so you know where each application happens."
-              primaryHref="/programs"
-              primaryLabel="Compare training programs"
-              secondaryHref="/trades"
-              secondaryLabel="Compare career paths"
-              icon={<BriefcaseBusiness className="h-6 w-6" />}
-            />
-          </div>
-
-          <div className="mt-8">
             <OpportunitiesExplorer
-              opportunities={opportunities ?? []}
+              opportunities={directory.listings}
+              unavailable={directory.unavailable}
               savedOpportunityIds={savedOpportunityIds}
             />
           </div>

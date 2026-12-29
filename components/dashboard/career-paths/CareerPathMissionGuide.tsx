@@ -8,7 +8,7 @@ import {
   Route,
   Target,
 } from 'lucide-react'
-import { TRADE_MAP, formatSalary } from '@/utils/trades'
+import { TRADE_MAP, WAGE_PERIOD, formatSalary } from '@/utils/trades'
 import type { TradeCategory } from '@/types'
 
 type SavedTrade = {
@@ -157,10 +157,11 @@ export default function CareerPathMissionGuide({
 
                   {averageMedianSalary && (
                     <p className="mt-3 leading-7 text-slate-600">
-                      Average median salary across saved paths:{' '}
+                      The average of your saved paths’ U.S. median annual wages is{' '}
                       <span className="font-bold text-slate-950">
                         {formatSalary(averageMedianSalary)}
-                      </span>
+                      </span>{' '}
+                      (BLS, {WAGE_PERIOD}). See each saved path for its source.
                     </p>
                   )}
 

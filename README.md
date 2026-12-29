@@ -61,6 +61,7 @@ NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_ANON_KEY=
 NEXT_PUBLIC_SITE_URL=http://localhost:3000
 SUPABASE_SERVICE_ROLE_KEY=
+PARTNER_BILLING_ENABLED=false
 STRIPE_SECRET_KEY=
 STRIPE_WEBHOOK_SECRET=
 STRIPE_EMPLOYER_STARTER_PRICE_ID=
@@ -69,6 +70,30 @@ STRIPE_PROVIDER_GROWTH_PRICE_ID=
 STRIPE_PROVIDER_PRO_PRICE_ID=
 
 Never expose Supabase service-role keys to the browser.
+
+## Early partner pricing
+
+Employers and training providers can join without a subscription while
+`PARTNER_BILLING_ENABLED` is unset or false. The pricing page and checkout
+route use the same setting. Existing Stripe subscriptions are unaffected.
+When ready to offer paid plans, configure the Stripe variables, set
+`PARTNER_BILLING_ENABLED=true` and rebuild and redeploy the app.
+
+## Public directories
+
+The jobs directory combines reviewed opportunities, verified jobs, USAJOBS
+imports and U.S. trade openings from the employer boards listed in
+`lib/opportunities/employer-boards.ts`. Public board results refresh after
+30 minutes and are excluded after 24 hours without a successful refresh.
+Applications for those jobs go directly to the employer.
+
+Training searches start with active, approved or admin-created programs.
+“Include public sources” also searches the public directory RPC. A failed
+RPC falls back to reviewed listings and displays a notice.
+
+Run `npm test` for the offline checks. With a populated Next server running,
+`npm run check:public -- http://localhost:3000` checks the initial HTML for
+linked jobs and programs, dated trade data and the legacy jobs redirect.
 
 ## Local Development
 

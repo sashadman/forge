@@ -68,8 +68,13 @@ export interface Trade {
   icon: string                // lucide icon name
   color: string               // tailwind color class
   median_salary: number       // annual USD
-  salary_range: { min: number; max: number }
-  job_growth_rate: number     // percentage
+  salary_range: { min: number; max: number } // 10th and 90th percentiles
+  job_growth_rate: number     // total percentage change over the projection period
+  bls: {
+    occupation: string
+    url: string
+    updated: string
+  }
   training_duration: string   // e.g. "4-5 years apprenticeship"
   key_skills: string[]
   day_in_life: string

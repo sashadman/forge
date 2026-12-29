@@ -1,5 +1,6 @@
 import Link from 'next/link'
-import { TRADE_MAP, formatSalary } from '@/utils/trades'
+import { TRADE_MAP } from '@/utils/trades'
+import { TradeWage } from '@/components/trades/TradeSource'
 import type { TradeCategory } from '@/types'
 import DashboardSectionHeader from '@/components/dashboard/DashboardSectionHeader'
 import DashboardEmptyState from '@/components/dashboard/DashboardEmptyState'
@@ -58,15 +59,7 @@ export default function SavedTradesSection({
                 </div>
 
                 <div className="mt-6 flex flex-col gap-4 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
-                  <div>
-                    <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Median salary
-                    </p>
-
-                    <p className="mt-1 font-bold text-slate-950">
-                      {formatSalary(trade.median_salary)}
-                    </p>
-                  </div>
+                  <TradeWage trade={trade} />
 
                   <div className="flex items-center gap-3">
                     <span className="badge-orange">Saved</span>

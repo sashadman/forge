@@ -2031,6 +2031,42 @@ export type Database = {
         Args: { candidate_id: string; notes?: string }
         Returns: string
       }
+      search_public_training_programs: {
+        Args: {
+          search_text: string
+          program_type_filter: string
+          state_filter: string
+          verification_filter: string
+          page_number: number
+          page_size: number
+        }
+        Returns: {
+          directory_id: string
+          record_kind: "program" | "candidate"
+          program_id: string | null
+          candidate_id: string | null
+          slug: string | null
+          name: string
+          provider_name: string
+          program_type: string
+          trade_slug: string
+          location: string
+          state: string
+          duration: string | null
+          cost: string | null
+          description: string
+          website_url: string | null
+          source_url: string | null
+          review_status: string
+          data_origin: string | null
+          source_candidate_id: string | null
+          provider_profile_id: string | null
+          published_at: string | null
+          updated_at: string | null
+          verification_rank: number
+          total_count: number
+        }[]
+      }
       slugify_program_text: { Args: { input_text: string }; Returns: string }
     }
     Enums: {

@@ -1,3 +1,6 @@
+// Enable paid checkout explicitly after the early partner period.
+export const partnerFeesWaived = process.env.PARTNER_BILLING_ENABLED !== 'true'
+
 export type BillingAudience = 'employer' | 'provider'
 
 export type BillingPlan = {

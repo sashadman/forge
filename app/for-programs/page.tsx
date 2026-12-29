@@ -14,6 +14,7 @@ import {
 import SiteNavbar from '@/components/layout/SiteNavbar'
 import ThemedPublicPage from '@/components/theme/ThemedPublicPage'
 import ThemedPublicSection from '@/components/theme/ThemedPublicSection'
+import { partnerFeesWaived } from '@/lib/billing/plans'
 import { siteConfig } from '@/config/site'
 
 export const metadata: Metadata = {
@@ -341,9 +342,9 @@ export default function ForProgramsPage() {
                 </h2>
 
                 <p className="lead-text-dark mt-5">
-                  Training providers can start with a reviewed claim. Paid plans unlock
-                  enhanced visibility, program update tools, inquiry tracking, analytics,
-                  and regional partnership support.
+                  {partnerFeesWaived
+                    ? 'Early partners can claim a profile and submit programs and updates for review for free. No credit card required.'
+                    : 'Start with a reviewed claim. Paid plans include more visibility, inquiry tracking, and analytics.'}
                 </p>
               </div>
 

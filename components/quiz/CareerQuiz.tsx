@@ -7,8 +7,8 @@ import {
   calculateQuizResults,
   QUIZ_QUESTIONS,
   TRADE_MAP,
-  formatSalary,
 } from '@/utils/trades'
+import { TradeWage } from '@/components/trades/TradeSource'
 import type { QuizAnswer, TradeCategory } from '@/types'
 import type { Json } from '@/lib/supabase/types'
 import { createClient } from '@/lib/supabase/client'
@@ -262,7 +262,6 @@ export default function CareerQuiz() {
                 tradeName={trade.name}
                 tagline={trade.tagline}
                 description={trade.description}
-                salary={formatSalary(trade.median_salary)}
                 tradeSlug={trade.slug}
               />
             )
@@ -333,7 +332,6 @@ export default function CareerQuiz() {
               tradeName={result.tradeDetails.name}
               tagline={result.tradeDetails.tagline}
               description={result.tradeDetails.description}
-              salary={formatSalary(result.tradeDetails.median_salary)}
               tradeSlug={result.tradeDetails.slug}
               skills={result.tradeDetails.key_skills.slice(0, 4)}
               showCompare
@@ -457,7 +455,6 @@ function ResultCard({
   tradeName,
   tagline,
   description,
-  salary,
   tradeSlug,
   skills = [],
   showCompare = false,
@@ -467,8 +464,7 @@ function ResultCard({
   tradeName: string
   tagline: string
   description: string
-  salary: string
-  tradeSlug: string
+  tradeSlug: TradeCategory
   skills?: string[]
   showCompare?: boolean
 }) {
@@ -507,11 +503,9 @@ function ResultCard({
 
           <p className="mt-1 text-3xl font-bold text-orange-600">{score}%</p>
 
-          <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-            Median salary
-          </p>
-
-          <p className="mt-1 font-bold text-slate-950">{salary}</p>
+          <div className="mt-4">
+            <TradeWage trade={TRADE_MAP[tradeSlug]} />
+          </div>
         </div>
       </div>
 

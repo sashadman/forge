@@ -15,7 +15,15 @@ import {
 import SiteNavbar from '@/components/layout/SiteNavbar'
 import BackLink from '@/components/ui/BackLink'
 import NextStepPanel from '@/components/ui/NextStepPanel'
-import { TRADES, TRADE_MAP, formatSalaryRange, formatSalary } from '@/utils/trades'
+import {
+  TRADES,
+  TRADE_MAP,
+  formatSalaryRange,
+  formatSalary,
+  PROJECTION_PERIOD,
+  WAGE_PERIOD,
+} from '@/utils/trades'
+import { TradeSource } from '@/components/trades/TradeSource'
 import type { TradeCategory } from '@/types'
 import SaveTradeButton from '@/components/trades/SaveTradeButton'
 import { siteConfig } from '@/config/site'
@@ -101,14 +109,14 @@ export default function CareerPathDetailPage({
                 <div className="grid gap-4 sm:grid-cols-2">
                   <StatCard
                     icon={DollarSign}
-                    label="Median salary"
+                    label={`U.S. median annual wage · ${WAGE_PERIOD}`}
                     value={formatSalary(trade.median_salary)}
                   />
 
                   <StatCard
                     icon={TrendingUp}
-                    label="Job growth"
-                    value={`+${trade.job_growth_rate}%`}
+                    label={`Projected U.S. job growth · ${PROJECTION_PERIOD}`}
+                    value={`${trade.job_growth_rate}% over the full decade`}
                   />
 
                   <StatCard
@@ -123,6 +131,7 @@ export default function CareerPathDetailPage({
                     value="Hands-on skilled work"
                   />
                 </div>
+                <TradeSource trade={trade} />
               </div>
             </div>
           </div>
@@ -145,15 +154,15 @@ export default function CareerPathDetailPage({
 
           <div className="mt-8 grid gap-8 lg:grid-cols-[0.85fr_1.15fr]">
             <section className="content-panel">
-              <p className="eyebrow">Earning potential</p>
+              <p className="eyebrow">U.S. annual wages · {WAGE_PERIOD}</p>
 
               <h2 className="section-title mt-3">
                 {formatSalaryRange(trade.salary_range.min, trade.salary_range.max)}
               </h2>
 
               <p className="muted-text mt-4">
-                Pay can vary by region, experience, certifications, union status,
-                employer, and whether the worker becomes self-employed.
+                This range covers the 10th to 90th percentiles for {trade.bls.occupation}.
+                Pay varies by location, experience, and employer.
               </p>
 
               <div className="mt-8 rounded-2xl bg-slate-50 p-5 ring-1 ring-slate-200">
@@ -165,6 +174,8 @@ export default function CareerPathDetailPage({
                   {trade.training_duration}
                 </p>
               </div>
+
+              <TradeSource trade={trade} />
 
               <div className="mt-6">
                 <SaveTradeButton tradeSlug={trade.slug} />

@@ -3,7 +3,8 @@
 import Link from 'next/link'
 import { useMemo, useState } from 'react'
 import { ArrowRight, Search, TrendingUp, WalletCards } from 'lucide-react'
-import { TRADES, formatSalary } from '@/utils/trades'
+import { TRADES, PROJECTION_PERIOD, WAGE_PERIOD, formatSalary } from '@/utils/trades'
+import { TradeSource } from '@/components/trades/TradeSource'
 
 export default function TradesExplorer() {
   const [searchTerm, setSearchTerm] = useState('')
@@ -77,31 +78,27 @@ export default function TradesExplorer() {
       {filteredTrades.length > 0 ? (
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {filteredTrades.map((trade) => (
-            <Link
+            <article
               key={trade.id}
-              href={`/trades/${trade.slug}`}
-              className="card card-hover group overflow-hidden p-0"
+              className="card card-hover group relative overflow-hidden p-0"
             >
               <div className="h-2 bg-gradient-to-r from-orange-500 via-orange-400 to-slate-900" />
 
               <div className="p-6">
-                <div className="flex items-start justify-between gap-4">
-                  <div>
-                    <p className="badge-orange">{trade.training_duration}</p>
+                <p className="badge-orange whitespace-normal">{trade.training_duration}</p>
 
-                    <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950">
-                      {trade.name}
-                    </h2>
+                <h2 className="mt-4 text-2xl font-bold tracking-tight text-slate-950">
+                  <Link
+                    href={`/trades/${trade.slug}`}
+                    className="after:absolute after:inset-0"
+                  >
+                    {trade.name}
+                  </Link>
+                </h2>
 
-                    <p className="mt-2 text-sm font-semibold text-slate-500">
-                      {trade.tagline}
-                    </p>
-                  </div>
-
-                  <span className="rounded-full bg-slate-950 px-3 py-1 text-sm font-bold text-white">
-                    +{trade.job_growth_rate}%
-                  </span>
-                </div>
+                <p className="mt-2 text-sm font-semibold text-slate-500">
+                  {trade.tagline}
+                </p>
 
                 <p className="mt-5 line-clamp-3 text-sm leading-6 text-slate-600">
                   {trade.description}
@@ -112,28 +109,32 @@ export default function TradesExplorer() {
                     <div className="flex items-center gap-2">
                       <WalletCards className="h-4 w-4 text-orange-600" />
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                        Salary
+                        Median annual wage
                       </p>
                     </div>
 
                     <p className="mt-2 font-bold text-slate-950">
                       {formatSalary(trade.median_salary)}
                     </p>
+                    <p className="mt-1 text-sm text-slate-600">{WAGE_PERIOD}</p>
                   </div>
 
                   <div className="mini-card">
                     <div className="flex items-center gap-2">
                       <TrendingUp className="h-4 w-4 text-orange-600" />
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
-                        Skills
+                        Projected job growth
                       </p>
                     </div>
 
                     <p className="mt-2 font-bold text-slate-950">
-                      {trade.key_skills.length} key areas
+                      {trade.job_growth_rate}% total
                     </p>
+                    <p className="mt-1 text-sm text-slate-600">{PROJECTION_PERIOD}</p>
                   </div>
                 </div>
+
+                <TradeSource trade={trade} />
 
                 <div className="mt-6 flex items-center justify-between gap-4">
                   <div className="flex flex-wrap gap-2">
@@ -149,7 +150,7 @@ export default function TradesExplorer() {
                   </div>
                 </div>
               </div>
-            </Link>
+            </article>
           ))}
         </div>
       ) : (

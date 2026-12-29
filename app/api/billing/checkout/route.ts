@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server'
 import { createClient } from '@/lib/supabase/server'
-import { getBillingPlan, getBillingPriceId } from '@/lib/billing/plans'
+import { getBillingPlan, getBillingPriceId, partnerFeesWaived } from '@/lib/billing/plans'
 import { getStripe } from '@/lib/stripe/server'
 
 function getOrigin(request: NextRequest) {
@@ -24,6 +24,13 @@ export async function POST(request: NextRequest) {
 
   if (!plan) {
     return pricingRedirect(request, 'unknown-plan')
+  }
+
+  // Old forms and direct requests must honor the same waiver as /pricing.
+  if (partnerFeesWaived) {
+    return NextResponse.redirect(new URL(plan.fallbackHref, request.nextUrl.origin), {
+      status: 303,
+    })
   }
 
   const priceId = getBillingPriceId(plan)

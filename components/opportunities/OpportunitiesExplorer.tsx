@@ -13,6 +13,7 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from 'lucide-react'
+import type { Listing } from '@/lib/opportunities/public-listings'
 import SaveOpportunityButton from '@/components/opportunities/SaveOpportunityButton'
 import {
   getOpportunityApplyLabel,
@@ -20,33 +21,9 @@ import {
   isExternalOpportunity,
 } from '@/lib/opportunities/opportunity-trust'
 
-type EmployerRelation = {
-  name: string
-  slug: string
-  is_verified: boolean
-}
-
-type Opportunity = {
-  id: string
-  title: string
-  slug: string
-  opportunity_type: string
-  trade_slug: string
-  location: string
-  state: string
-  pay_range: string | null
-  schedule: string | null
-  description: string
-  application_url: string | null
-  external_url: string | null
-  source_name: string | null
-  source_attribution: string | null
-  verification_status: string | null
-  employers: EmployerRelation | EmployerRelation[] | null
-}
-
 type OpportunitiesExplorerProps = {
-  opportunities: Opportunity[]
+  opportunities: Listing[]
+  unavailable: boolean
   savedOpportunityIds: string[]
 }
 
@@ -57,14 +34,9 @@ function formatOpportunityType(type: string) {
     .join(' ')
 }
 
-function getEmployer(opportunity: Opportunity) {
-  return Array.isArray(opportunity.employers)
-    ? opportunity.employers[0]
-    : opportunity.employers
-}
-
 export default function OpportunitiesExplorer({
   opportunities,
+  unavailable,
   savedOpportunityIds,
 }: OpportunitiesExplorerProps) {
   const [searchTerm, setSearchTerm] = useState('')
@@ -91,11 +63,7 @@ export default function OpportunitiesExplorer({
 
   const locationOptions = useMemo(() => {
     return Array.from(
-      new Set(
-        opportunities.map(
-          (opportunity) => `${opportunity.location}, ${opportunity.state}`
-        )
-      )
+      new Set(opportunities.map((opportunity) => opportunity.location))
     ).sort()
   }, [opportunities])
 
@@ -103,8 +71,6 @@ export default function OpportunitiesExplorer({
     const query = searchTerm.trim().toLowerCase()
 
     return opportunities.filter((opportunity) => {
-      const employer = getEmployer(opportunity)
-
       const matchesSearch =
         !query ||
         [
@@ -112,11 +78,10 @@ export default function OpportunitiesExplorer({
           opportunity.opportunity_type,
           opportunity.trade_slug,
           opportunity.location,
-          opportunity.state,
           opportunity.pay_range || '',
           opportunity.schedule || '',
           opportunity.description,
-          employer?.name || '',
+          opportunity.employer,
         ]
           .join(' ')
           .toLowerCase()
@@ -129,11 +94,10 @@ export default function OpportunitiesExplorer({
       const matchesCareerFocus =
         careerFocus === 'all' || opportunity.trade_slug === careerFocus
 
-      const opportunityLocation = `${opportunity.location}, ${opportunity.state}`
       const matchesLocation =
-        location === 'all' || opportunityLocation === location
+        location === 'all' || opportunity.location === location
 
-      const matchesVerified = !verifiedOnly || Boolean(employer?.is_verified)
+      const matchesVerified = !verifiedOnly || opportunity.employerVerified
 
       return (
         matchesSearch &&
@@ -172,15 +136,16 @@ export default function OpportunitiesExplorer({
             </h2>
 
             <p className="muted-text mt-3 max-w-2xl">
-              Use search here because this page is for action-ready listings.
-              Filter by employer, career path, listing type, location, schedule,
-              or pay.
+              Search by employer, trade, location, schedule, or pay. External
+              listings link to the employer’s application page.
             </p>
           </div>
 
-          <p className="badge-slate">
-            {filteredOpportunities.length} of {opportunities.length} listings
-          </p>
+          {opportunities.length > 0 && (
+            <p className="badge-slate">
+              {filteredOpportunities.length} of {opportunities.length} listings
+            </p>
+          )}
         </div>
 
         <div className="mt-6 grid gap-4 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr_auto_auto]">
@@ -189,6 +154,7 @@ export default function OpportunitiesExplorer({
 
             <input
               type="search"
+              aria-label="Search jobs and apprenticeships"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
               placeholder="Search employer, career path, city, role..."
@@ -197,6 +163,7 @@ export default function OpportunitiesExplorer({
           </div>
 
           <select
+            aria-label="Listing type"
             value={opportunityType}
             onChange={(event) => setOpportunityType(event.target.value)}
             className="select-field"
@@ -210,6 +177,7 @@ export default function OpportunitiesExplorer({
           </select>
 
           <select
+            aria-label="Career path"
             value={careerFocus}
             onChange={(event) => setCareerFocus(event.target.value)}
             className="select-field"
@@ -223,6 +191,7 @@ export default function OpportunitiesExplorer({
           </select>
 
           <select
+            aria-label="Location"
             value={location}
             onChange={(event) => setLocation(event.target.value)}
             className="select-field"
@@ -256,25 +225,30 @@ export default function OpportunitiesExplorer({
         </div>
       </section>
 
+      {unavailable && (
+        <p className="card" role="status">
+          Some job sources are temporarily unavailable. Try again shortly or{' '}
+          <a className="underline" href="https://www.apprenticeship.gov/apprenticeship-job-finder">
+            search Apprenticeship.gov
+          </a>.
+        </p>
+      )}
+
       {filteredOpportunities.length > 0 ? (
         <div className="grid gap-6 lg:grid-cols-2">
           {filteredOpportunities.map((opportunity) => {
-            const employer = getEmployer(opportunity)
+            const outbound = opportunity.href.startsWith('https://')
             const externalOpportunity = isExternalOpportunity(opportunity)
             const trustLabel = getOpportunityTrustLabel({
               verification_status: opportunity.verification_status,
-              employerIsVerified: employer?.is_verified,
+              employerIsVerified: opportunity.employerVerified,
             })
             const applyLabel = getOpportunityApplyLabel(opportunity)
-            const applyUrl =
-              opportunity.application_url || opportunity.external_url
+            const applyUrl = opportunity.applyUrl
 
             return (
               <article key={opportunity.id} className="card">
-                <Link
-                  href={`/opportunities/${opportunity.slug}`}
-                  className="group block"
-                >
+                <Link href={opportunity.href} className="group block">
                   <div className="flex items-start justify-between gap-4">
                     <div>
                       <div className="flex flex-wrap gap-2">
@@ -291,7 +265,7 @@ export default function OpportunitiesExplorer({
                           {trustLabel}
                         </span>
 
-                        {employer?.is_verified && !externalOpportunity && (
+                        {opportunity.employerVerified && !externalOpportunity && (
                           <span className="trust-badge">
                             <ShieldCheck className="h-3.5 w-3.5 text-orange-600" />
                             Direct employer listing
@@ -304,15 +278,12 @@ export default function OpportunitiesExplorer({
                       </h3>
 
                       <p className="mt-2 font-semibold text-slate-600">
-                        {employer?.name || 'Employer listing'}
+                        {opportunity.employer}
                       </p>
 
                       {externalOpportunity && (
                         <p className="mt-2 text-sm font-semibold text-slate-500">
-                          Source:{' '}
-                          {opportunity.source_name ||
-                            employer?.name ||
-                            'Trusted external hiring source'}
+                          {opportunity.source_name || opportunity.employer}
                         </p>
                       )}
                     </div>
@@ -323,9 +294,11 @@ export default function OpportunitiesExplorer({
                   </div>
                 </Link>
 
-                <p className="mt-5 line-clamp-3 leading-7 text-slate-600">
-                  {opportunity.description}
-                </p>
+                {opportunity.description && (
+                  <p className="mt-5 line-clamp-3 leading-7 text-slate-600">
+                    {opportunity.description}
+                  </p>
+                )}
 
                 <div className="mt-6 grid gap-3 sm:grid-cols-2">
                   <div className="mini-card">
@@ -338,7 +311,7 @@ export default function OpportunitiesExplorer({
                     </div>
 
                     <p className="mt-2 font-semibold text-slate-950">
-                      {opportunity.location}, {opportunity.state}
+                      {opportunity.location}
                     </p>
                   </div>
 
@@ -347,24 +320,33 @@ export default function OpportunitiesExplorer({
                       <BriefcaseBusiness className="h-4 w-4" />
 
                       <p className="text-xs font-semibold uppercase tracking-wide">
-                        Schedule
+                        {opportunity.schedule ? 'Schedule' : opportunity.postedAt ? 'Posted' : 'Trade'}
                       </p>
                     </div>
 
                     <p className="mt-2 font-semibold text-slate-950">
-                      {opportunity.schedule || 'See listing'}
+                      {opportunity.schedule || (opportunity.postedAt
+                        ? new Date(opportunity.postedAt).toLocaleDateString('en-US', {
+                            dateStyle: 'medium',
+                            timeZone: 'UTC',
+                          })
+                        : opportunity.trade_slug)}
                     </p>
                   </div>
                 </div>
 
+                {opportunity.pay_range && (
+                  <p className="mt-4 font-semibold">{opportunity.pay_range}</p>
+                )}
+
                 <div className="mt-6 flex flex-col gap-3 border-t border-slate-200 pt-5 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <Link
-                      href={`/opportunities/${opportunity.slug}`}
+                      href={opportunity.href}
                       className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
                     >
-                      View listing
-                      <ArrowRight className="h-4 w-4" />
+                      {outbound ? 'View and apply on employer site' : 'View listing'}
+                      {outbound ? <ExternalLink className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
                     </Link>
 
                     {externalOpportunity && applyUrl && (
@@ -380,12 +362,14 @@ export default function OpportunitiesExplorer({
                     )}
                   </div>
 
-                  <div className="sm:min-w-52">
-                    <SaveOpportunityButton
-                      opportunityId={opportunity.id}
-                      initiallySaved={savedOpportunityIdSet.has(opportunity.id)}
-                    />
-                  </div>
+                  {opportunity.saveId && (
+                    <div className="sm:min-w-52">
+                      <SaveOpportunityButton
+                        opportunityId={opportunity.saveId}
+                        initiallySaved={savedOpportunityIdSet.has(opportunity.saveId)}
+                      />
+                    </div>
+                  )}
                 </div>
               </article>
             )
@@ -410,7 +394,7 @@ export default function OpportunitiesExplorer({
             Clear filters
           </button>
         </div>
-      ) : (
+      ) : unavailable ? null : (
         <div className="card border-dashed p-10">
           <div className="mx-auto max-w-3xl text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
@@ -418,13 +402,12 @@ export default function OpportunitiesExplorer({
             </div>
 
             <h3 className="mt-6 text-3xl font-bold tracking-tight">
-              No active jobs or apprenticeships yet
+              No current openings on Ara Skills
             </h3>
 
             <p className="lead-text mt-4">
-              We are keeping this section honest. Listings will appear here only
-              when real jobs, apprenticeships, trainee roles, or workforce
-              opportunities are added.
+              Check the federal apprenticeship directory for openings or
+              browse training programs while you prepare to apply.
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
@@ -433,10 +416,10 @@ export default function OpportunitiesExplorer({
                 <CheckCircle2 className="h-4 w-4" />
               </Link>
 
-              <Link href="/trades" className="btn-outline">
-                Compare career paths
-                <ArrowRight className="h-4 w-4" />
-              </Link>
+              <a href="https://www.apprenticeship.gov/apprenticeship-job-finder" className="btn-outline">
+                Search Apprenticeship.gov
+                <ExternalLink className="h-4 w-4" />
+              </a>
             </div>
           </div>
         </div>

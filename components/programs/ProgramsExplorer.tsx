@@ -1,8 +1,6 @@
-'use client'
-
 import Link from 'next/link'
-import { useRouter } from 'next/navigation'
-import { useMemo, useState } from 'react'
+import { US_STATES } from '@/lib/locations/us-states'
+import type { Program } from '@/lib/training-data/public-programs'
 import {
   ArrowRight,
   ExternalLink,
@@ -12,32 +10,6 @@ import {
   SlidersHorizontal,
 } from 'lucide-react'
 import SaveProgramButton from '@/components/programs/SaveProgramButton'
-
-export type Program = {
-  directory_id: string
-  record_kind: 'program' | 'candidate'
-  program_id: string | null
-  candidate_id: string | null
-  slug: string | null
-  name: string
-  provider_name: string
-  program_type: string
-  trade_slug: string
-  location: string
-  state: string
-  duration: string | null
-  cost: string | null
-  description: string
-  website_url: string | null
-  source_url: string | null
-  review_status: string
-  data_origin: string | null
-  source_candidate_id: string | null
-  provider_profile_id: string | null
-  published_at: string | null
-  updated_at: string | null
-  verification_rank: number
-}
 
 type ProgramsExplorerProps = {
   programs: Program[]
@@ -49,6 +21,8 @@ type ProgramsExplorerProps = {
   selectedProgramType: string
   selectedState: string
   selectedVerifiedOnly: boolean
+  unavailable: boolean
+  reviewedOnlyFallback: boolean
 }
 
 const PROGRAM_TYPE_OPTIONS = [
@@ -60,60 +34,7 @@ const PROGRAM_TYPE_OPTIONS = [
   { value: 'employer_training', label: 'Employer training' },
 ]
 
-const STATE_OPTIONS = [
-  'all',
-  'National',
-  'AL',
-  'AK',
-  'AZ',
-  'AR',
-  'CA',
-  'CO',
-  'CT',
-  'DE',
-  'FL',
-  'GA',
-  'HI',
-  'IA',
-  'ID',
-  'IL',
-  'IN',
-  'KS',
-  'KY',
-  'LA',
-  'MA',
-  'MD',
-  'ME',
-  'MI',
-  'MN',
-  'MO',
-  'MS',
-  'MT',
-  'NC',
-  'ND',
-  'NE',
-  'NH',
-  'NJ',
-  'NM',
-  'NV',
-  'NY',
-  'OH',
-  'OK',
-  'OR',
-  'PA',
-  'RI',
-  'SC',
-  'SD',
-  'TN',
-  'TX',
-  'UT',
-  'VA',
-  'VT',
-  'WA',
-  'WI',
-  'WV',
-  'WY',
-]
+const STATE_OPTIONS = ['all', 'National', ...US_STATES.map(state => state.abbreviation)]
 
 function formatProgramType(type: string) {
   return type
@@ -150,7 +71,7 @@ function hasActiveFilters({
     searchTerm.trim().length > 0 ||
     programType !== 'all' ||
     state !== 'all' ||
-    verifiedOnly
+    !verifiedOnly
   )
 }
 
@@ -173,7 +94,7 @@ function buildProgramsHref({
   if (page > 1) params.set('page', String(page))
   if (programType !== 'all') params.set('programType', programType)
   if (state !== 'all') params.set('state', state)
-  if (verifiedOnly) params.set('verified', 'true')
+  if (!verifiedOnly) params.set('verified', 'false')
 
   const queryString = params.toString()
 
@@ -190,7 +111,7 @@ function getProgramHref(program: Program) {
 
 function getTrustBadge(program: Program) {
   if (program.record_kind === 'program') {
-    return 'Verified by the platform'
+    return 'Reviewed by Ara Skills'
   }
 
   return 'Confirm with provider'
@@ -205,7 +126,8 @@ function getFreshnessText(program: Program) {
 
   if (Number.isNaN(date.getTime())) return 'Confirm details with provider'
 
-  return `Updated ${date.toLocaleDateString(undefined, {
+  return `Updated ${date.toLocaleDateString('en-US', {
+    timeZone: 'UTC',
     month: 'short',
     day: 'numeric',
     year: 'numeric',
@@ -222,18 +144,10 @@ export default function ProgramsExplorer({
   selectedProgramType,
   selectedState,
   selectedVerifiedOnly,
+  unavailable,
+  reviewedOnlyFallback,
 }: ProgramsExplorerProps) {
-  const router = useRouter()
-
-  const [searchTerm, setSearchTerm] = useState(searchQuery)
-  const [programType, setProgramType] = useState(selectedProgramType)
-  const [state, setState] = useState(selectedState)
-  const [verifiedOnly, setVerifiedOnly] = useState(selectedVerifiedOnly)
-
-  const savedProgramIdSet = useMemo(
-    () => new Set(savedProgramIds),
-    [savedProgramIds]
-  )
+  const savedProgramIdSet = new Set(savedProgramIds)
 
   const activeFilters = hasActiveFilters({
     searchTerm: searchQuery,
@@ -245,26 +159,6 @@ export default function ProgramsExplorer({
   const hasPreviousPage = currentPage > 1
   const hasNextPage = totalPrograms > currentPage * pageSize
   const totalPages = Math.max(1, Math.ceil(totalPrograms / pageSize))
-
-  function updateProgramSearch() {
-    router.push(
-      buildProgramsHref({
-        q: searchTerm,
-        page: 1,
-        programType,
-        state,
-        verifiedOnly,
-      })
-    )
-  }
-
-  function clearFilters() {
-    setSearchTerm('')
-    setProgramType('all')
-    setState('all')
-    setVerifiedOnly(false)
-    router.push('/programs')
-  }
 
   const previousPageHref = buildProgramsHref({
     q: searchQuery,
@@ -292,39 +186,40 @@ export default function ProgramsExplorer({
             <h2 className="section-title mt-3">Search training programs</h2>
 
             <p className="muted-text mt-3 max-w-2xl">
-              Search training providers, public program listings, and
-              Ara Skills reviewed training options by keyword, category, and
-              location.
+              Search by program, school, trade, or city.
             </p>
           </div>
 
-          <p className="badge-slate whitespace-nowrap">
-            {totalPrograms.toLocaleString()} training programs
-          </p>
+          {!unavailable && (
+            <p className="badge-slate whitespace-nowrap">
+              {totalPrograms.toLocaleString('en-US')} training programs
+            </p>
+          )}
         </div>
 
         <form
-          onSubmit={(event) => {
-            event.preventDefault()
-            updateProgramSearch()
-          }}
-          className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr_0.6fr_auto_auto_auto]"
+          action="/programs"
+          method="get"
+          className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.6fr_auto_auto_auto]"
         >
           <div className="program-search-field">
             <Search className="h-5 w-5" style={{ color: 'var(--text-muted)' }} />
 
             <input
               type="search"
-              value={searchTerm}
-              onChange={(event) => setSearchTerm(event.target.value)}
+              name="q"
+              aria-label="Search training programs"
+              defaultValue={searchQuery}
+              maxLength={120}
               placeholder="Search provider, program, city, state, trade..."
               className="program-search-input"
             />
           </div>
 
           <select
-            value={programType}
-            onChange={(event) => setProgramType(event.target.value)}
+            name="programType"
+            aria-label="Program type"
+            defaultValue={selectedProgramType}
             className="select-field"
           >
             {PROGRAM_TYPE_OPTIONS.map((option) => (
@@ -335,8 +230,9 @@ export default function ProgramsExplorer({
           </select>
 
           <select
-            value={state}
-            onChange={(event) => setState(event.target.value)}
+            name="state"
+            aria-label="State"
+            defaultValue={selectedState}
             className="select-field"
           >
             {STATE_OPTIONS.map((stateOption) => (
@@ -348,68 +244,57 @@ export default function ProgramsExplorer({
           <label className="program-filter-toggle">
             <input
               type="checkbox"
-              checked={verifiedOnly}
-              onChange={(event) => setVerifiedOnly(event.target.checked)}
-              className="sr-only"
+              name="verified"
+              value="false"
+              defaultChecked={!selectedVerifiedOnly}
+              className="rounded"
             />
-
-            <span
-              className={
-                verifiedOnly
-                  ? 'program-check-indicator program-check-indicator-active'
-                  : 'program-check-indicator'
-              }
-              aria-hidden="true"
-            >
-              {verifiedOnly ? '✓' : '×'}
-            </span>
-
-            <span>Verified only</span>
+            <span>Include public sources</span>
           </label>
-
 
           <button type="submit" className="btn-dark rounded-2xl px-4 py-3">
             Search
           </button>
 
-          <button
-            type="button"
-            onClick={clearFilters}
-            disabled={!activeFilters}
-            className="btn-outline rounded-2xl px-4 py-3 disabled:cursor-not-allowed disabled:opacity-50"
-          >
+          <Link href="/programs" className="btn-outline rounded-2xl px-4 py-3">
             <SlidersHorizontal className="h-4 w-4" />
             Clear
-          </button>
+          </Link>
         </form>
 
         <p className="program-info-note">
-          Programs marked{' '}
-          <strong>
-            Verified by Ara Skills
-          </strong>{' '}
-          have been reviewed by the platform. General listings are provided for
-          research and discovery from public or submitted sources. Always
-          confirm program details, cost, eligibility, accreditation, and
-          availability directly with the provider before enrolling or making
-          payment decisions.
+          Ara Skills reviews published programs. Additional public-source
+          listings are labeled “Confirm with provider.”
         </p>
       </section>
 
-      {programs.length === 0 ? (
+      {reviewedOnlyFallback && !unavailable && (
+        <p className="card" role="status">
+          Public-source search is temporarily unavailable. Showing reviewed programs only.
+        </p>
+      )}
+
+      {unavailable ? (
+        <div className="card p-10 text-center" role="alert">
+          <h3 className="text-2xl font-bold">We couldn’t load training programs.</h3>
+          <p className="mt-3">Try again shortly or browse the training sources.</p>
+          <Link href="/training-sources" className="btn-dark mt-6">
+            Browse training sources
+          </Link>
+        </div>
+      ) : programs.length === 0 ? (
         <div className="card border-dashed p-10 text-center">
           <h3 className="text-2xl font-bold">
-            No matching training programs found
+            {activeFilters || currentPage > 1
+              ? 'No matching training programs found'
+              : 'No reviewed programs are available yet'}
           </h3>
-
           <p className="program-empty-copy mx-auto mt-3 max-w-2xl">
-            Try a different provider, location, program type, or turn off
-            Verified only.
+            Try a different location or include public sources in your search.
           </p>
-
-          <button type="button" onClick={clearFilters} className="btn-dark mt-6">
-            Clear filters
-          </button>
+          <Link href={activeFilters || currentPage > 1 ? '/programs' : '/training-sources'} className="btn-dark mt-6">
+            {activeFilters || currentPage > 1 ? 'Clear filters' : 'Browse training sources'}
+          </Link>
         </div>
       ) : (
         <>
@@ -475,7 +360,7 @@ export default function ProgramsExplorer({
                         Status:
                       </span>{' '}
                       {program.record_kind === 'program'
-                        ? 'Verified by Ara Skills'
+                        ? 'Reviewed by Ara Skills'
                         : 'Confirm with provider'}
                     </div>
                   </div>

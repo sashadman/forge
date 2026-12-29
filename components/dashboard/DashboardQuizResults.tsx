@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight } from 'lucide-react'
-import { TRADE_MAP, formatSalary } from '@/utils/trades'
+import { TRADE_MAP } from '@/utils/trades'
+import { TradeWage } from '@/components/trades/TradeSource'
 import type { TradeCategory } from '@/types'
 import DashboardEmptyState from '@/components/dashboard/DashboardEmptyState'
 
@@ -78,13 +79,9 @@ export default function DashboardQuizResults({
                       {result.score}%
                     </p>
 
-                    <p className="mt-4 text-xs font-semibold uppercase tracking-wide text-slate-500">
-                      Median salary
-                    </p>
-
-                    <p className="mt-1 font-bold text-slate-950">
-                      {formatSalary(trade.median_salary)}
-                    </p>
+                    <div className="mt-4">
+                      <TradeWage trade={trade} />
+                    </div>
                   </div>
                 </div>
 

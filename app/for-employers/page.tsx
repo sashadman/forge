@@ -14,6 +14,7 @@ import {
 import SiteNavbar from '@/components/layout/SiteNavbar'
 import ThemedPublicPage from '@/components/theme/ThemedPublicPage'
 import ThemedPublicSection from '@/components/theme/ThemedPublicSection'
+import { partnerFeesWaived } from '@/lib/billing/plans'
 import { siteConfig } from '@/config/site'
 
 export const metadata: Metadata = {
@@ -269,13 +270,15 @@ export default function ForEmployersPage() {
                 <p className="eyebrow-dark">Employer pricing</p>
 
                 <h2 className="section-title-dark mt-6">
-                  Start free, then upgrade when your hiring pipeline grows.
+                  {partnerFeesWaived
+                    ? 'Post jobs for free as an early partner.'
+                    : 'Start free, then upgrade as your hiring needs grow.'}
                 </h2>
 
                 <p className="lead-text-dark mt-5">
-                  Employers can test the platform with one reviewed opportunity. Paid
-                  plans unlock more active listings, applicant review tools, readiness
-                  snapshots, and priority visibility.
+                  {partnerFeesWaived
+                    ? 'Submit openings for review and manage applicants without a subscription or credit card.'
+                    : 'Start with one reviewed opportunity. Paid plans include more listings and applicant review tools.'}
                 </p>
               </div>
 
