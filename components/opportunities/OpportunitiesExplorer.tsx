@@ -149,7 +149,7 @@ export default function OpportunitiesExplorer({
         </div>
 
         <div className="mt-6 grid gap-4 xl:grid-cols-[1.2fr_0.8fr_0.8fr_0.8fr_auto_auto]">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 focus-within:border-orange-400 focus-within:ring-4 focus-within:ring-orange-100">
+          <div className="search-field">
             <Search className="h-5 w-5 text-slate-400" />
 
             <input
@@ -157,8 +157,7 @@ export default function OpportunitiesExplorer({
               aria-label="Search jobs and apprenticeships"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Search employer, career path, city, role..."
-              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-slate-400"
+              placeholder="Search jobs"
             />
           </div>
 

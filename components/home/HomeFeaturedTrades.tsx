@@ -7,28 +7,28 @@ const featuredTrades = [
     icon: Zap,
     description:
       'Install, maintain, and troubleshoot electrical systems across homes, businesses, and infrastructure.',
-    accent: 'from-orange-500 to-amber-400',
+    accent: 'bg-ara-orange-fill',
   },
   {
     name: 'HVAC Technician',
     icon: Wind,
     description:
       'Work with heating, cooling, and ventilation systems that keep buildings comfortable and efficient.',
-    accent: 'from-blue-500 to-sky-400',
+    accent: 'bg-ara-blue-fill',
   },
   {
     name: 'Solar Technician',
     icon: PanelsTopLeft,
     description:
       'Help expand clean energy by installing and maintaining solar systems in a growing market.',
-    accent: 'from-orange-500 to-amber-400',
+    accent: 'bg-ara-orange-fill',
   },
   {
     name: 'Plumber',
     icon: Droplets,
     description:
       'Build and repair piping, drainage, and water systems that keep homes and cities functioning.',
-    accent: 'from-blue-500 to-sky-400',
+    accent: 'bg-ara-blue-fill',
   },
 ]
 
@@ -62,7 +62,7 @@ export default function HomeFeaturedTrades() {
 
             return (
               <div key={trade.name} className="card card-hover overflow-hidden p-0">
-                <div className={`h-2 w-full bg-gradient-to-r ${trade.accent}`} />
+                <div className={`h-2 w-full ${trade.accent}`} />
 
                 <div className="p-6">
                   <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition group-hover:bg-orange-100 group-hover:text-ara-blue">

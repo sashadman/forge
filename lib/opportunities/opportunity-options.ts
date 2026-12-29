@@ -109,19 +109,19 @@ export function getOpportunityVerificationBadgeClass(
   status: OpportunityVerificationStatus
 ) {
   if (status === 'employer_verified' || status === 'admin_reviewed') {
-    return 'bg-green-50 text-green-700 ring-1 ring-green-200'
+    return 'bg-ara-blue-muted text-ara-primary ring-1 ring-ara-border-blue'
   }
 
   if (status === 'source_verified') {
-    return 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+    return 'bg-blue-50 text-ara-primary ring-1 ring-blue-200'
   }
 
   if (status === 'stale') {
-    return 'bg-orange-50 text-orange-700 ring-1 ring-orange-200'
+    return 'bg-orange-50 text-ara-primary ring-1 ring-orange-200'
   }
 
   if (status === 'expired' || status === 'rejected') {
-    return 'bg-red-50 text-red-700 ring-1 ring-red-200'
+    return 'bg-ara-orange-muted text-ara-primary ring-1 ring-ara-border-orange'
   }
 
   return 'bg-slate-100 text-slate-700 ring-1 ring-slate-200'

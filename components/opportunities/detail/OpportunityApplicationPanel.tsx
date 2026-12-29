@@ -287,7 +287,7 @@ export default function OpportunityApplicationPanel({
           type="button"
           onClick={handleWithdrawApplication}
           disabled={isPending}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-ara-primary transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-ara-primary transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
         >
           <XCircle className="h-4 w-4" />
           {isPending ? 'Withdrawing...' : 'Withdraw application'}

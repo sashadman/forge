@@ -70,7 +70,7 @@ export default function RemoveSavedProgramButton({
         type="button"
         onClick={removeSavedProgram}
         disabled={removing}
-        className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-orange-200 hover:bg-orange-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:opacity-60"
+        className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-600 transition hover:border-orange-200 hover:bg-orange-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
       >
         <X className="h-4 w-4" />
         {removing ? 'Removing...' : 'Remove'}

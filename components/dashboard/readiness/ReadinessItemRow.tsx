@@ -348,8 +348,8 @@ export default function ReadinessItemRow({
           : 'border-slate-200 bg-white'
       }`}
     >
-      <div className="p-5">
-        <div className="flex items-start gap-4">
+      <div className="p-4 sm:p-5">
+        <div className="grid grid-cols-[auto_1fr] items-start gap-3 sm:grid-cols-[auto_1fr_auto] sm:gap-4">
           <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-50 ring-1 ring-slate-200">
             {isPending ? (
               <Loader2 className="h-5 w-5 animate-spin text-ara-blue" />
@@ -358,26 +358,26 @@ export default function ReadinessItemRow({
             )}
           </div>
 
-          <div className="min-w-0 flex-1">
+          <div className="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-lg font-bold text-slate-950">
                 {config.label}
               </h3>
 
               {config.isRequired && (
-                <span className="rounded-full bg-orange-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ara-blue">
+                <span className="rounded-full bg-ara-orange-muted px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary">
                   Required
                 </span>
               )}
 
               {config.isSensitive && (
-                <span className="rounded-full bg-slate-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-slate-600">
+                <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600">
                   Private
                 </span>
               )}
 
               <span
-                className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase tracking-wide ${getStatusBadgeClass(
+                className={`rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${getStatusBadgeClass(
                   status
                 )}`}
               >
@@ -411,7 +411,7 @@ export default function ReadinessItemRow({
             )}
           </div>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className="flex items-center justify-end gap-1">
             <button
               type="button"
               onClick={() => setShowInfo((current) => !current)}
@@ -441,7 +441,7 @@ export default function ReadinessItemRow({
                 type="button"
                 onClick={handleCheckboxToggle}
                 disabled={isPending}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-blue-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl p-2 text-slate-400 transition hover:bg-blue-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
                 aria-label={complete ? 'Mark incomplete' : 'Mark complete'}
               >
                 {complete ? (
@@ -457,7 +457,7 @@ export default function ReadinessItemRow({
                 type="button"
                 onClick={handleExternalToggle}
                 disabled={isPending}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-blue-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl p-2 text-slate-400 transition hover:bg-blue-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
                 aria-label={complete ? 'Mark incomplete' : 'Mark complete'}
               >
                 {complete ? (
@@ -567,7 +567,7 @@ export default function ReadinessItemRow({
                       type="button"
                       onClick={handleRemoveFile}
                       disabled={isPending}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-ara-primary transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-ara-primary transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
                     >
                       <Trash2 className="h-4 w-4" />
                       Remove

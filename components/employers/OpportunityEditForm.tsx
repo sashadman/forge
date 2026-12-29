@@ -397,7 +397,7 @@ export default function OpportunityEditForm({
                 type="button"
                 onClick={deactivateListing}
                 disabled={deactivating}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-orange-100 px-6 py-3 font-semibold text-ara-primary transition hover:bg-orange-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-orange-100 px-6 py-3 font-semibold text-ara-primary transition hover:bg-orange-200 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
               >
                 {deactivating ? 'Deactivating...' : 'Deactivate listing'}
               </button>

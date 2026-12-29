@@ -116,7 +116,7 @@ export default function ReadinessPanel({
     <div className="space-y-8">
       <ReadinessScoreHeader score={score} />
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6">
+      <section className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
           <div>
             <p className="eyebrow">Application preparation</p>
@@ -174,7 +174,7 @@ export default function ReadinessPanel({
         </div>
       </section>
 
-      <section className="rounded-3xl border border-slate-200 bg-white p-6">
+      <section className="rounded-3xl border border-slate-200 bg-white p-4 sm:p-6">
         <div className="flex flex-col justify-between gap-4 lg:flex-row lg:items-center">
           <div>
             <p className="eyebrow">Readiness items</p>
@@ -182,7 +182,7 @@ export default function ReadinessPanel({
             <h2 className="section-title mt-3">Build your application profile</h2>
           </div>
 
-          <div className="inline-flex rounded-2xl bg-slate-100 p-1">
+          <div className="grid grid-cols-3 gap-1 rounded-2xl bg-blue-50 p-1 sm:flex">
             <ReadinessTabButton
               active={activeTab === 'required'}
               label="Required"
@@ -273,14 +273,15 @@ function ReadinessTabButton({
     <button
       type="button"
       onClick={onClick}
-      className={`rounded-xl px-4 py-2 text-sm font-semibold transition ${
+      aria-pressed={active}
+      className={`flex flex-col items-center justify-center gap-1 rounded-xl px-1 py-2 text-xs font-bold text-ara-primary transition sm:flex-row sm:gap-2 sm:px-4 sm:text-sm ${
         active
-          ? 'bg-white text-slate-950 shadow-sm'
-          : 'text-slate-500 hover:text-slate-700'
+          ? 'bg-ara-blue-fill shadow-sm'
+          : 'hover:bg-ara-blue-muted'
       }`}
     >
       <span>{label}</span>
-      <span className="ml-2 rounded-full bg-slate-200 px-2 py-0.5 text-xs text-slate-600">
+      <span className="rounded-full bg-white px-2 py-0.5 text-xs">
         {count}
       </span>
     </button>

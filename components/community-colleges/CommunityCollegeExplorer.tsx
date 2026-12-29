@@ -86,15 +86,14 @@ export default function CommunityCollegeExplorer({
         </div>
 
         <div className="mt-6 grid gap-4 lg:grid-cols-[1.2fr_0.8fr_auto]">
-          <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 focus-within:border-orange-400 focus-within:ring-4 focus-within:ring-orange-100">
+          <div className="search-field">
             <Search className="h-5 w-5 text-slate-400" />
 
             <input
               type="search"
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
-              placeholder="Search college, district, city, county..."
-              className="w-full bg-transparent text-sm font-medium outline-none placeholder:text-slate-400"
+              placeholder="Search colleges"
             />
           </div>
 

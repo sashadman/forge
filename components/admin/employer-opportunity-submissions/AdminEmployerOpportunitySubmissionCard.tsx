@@ -300,7 +300,7 @@ export default function AdminEmployerOpportunitySubmissionCard({
             <button
               type="submit"
               disabled={working}
-              className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-5 py-3 text-sm font-bold text-ara-primary transition hover:bg-orange-100 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-5 py-3 text-sm font-bold text-ara-primary transition hover:bg-orange-100 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
             >
               {working ? 'Working...' : 'Reject submission'}
               <XCircle className="h-4 w-4" />

@@ -43,7 +43,7 @@ export default function TradesExplorer() {
               Career path search
             </label>
 
-            <div className="flex items-center gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-4 focus-within:border-orange-400 focus-within:ring-4 focus-within:ring-orange-100">
+            <div className="search-field">
               <Search className="h-5 w-5 text-slate-400" />
 
               <input
@@ -51,8 +51,7 @@ export default function TradesExplorer() {
                 type="search"
                 value={searchTerm}
                 onChange={(event) => setSearchTerm(event.target.value)}
-                placeholder="Search electrician, HVAC, solar, welding, salary, skills..."
-                className="w-full bg-transparent text-sm font-medium text-slate-900 outline-none placeholder:text-slate-400"
+                placeholder="Search careers or skills"
               />
             </div>
 

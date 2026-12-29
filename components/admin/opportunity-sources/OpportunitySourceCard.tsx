@@ -173,7 +173,7 @@ export default function OpportunitySourceCard({
             type="button"
             onClick={handleToggleActive}
             disabled={isPending}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50 disabled:cursor-not-allowed disabled:bg-slate-100 disabled:text-ara-muted"
           >
             <Power className="h-4 w-4" />
             {source.is_active ? 'Deactivate' : 'Activate'}

@@ -45,7 +45,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
           <div className="section-shell relative py-16">
             <Link
               href="/jobs"
-              className="inline-flex items-center gap-2 text-sm font-bold text-ara-primary transition hover:text-ara-primary"
+              className="inline-flex items-center gap-2 text-sm font-bold text-ara-primary hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to jobs

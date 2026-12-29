@@ -103,15 +103,15 @@ export function getSourceReliabilityLabel(level: SourceReliabilityLevel) {
 
 export function getSourceReliabilityBadgeClass(level: SourceReliabilityLevel) {
   if (level === 'official') {
-    return 'bg-green-50 text-green-700 ring-1 ring-green-200'
+    return 'bg-ara-blue-muted text-ara-primary ring-1 ring-ara-border-blue'
   }
 
   if (level === 'trusted') {
-    return 'bg-blue-50 text-blue-700 ring-1 ring-blue-200'
+    return 'bg-blue-50 text-ara-primary ring-1 ring-blue-200'
   }
 
   if (level === 'needs_review') {
-    return 'bg-orange-50 text-orange-700 ring-1 ring-orange-200'
+    return 'bg-orange-50 text-ara-primary ring-1 ring-orange-200'
   }
 
   return 'bg-slate-100 text-slate-700 ring-1 ring-slate-200'

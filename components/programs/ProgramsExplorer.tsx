@@ -202,7 +202,7 @@ export default function ProgramsExplorer({
           method="get"
           className="mt-6 grid gap-4 sm:grid-cols-2 xl:grid-cols-[1.2fr_0.8fr_0.6fr_auto_auto_auto]"
         >
-          <div className="program-search-field">
+          <div className="search-field">
             <Search className="h-5 w-5" style={{ color: 'var(--text-muted)' }} />
 
             <input
@@ -211,8 +211,7 @@ export default function ProgramsExplorer({
               aria-label="Search training programs"
               defaultValue={searchQuery}
               maxLength={120}
-              placeholder="Search provider, program, city, state, trade..."
-              className="program-search-input"
+              placeholder="Search programs"
             />
           </div>
 

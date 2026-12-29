@@ -489,15 +489,15 @@ function LiveCountCard({
 
 function EnvStatusCard({ label, ready }: { label: string; ready: boolean }) {
   return (
-    <div className="mini-card-white">
+    <div className="mini-card-white min-w-0">
       <div className="flex items-center gap-2">
         {ready ? (
-          <CheckCircle2 className="h-5 w-5 text-ara-primary" />
+          <CheckCircle2 className="h-5 w-5 shrink-0 text-ara-primary" />
         ) : (
-          <AlertTriangle className="h-5 w-5 text-ara-blue" />
+          <AlertTriangle className="h-5 w-5 shrink-0 text-ara-blue" />
         )}
 
-        <p className="font-bold text-slate-950">{label}</p>
+        <p className="font-mono text-sm font-bold text-ara-primary [overflow-wrap:anywhere]">{label}</p>
       </div>
 
       <p className="mt-3 text-sm font-semibold text-slate-600">

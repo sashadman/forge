@@ -85,9 +85,9 @@ export default function MissionNav() {
       }}
     >
       <div className="section-shell py-4">
-        <div className="flex flex-col gap-4 xl:flex-row xl:items-center xl:justify-between">
+        <div className="flex flex-col gap-3">
           {/* Label */}
-          <div>
+          <div className="flex flex-wrap items-baseline gap-x-4 gap-y-1">
             <p
               className="text-xs font-black uppercase tracking-widest"
               style={{ color: 'var(--blue)', fontFamily: 'var(--font-display)' }}
@@ -104,7 +104,7 @@ export default function MissionNav() {
             className="min-w-0 rounded-2xl p-3"
             style={{ background: 'var(--bg-raised)', border: '1px solid var(--border)' }}
           >
-            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
+            <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
               {missions.map((mission, index) => {
                 const Icon = mission.icon
                 const isActive = mission.href === pathname
@@ -142,7 +142,7 @@ export default function MissionNav() {
                   <Link
                     key={mission.href}
                     href={mission.href}
-                    className="group rounded-xl p-3 transition-all"
+                    className="group rounded-xl p-2 transition-all sm:p-3"
                     style={{
                       border: `1px solid ${cardBorder}`,
                       background: cardBg,
@@ -176,7 +176,7 @@ export default function MissionNav() {
 
                       <div className="min-w-0">
                         <p
-                          className="truncate text-sm font-black"
+                          className="text-sm font-black"
                           style={{
                             color: isActive ? 'var(--blue)' : 'var(--text-primary)',
                             fontFamily: 'var(--font-display)',
@@ -185,7 +185,7 @@ export default function MissionNav() {
                           {mission.shortLabel}
                         </p>
                         <p
-                          className="hidden truncate text-xs lg:block"
+                          className="hidden text-xs sm:block"
                           style={{ color: 'var(--text-muted)' }}
                         >
                           {mission.description}

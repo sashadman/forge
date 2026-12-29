@@ -121,7 +121,13 @@
 
   .section-shell { @apply mx-auto max-w-7xl px-5 sm:px-8; }
   .section-padding { @apply py-16 sm:py-24; }
-  .section-body { background: var(--bg-void); }
+  /* Keep raised cards above the hero without collapsing their top margin. */
+  .section-body {
+    position: relative;
+    display: flow-root;
+    background: var(--bg-void);
+    color: var(--text-primary);
+  }
   .section-white { background: var(--bg-base); }
 
   .page-hero,
@@ -310,10 +316,11 @@
   }
 
   .select-field {
-    background: var(--bg-input);
+    min-width: 0;
+    background-color: var(--bg-input);
     border: 1px solid var(--border-strong);
     border-radius: var(--radius-md);
-    padding: 12px 16px;
+    padding: 12px 36px 12px 16px;
     font-family: var(--font-body);
     font-size: 16px;
     font-weight: 500;
@@ -340,12 +347,13 @@
 }
 
 /* ═══════════════════════════════════════════════════════════
-   PROGRAM SEARCH
+   DIRECTORY SEARCH
 ═══════════════════════════════════════════════════════════ */
 
 @layer components {
-  .program-search-field {
+  .search-field {
     display: flex;
+    min-width: 0;
     align-items: center;
     gap: 12px;
     border-radius: 1rem;
@@ -355,21 +363,27 @@
     transition: border-color var(--transition), box-shadow var(--transition), background var(--transition);
   }
 
-  .program-search-field:focus-within {
+  .search-field:focus-within {
     border-color: var(--blue);
     box-shadow: 0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent);
   }
 
-  .program-search-input {
+  .search-field svg { flex-shrink: 0; }
+
+  .search-field input[type="search"] {
+    min-width: 0;
     width: 100%;
+    border: 0;
+    box-shadow: none;
+    padding: 0;
     background: transparent;
     color: var(--text-primary);
-    font-size: 0.875rem;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: 500;
     outline: none;
   }
 
-  .program-search-input::placeholder {
+  .search-field input::placeholder {
     color: var(--text-muted);
   }
 

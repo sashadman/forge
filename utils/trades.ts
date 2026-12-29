@@ -426,11 +426,14 @@ export function formatSalaryRange(min: number, max: number): string {
   return `${formatSalary(min)} – ${formatSalary(max)}`
 }
 
+const tradeBlue = { bg: 'bg-ara-blue-muted', text: 'text-ara-primary', border: 'border-ara-border-blue' }
+const tradeOrange = { bg: 'bg-ara-orange-muted', text: 'text-ara-primary', border: 'border-ara-border-orange' }
+
 export const TRADE_COLORS: Record<string, { bg: string; text: string; border: string }> = {
-  amber:  { bg: 'bg-amber-50',  text: 'text-amber-700',  border: 'border-amber-200' },
-  blue:   { bg: 'bg-blue-50',   text: 'text-blue-700',   border: 'border-blue-200' },
-  teal:   { bg: 'bg-teal-50',   text: 'text-teal-700',   border: 'border-teal-200' },
-  orange: { bg: 'bg-orange-50', text: 'text-orange-700', border: 'border-orange-200' },
-  yellow: { bg: 'bg-yellow-50', text: 'text-yellow-700', border: 'border-yellow-200' },
-  slate:  { bg: 'bg-slate-50',  text: 'text-slate-700',  border: 'border-slate-200' },
+  amber: tradeOrange,
+  blue: tradeBlue,
+  teal: tradeBlue,
+  orange: tradeOrange,
+  yellow: tradeOrange,
+  slate: tradeBlue,
 }
