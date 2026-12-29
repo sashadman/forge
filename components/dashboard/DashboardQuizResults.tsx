@@ -44,7 +44,7 @@ export default function DashboardQuizResults({
                 <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
                   <div>
                     <div className="flex items-center gap-3">
-                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 font-bold text-white">
+                      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ara-orange-fill font-bold text-ara-primary">
                         {result.rank}
                       </span>
 

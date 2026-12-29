@@ -46,18 +46,16 @@ export default function TradesPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-24">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Career paths</p>
+            <p className="eyebrow">Career paths</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Compare skilled-trades career paths before choosing your next move.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Explore high-demand skilled-trades careers, understand training
               pathways, compare earning potential, and build a practical route
               toward jobs, apprenticeships, and long-term growth.
@@ -71,16 +69,16 @@ export default function TradesPage() {
                   <Link
                     key={card.title}
                     href={card.href}
-                    className="card-dark group transition hover:-translate-y-1 hover:border-orange-400/30"
+                    className="card group transition hover:-translate-y-1 hover:border-orange-400/30"
                   >
-                    <Icon className="h-6 w-6 text-orange-300" />
+                    <Icon className="h-6 w-6 text-ara-primary" />
 
                     <div className="mt-4 flex items-center justify-between gap-3">
-                      <p className="font-bold text-white">{card.title}</p>
-                      <ArrowRight className="h-4 w-4 text-orange-300 transition group-hover:translate-x-1" />
+                      <p className="font-bold text-ara-primary">{card.title}</p>
+                      <ArrowRight className="h-4 w-4 text-ara-primary transition group-hover:translate-x-1" />
                     </div>
 
-                    <p className="mt-2 text-sm leading-6 text-slate-300">
+                    <p className="mt-2 text-sm leading-6 text-ara-secondary">
                       {card.description}
                     </p>
                   </Link>
@@ -113,23 +111,23 @@ export default function TradesPage() {
 
       <ThemedPublicSection className="pb-24">
         <div className="section-shell">
-          <div className="dark-panel px-8 py-14 md:px-14">
-            <div className="dark-panel-content grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center">
+          <div className="feature-panel px-8 py-14 md:px-14">
+            <div className="relative grid gap-10 md:grid-cols-[1.2fr_0.8fr] md:items-center">
               <div>
-                <p className="eyebrow-dark">Need help choosing?</p>
+                <p className="eyebrow">Need help choosing?</p>
 
-                <h2 className="section-title-dark mt-4">
+                <h2 className="section-title mt-4">
                   Match your strengths with a practical career path.
                 </h2>
 
-                <p className="lead-text-dark mt-5 max-w-2xl">
+                <p className="lead-text mt-5 max-w-2xl">
                   Take the career quiz to compare your interests, work style,
                   and goals with different skilled-trades paths.
                 </p>
               </div>
 
               <div className="flex md:justify-end">
-                <Link href="/quiz" className="btn-light px-7 py-4">
+                <Link href="/quiz" className="btn-primary px-7 py-4">
                   Take the quiz
                   <ArrowRight className="h-4 w-4" />
                 </Link>

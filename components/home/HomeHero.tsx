@@ -39,21 +39,19 @@ const audiencePaths = [
 
 export default function HomeHero() {
   return (
-    <section className="hero-dark">
-      <div className="hero-fade" />
-
+    <section className="page-hero">
       <div className="section-shell relative grid gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center lg:py-28">
         <div>
-          <p className="eyebrow-dark items-center gap-2">
+          <p className="eyebrow items-center gap-2">
             <Sparkles className="h-4 w-4" />
             Skilled-trades pathway platform
           </p>
 
-          <h1 className="mt-6 max-w-4xl text-5xl font-bold tracking-tight text-white sm:text-6xl lg:text-7xl">
+          <h1 className="mt-6 max-w-4xl text-5xl font-bold tracking-tight text-ara-primary sm:text-6xl lg:text-7xl">
             Choose the right path into skilled-trades work.
           </h1>
 
-          <p className="lead-text-dark mt-6 max-w-3xl">
+          <p className="lead-text mt-6 max-w-3xl">
             {siteConfig.name} organizes the journey for career seekers,
             employers, and training providers so each user sees the next step
             that matches their role.
@@ -65,13 +63,13 @@ export default function HomeHero() {
               <ArrowRight className="h-4 w-4" />
             </Link>
 
-            <Link href="/for-employers" className="btn-outline-dark px-7 py-4">
+            <Link href="/for-employers" className="btn-outline px-7 py-4">
               I am an employer
             </Link>
           </div>
         </div>
 
-        <div className="rounded-[2.25rem] border border-white/10 bg-white/[0.08] p-5 shadow-2xl shadow-black/30 backdrop-blur">
+        <div className="rounded-[2.25rem] border border-ara-border bg-white p-5 shadow-card">
           <div className="rounded-[1.75rem] bg-white/95 p-6 text-slate-950 shadow-xl">
             <div className="flex items-center gap-3">
               <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-2xl bg-white p-1.5 ring-1 ring-slate-200">

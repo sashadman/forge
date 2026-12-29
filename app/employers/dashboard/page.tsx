@@ -266,7 +266,7 @@ export default async function EmployerDashboardPage() {
         description={`Review ${employer.name}, manage submitted opportunities, and follow up with applicants through one employer workspace.`}
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             <EmployerMetricCard
@@ -380,7 +380,7 @@ export default async function EmployerDashboardPage() {
                 </div>
 
                 <div className="mt-8 grid gap-3">
-                  <Link href={`/employers/${employer.slug}`} className="btn-dark w-full">
+                  <Link href={`/employers/${employer.slug}`} className="btn-secondary w-full">
                     View public profile
                     <ExternalLink className="h-4 w-4" />
                   </Link>
@@ -534,7 +534,7 @@ export default async function EmployerDashboardPage() {
                         <div className="mt-6 flex flex-col gap-3 sm:flex-row">
                           <Link
                             href={`/opportunities/${opportunity.slug}`}
-                            className="btn-dark px-5 py-3 text-sm"
+                            className="btn-secondary px-5 py-3 text-sm"
                           >
                             View public listing
                             <ExternalLink className="h-4 w-4" />

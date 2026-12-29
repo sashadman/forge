@@ -4,9 +4,7 @@ import { siteConfig } from '@/config/site'
 
 export default function DashboardHero() {
   return (
-    <section className="hero-dark">
-      <div className="hero-fade" />
-
+    <section className="page-hero">
       <div className="section-shell relative py-14">
         <span className="eyebrow">
           <Zap className="h-3 w-3" aria-hidden="true" />
@@ -15,12 +13,12 @@ export default function DashboardHero() {
 
         <div className="mt-5 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
-            <h1 className="page-title-dark mt-3">
+            <h1 className="page-title mt-3">
               Welcome to{' '}
-              <span style={{ color: 'var(--cyan)' }}>{siteConfig.name}</span>
+              <span style={{ color: 'var(--blue)' }}>{siteConfig.name}</span>
             </h1>
 
-            <p className="lead-text-dark mt-4 max-w-xl">
+            <p className="lead-text mt-4 max-w-xl">
               Continue comparing career paths, review your quiz results, and
               build your career readiness.
             </p>

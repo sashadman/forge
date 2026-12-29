@@ -1,5 +1,3 @@
-'use client'
-
 import Link from 'next/link'
 import {
   ArrowRight,
@@ -25,10 +23,6 @@ export type RoleCardData = {
   icon: RoleIcon
   size: 'large' | 'small'
   steps: string[]
-  accentColor: string
-  accentMuted: string
-  accentBorder: string
-  glowColor: string
 }
 
 export default function RoleCard({ role }: { role: RoleCardData }) {
@@ -38,44 +32,12 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
   return (
     <Link
       href={role.href}
-      className="group relative overflow-hidden block"
+      className="card card-hover group relative block overflow-hidden rounded-[2rem] p-7"
       style={{
-        borderRadius: '2.25rem',
-        border: '1px solid var(--border-mid)',
-        background: 'var(--bg-raised)',
         minHeight: isLarge ? '30rem' : undefined,
-        padding: isLarge ? 'clamp(24px, 3.5vw, 40px)' : '28px',
-        transition: 'border-color 200ms, transform 200ms, box-shadow 200ms',
-        textDecoration: 'none',
-        color: 'inherit',
-      }}
-      onMouseEnter={(e) => {
-        const el = e.currentTarget
-        el.style.borderColor = role.accentBorder
-        el.style.transform = 'translateY(-3px)'
-        el.style.boxShadow = `0 16px 48px rgba(0,0,0,0.3), 0 0 32px ${role.glowColor}`
-      }}
-      onMouseLeave={(e) => {
-        const el = e.currentTarget
-        el.style.borderColor = 'var(--border-mid)'
-        el.style.transform = 'none'
-        el.style.boxShadow = 'none'
+        padding: isLarge ? 'clamp(24px, 3.5vw, 40px)' : undefined,
       }}
     >
-      {/* Corner glow */}
-      <div
-        className="pointer-events-none absolute"
-        style={{
-          top: '-5rem',
-          right: '-5rem',
-          width: '18rem',
-          height: '18rem',
-          borderRadius: '50%',
-          background: `radial-gradient(circle, ${role.glowColor} 0%, transparent 70%)`,
-        }}
-        aria-hidden="true"
-      />
-
       <div className="relative flex h-full flex-col">
         {/* Top row: icon + arrow */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
@@ -84,12 +46,12 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
               width: isLarge ? '60px' : '52px',
               height: isLarge ? '60px' : '52px',
               borderRadius: '16px',
-              background: role.accentMuted,
-              border: `1px solid ${role.accentBorder}`,
+              background: 'var(--blue-muted)',
+              border: `1px solid var(--border-mid)`,
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: role.accentColor,
+              color: 'var(--text-primary)',
               flexShrink: 0,
             }}
           >
@@ -123,13 +85,13 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
               display: 'inline-flex',
               alignItems: 'center',
               fontFamily: 'var(--font-display)',
-              fontSize: '10px',
+              fontSize: '12px',
               fontWeight: 800,
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
-              color: role.accentColor,
-              background: role.accentMuted,
-              border: `1px solid ${role.accentBorder}`,
+              color: 'var(--text-primary)',
+              background: 'var(--blue-muted)',
+              border: `1px solid var(--border-mid)`,
               borderRadius: '6px',
               padding: '3px 8px',
               marginBottom: '14px',
@@ -183,11 +145,10 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
               <span
                 style={{
                   fontFamily: 'var(--font-mono)',
-                  fontSize: '10px',
+                  fontSize: '12px',
                   fontWeight: 700,
                   letterSpacing: '0.1em',
-                  color: role.accentColor,
-                  opacity: 0.8,
+                  color: 'var(--text-primary)',
                   minWidth: '18px',
                 }}
               >
@@ -209,19 +170,7 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
 
         {/* Bottom CTA */}
         <div style={{ marginTop: 'auto', paddingTop: '28px' }}>
-          <div
-            style={{
-              display: 'inline-flex',
-              alignItems: 'center',
-              gap: '8px',
-              fontFamily: 'var(--font-display)',
-              fontSize: '13px',
-              fontWeight: 800,
-              letterSpacing: '0.04em',
-              textTransform: 'uppercase',
-              color: role.accentColor,
-            }}
-          >
+          <div className="btn-primary">
             Enter {role.title} path
             <ArrowRight style={{ width: '15px', height: '15px' }} />
           </div>

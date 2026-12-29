@@ -217,7 +217,7 @@ export default function TrainingSourceExplorer({
             type="button"
             onClick={clearFilters}
             disabled={!activeFilters}
-            className="btn-outline rounded-2xl px-4 py-3 disabled:cursor-not-allowed disabled:opacity-50"
+            className="btn-outline rounded-2xl px-4 py-3 disabled:cursor-not-allowed"
           >
             <SlidersHorizontal className="h-4 w-4" />
             Clear
@@ -256,7 +256,7 @@ export default function TrainingSourceExplorer({
                   )}
                 </div>
 
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ara-blue-fill text-ara-primary">
                   <DatabaseZap className="h-5 w-5" />
                 </div>
               </div>
@@ -323,7 +323,7 @@ export default function TrainingSourceExplorer({
             Try a different source name, authority, source type, or state.
           </p>
 
-          <button type="button" onClick={clearFilters} className="btn-dark mt-6">
+          <button type="button" onClick={clearFilters} className="btn-secondary mt-6">
             Clear filters
           </button>
         </section>

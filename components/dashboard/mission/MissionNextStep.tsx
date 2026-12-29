@@ -21,38 +21,35 @@ export default function MissionNextStep({
   secondaryLabel = 'Return to mission hub',
 }: MissionNextStepProps) {
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-8 text-white shadow-2xl shadow-slate-950/20">
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/8 via-slate-700/10 to-slate-700/8" />
-      <div className="absolute -right-20 -top-20 h-56 w-56 rounded-full bg-indigo-500/8 blur-xl" />
-      <div className="absolute -bottom-20 left-10 h-56 w-56 rounded-full bg-cyan-500/10 blur-xl" />
+    <section className="relative overflow-hidden rounded-[2rem] feature-panel p-8">
 
       <div className="relative grid gap-6 lg:grid-cols-[auto_1fr_auto] lg:items-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-indigo-300 ring-1 ring-white/15">
+        <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
           <CheckCircle2 className="h-8 w-8" />
         </div>
 
         <div>
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-indigo-300">
+          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-ara-primary">
             <Sparkles className="h-4 w-4" />
             {eyebrow}
           </div>
 
           <h2 className="mt-3 text-3xl font-black tracking-tight">{title}</h2>
 
-          <p className="mt-3 max-w-3xl leading-7 text-slate-300">
+          <p className="mt-3 max-w-3xl leading-7 text-ara-secondary">
             {description}
           </p>
         </div>
 
         <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-          <Link href={primaryHref} className="btn-light whitespace-nowrap">
+          <Link href={primaryHref} className="btn-primary whitespace-nowrap">
             {primaryLabel}
             <ArrowRight className="h-4 w-4" />
           </Link>
 
           <Link
             href={secondaryHref}
-            className="inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-6 py-3 font-bold text-white transition hover:border-cyan-300/40 hover:bg-white/15"
+            className="btn-outline"
           >
             <Home className="h-4 w-4" />
             {secondaryLabel}

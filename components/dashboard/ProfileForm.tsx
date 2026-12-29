@@ -117,7 +117,7 @@ export default function ProfileForm({
         </div>
       )}
 
-      <button type="submit" disabled={saving} className="btn-dark w-full rounded-2xl">
+      <button type="submit" disabled={saving} className="btn-secondary w-full rounded-2xl">
         {saving ? 'Saving...' : 'Save profile'}
       </button>
     </form>

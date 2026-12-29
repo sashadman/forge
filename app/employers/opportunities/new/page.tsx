@@ -37,18 +37,16 @@ export default async function NewOpportunityPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Employer opportunity</p>
+            <p className="eyebrow">Employer opportunity</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Create a real opportunity listing.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Add a real job, apprenticeship, trainee role, or pre-apprenticeship
               opportunity connected to {employer.name}. Do not post test,
               placeholder, or fake listings.
@@ -57,7 +55,7 @@ export default async function NewOpportunityPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12">
             <OpportunityForm employerId={employer.id} employerSlug={employer.slug} />

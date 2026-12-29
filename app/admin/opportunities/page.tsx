@@ -48,10 +48,10 @@ export default async function AdminOpportunitiesPage({
         eyebrow="Admin opportunity review"
         title="Keep opportunity listings useful, current, and trustworthy."
         description="Review real opportunity listings by visibility, verification status, employer, source, and data quality before seekers rely on them."
-        actions={<BackLink href="/admin" label="Back to admin" variant="light" />}
+        actions={<BackLink href="/admin" label="Back to admin" />}
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <AdminOpportunityMetrics stats={stats} />
 
@@ -108,14 +108,14 @@ export default async function AdminOpportunitiesPage({
             </div>
           )}
 
-          <section className="mt-8 rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl">
+          <section className="mt-8 rounded-[2rem] feature-panel p-8">
             <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-orange-300 ring-1 ring-white/15">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
                 <Database className="h-8 w-8" />
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   Review standard
                 </p>
 
@@ -123,7 +123,7 @@ export default async function AdminOpportunitiesPage({
                   Quality beats volume.
                 </h2>
 
-                <p className="mt-4 max-w-4xl leading-7 text-slate-300">
+                <p className="mt-4 max-w-4xl leading-7 text-ara-secondary">
                   A smaller set of current, sourced, real listings is more
                   valuable than a broad list of stale or unclear opportunities.
                   Review inactive, stale, and unverified records before showing
@@ -131,13 +131,13 @@ export default async function AdminOpportunitiesPage({
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/admin/data-expansion" className="btn-light">
+                  <Link href="/admin/data-expansion" className="btn-primary">
                     Open data expansion
                   </Link>
 
                   <Link
                     href="/admin/opportunity-sources"
-                    className="btn-outline border-white/20 bg-white/10 text-white hover:bg-white/15"
+                    className="btn-outline"
                   >
                     Review sources
                   </Link>

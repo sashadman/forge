@@ -249,7 +249,7 @@ export default function ProgramCandidateReviewForm({
           type="button"
           onClick={handlePublish}
           disabled={isPending || alreadyPublished || verificationStatus === 'rejected'}
-          className="btn-primary w-full disabled:cursor-not-allowed disabled:opacity-50"
+          className="btn-primary w-full disabled:cursor-not-allowed"
         >
           {isPending ? (
             <Loader2 className="h-4 w-4 animate-spin" />

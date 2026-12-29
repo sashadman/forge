@@ -29,10 +29,10 @@ export default async function AdminDataExpansionPage() {
         eyebrow="Admin data expansion"
         title="Expand real listings without losing trust."
         description="Use official and trusted sources to grow the opportunity database. Every listing should be real, attributed, reviewed, and current."
-        actions={<BackLink href="/admin" label="Back to admin" variant="light" />}
+        actions={<BackLink href="/admin" label="Back to admin" />}
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <DataExpansionMetrics stats={stats} />
 
@@ -55,14 +55,14 @@ export default async function AdminDataExpansionPage() {
             <RealListingWorkflow recentOpportunities={recentOpportunities} />
           </div>
 
-          <section className="mt-8 rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl">
+          <section className="mt-8 rounded-[2rem] feature-panel p-8">
             <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-orange-300 ring-1 ring-white/15">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
                 <Database className="h-8 w-8" />
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   Data integrity
                 </p>
 
@@ -70,20 +70,20 @@ export default async function AdminDataExpansionPage() {
                   Every public record should answer: where did this come from?
                 </h2>
 
-                <p className="mt-4 max-w-4xl leading-7 text-slate-300">
+                <p className="mt-4 max-w-4xl leading-7 text-ara-secondary">
                   Keep source names, external URLs, verification status, and
                   review timing attached to opportunities. This protects seeker
                   trust and makes future scaling safer.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/admin/opportunity-sources" className="btn-light">
+                  <Link href="/admin/opportunity-sources" className="btn-primary">
                     Manage sources
                   </Link>
 
                   <Link
                     href="/admin/opportunities"
-                    className="btn-outline border-white/20 bg-white/10 text-white hover:bg-white/15"
+                    className="btn-outline"
                   >
                     Review opportunities
                   </Link>

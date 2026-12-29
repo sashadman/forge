@@ -80,24 +80,21 @@ export default async function ProgramsPage({ searchParams }: ProgramsPageProps) 
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-12">
           <BackLink
             href="/trades"
             label="Back to career paths"
-            variant="light"
           />
 
           <div className="mt-6 max-w-4xl">
-            <p className="eyebrow-dark">Training programs</p>
+            <p className="eyebrow">Training programs</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Compare skilled-trades training programs.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Start with reviewed programs, or include public sources to expand
               your search. Check dates, costs, and enrollment with the provider.
             </p>

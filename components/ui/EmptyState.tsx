@@ -56,7 +56,7 @@ export default function EmptyState({
         {(primaryHref || secondaryHref) && (
           <div className="flex shrink-0 flex-col gap-3 sm:flex-row lg:flex-col">
             {primaryHref && primaryLabel && (
-              <Link href={primaryHref} className="btn-dark">
+              <Link href={primaryHref} className="btn-secondary">
                 {primaryLabel}
                 <ArrowRight className="h-4 w-4" />
               </Link>

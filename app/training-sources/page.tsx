@@ -50,18 +50,16 @@ export default async function TrainingSourcesPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Verified training sources</p>
+            <p className="eyebrow">Verified training sources</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Explore the official sources behind the program directory.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               The program directory is built from official education,
               apprenticeship, workforce, and provider sources. Public programs
               are published only after candidate records are reviewed and

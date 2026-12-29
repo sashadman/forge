@@ -35,22 +35,20 @@ export default async function EmployerJobsPage() {
       <SiteNavbar />
 
       <main className="page-shell">
-        <section className="hero-dark">
-          <div className="hero-fade" />
-
+        <section className="page-hero">
           <div className="section-shell relative py-14">
-            <p className="eyebrow-dark">
+            <p className="eyebrow">
               <BriefcaseBusiness className="h-4 w-4" />
               Employer workspace
             </p>
 
             <div className="mt-5 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <h1 className="page-title-dark max-w-4xl">
+                <h1 className="page-title max-w-4xl">
                   Manage jobs
                 </h1>
 
-                <p className="lead-text-dark mt-4 max-w-3xl">
+                <p className="lead-text mt-4 max-w-3xl">
                   Create, review, and manage your Ara Skills job posts.
                 </p>
               </div>

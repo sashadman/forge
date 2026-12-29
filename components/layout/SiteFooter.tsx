@@ -104,8 +104,8 @@ export default function SiteFooter() {
                       color: 'var(--text-secondary)',
                     }}
                     onMouseEnter={(e) => {
-                      e.currentTarget.style.color = 'var(--cyan)'
-                      e.currentTarget.style.borderColor = 'var(--border-cyan)'
+                      e.currentTarget.style.color = 'var(--blue)'
+                      e.currentTarget.style.borderColor = 'var(--border-blue)'
                     }}
                     onMouseLeave={(e) => {
                       e.currentTarget.style.color = 'var(--text-secondary)'
@@ -135,7 +135,7 @@ export default function SiteFooter() {
                     href={link.href}
                     className="text-sm font-medium transition-colors"
                     style={{ color: 'var(--text-secondary)' }}
-                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--cyan)')}
+                    onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--blue)')}
                     onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                   >
                     {link.label}

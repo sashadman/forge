@@ -124,17 +124,10 @@ export default function AuthNav() {
   const loadingClass =
     'hidden h-10 w-32 rounded-[var(--radius-pill)] bg-[var(--bg-raised)] sm:block'
 
-  const secondaryButtonClass =
-    'rounded-[var(--radius-pill)] border border-[var(--border-mid)] px-5 py-2 text-sm font-bold text-[var(--text-secondary)] transition hover:border-[var(--border-cyan)] hover:bg-[var(--cyan-muted)] hover:text-[var(--cyan)]'
-
-  const signInButtonClass =
-    'hidden rounded-[var(--radius-pill)] border border-[var(--border-mid)] px-5 py-2 text-sm font-bold text-[var(--text-secondary)] transition hover:border-[var(--border-cyan)] hover:bg-[var(--cyan-muted)] hover:text-[var(--cyan)] sm:inline-flex'
-
-  const adminButtonClass =
-    'rounded-[var(--radius-pill)] border border-[rgba(255,179,0,0.25)] bg-[var(--amber-muted)] px-5 py-2 text-sm font-bold text-[var(--amber)] transition hover:shadow-[var(--amber-glow)]'
-
-  const signOutButtonClass =
-    'rounded-[var(--radius-pill)] bg-[var(--text-primary)] px-5 py-2 text-sm font-bold text-[var(--bg-void)] transition hover:bg-[var(--cyan)]'
+  const secondaryButtonClass = 'btn-outline px-5 py-2'
+  const signInButtonClass = 'btn-primary px-5 py-2'
+  const adminButtonClass = 'btn-secondary px-5 py-2'
+  const signOutButtonClass = 'btn-primary px-5 py-2'
 
   if (loading) {
     return <div className={loadingClass} />
@@ -152,7 +145,7 @@ export default function AuthNav() {
   const isAdmin = user.role === 'admin'
 
   return (
-    <div className="hidden items-center gap-3 sm:flex">
+    <div className="flex flex-wrap items-center gap-2">
       <Link href={dashboardHref} className={secondaryButtonClass}>
         Dashboard
       </Link>

@@ -160,18 +160,16 @@ export default async function AdminProviderProgramsPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Admin provider programs</p>
+            <p className="eyebrow">Admin provider programs</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Review provider-submitted programs.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Provider-submitted programs stay private until an admin reviews
               them. Approving a program publishes it to the public directory.
             </p>
@@ -179,7 +177,7 @@ export default async function AdminProviderProgramsPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-5 md:grid-cols-4">
             <StatusPanel
@@ -296,7 +294,7 @@ export default async function AdminProviderProgramsPage() {
                         )}
 
                         {program.is_active && (
-                          <Link href={`/programs/${program.slug}`} className="btn-dark">
+                          <Link href={`/programs/${program.slug}`} className="btn-secondary">
                             View public page
                             <ArrowRight className="h-4 w-4" />
                           </Link>

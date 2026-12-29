@@ -190,7 +190,7 @@ function PricingCard({ plan }: PricingCardProps) {
       <ul className="mt-7 space-y-3">
         {plan.features.map((feature) => (
           <li key={feature} className="flex gap-3 text-sm leading-6 text-[var(--text-secondary)]">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--blue)]" />
             <span>{feature}</span>
           </li>
         ))}
@@ -259,29 +259,29 @@ export default function PricingCards() {
         plans={providerPlans}
       />
 
-      <section className="dark-panel p-8 md:p-12">
-        <div className="dark-panel-content grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-center">
+      <section className="feature-panel p-8 md:p-12">
+        <div className="relative grid gap-10 lg:grid-cols-[1fr_0.85fr] lg:items-center">
           <div>
-            <p className="eyebrow-dark">Workforce partnerships</p>
-            <h2 className="section-title-dark mt-6">
+            <p className="eyebrow">Workforce partnerships</p>
+            <h2 className="section-title mt-6">
               Need a local skilled-trades pathway hub or sponsored campaign?
             </h2>
-            <p className="lead-text-dark mt-5">
+            <p className="lead-text mt-5">
               Workforce boards, associations, schools, and regional employers can sponsor pathway pages, local reporting, and hiring or training campaigns.
             </p>
           </div>
 
           <div className="grid gap-4 sm:grid-cols-3 lg:grid-cols-1">
             <div className="mini-card flex gap-3">
-              <Handshake className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+              <Handshake className="mt-0.5 h-5 w-5 shrink-0 text-[var(--blue)]" />
               <p className="text-sm leading-6 text-[var(--text-secondary)]">Regional pathway sponsorships</p>
             </div>
             <div className="mini-card flex gap-3">
-              <BarChart3 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+              <BarChart3 className="mt-0.5 h-5 w-5 shrink-0 text-[var(--blue)]" />
               <p className="text-sm leading-6 text-[var(--text-secondary)]">Workforce reporting and insights</p>
             </div>
             <div className="mini-card flex gap-3">
-              <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--cyan)]" />
+              <BadgeCheck className="mt-0.5 h-5 w-5 shrink-0 text-[var(--blue)]" />
               <p className="text-sm leading-6 text-[var(--text-secondary)]">Verified employer and provider campaigns</p>
             </div>
           </div>

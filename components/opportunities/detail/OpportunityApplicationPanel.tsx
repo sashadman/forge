@@ -222,7 +222,7 @@ export default function OpportunityApplicationPanel({
           track your status from the dashboard.
         </p>
 
-        <Link href="/auth/sign-in" className="btn-dark mt-6 w-full">
+        <Link href="/auth/sign-in" className="btn-secondary mt-6 w-full">
           Sign in to apply
         </Link>
 
@@ -279,7 +279,7 @@ export default function OpportunityApplicationPanel({
           </p>
         </div>
 
-        <Link href="/dashboard" className="btn-dark mt-5 w-full">
+        <Link href="/dashboard" className="btn-secondary mt-5 w-full">
           Track from dashboard
         </Link>
 

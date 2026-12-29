@@ -174,7 +174,7 @@ export default function AdminProgramEditForm({
           </Link>
 
           {program.is_active && (
-            <Link href={`/programs/${program.slug}`} className="btn-dark">
+            <Link href={`/programs/${program.slug}`} className="btn-secondary">
               Public page
               <ExternalLink className="h-4 w-4" />
             </Link>

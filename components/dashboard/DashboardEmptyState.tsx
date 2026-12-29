@@ -7,7 +7,7 @@ type DashboardEmptyStateProps = {
   description: string
   href: string
   action: string
-  variant?: 'dark' | 'orange'
+  variant?: 'blue' | 'orange'
 }
 
 export default function DashboardEmptyState({
@@ -15,7 +15,7 @@ export default function DashboardEmptyState({
   description,
   href,
   action,
-  variant = 'dark',
+  variant = 'blue',
 }: DashboardEmptyStateProps) {
   return (
     <div className="empty-state-panel mt-8">
@@ -45,7 +45,7 @@ export default function DashboardEmptyState({
         <Link
           href={href}
           className={
-            variant === 'orange' ? 'btn-primary shrink-0' : 'btn-dark shrink-0'
+            variant === 'orange' ? 'btn-primary shrink-0' : 'btn-secondary shrink-0'
           }
         >
           {action}

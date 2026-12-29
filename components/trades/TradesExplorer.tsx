@@ -63,7 +63,7 @@ export default function TradesExplorer() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-slate-950 px-5 py-4 text-white">
+          <div className="rounded-2xl bg-ara-blue-muted px-5 py-4 text-ara-primary">
             <p className="text-xs font-semibold uppercase tracking-wide text-slate-400">
               Showing
             </p>
@@ -82,7 +82,7 @@ export default function TradesExplorer() {
               key={trade.id}
               className="card card-hover group relative overflow-hidden p-0"
             >
-              <div className="h-2 bg-gradient-to-r from-orange-500 via-orange-400 to-slate-900" />
+              <div className="h-2 bg-ara-orange-fill" />
 
               <div className="p-6">
                 <p className="badge-orange whitespace-normal">{trade.training_duration}</p>
@@ -145,7 +145,7 @@ export default function TradesExplorer() {
                     ))}
                   </div>
 
-                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white transition group-hover:bg-orange-600">
+                  <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-ara-blue-fill text-ara-primary transition group-hover:bg-ara-orange-fill">
                     <ArrowRight className="h-5 w-5 transition group-hover:translate-x-0.5" />
                   </div>
                 </div>

@@ -26,7 +26,7 @@ export default function ReadinessScoreHeader({
           <div
             className="absolute inset-2 rounded-full"
             style={{
-              background: `conic-gradient(rgb(234 88 12) ${percentage * 3.6}deg, rgb(226 232 240) 0deg)`,
+              background: `conic-gradient(var(--blue) ${percentage * 3.6}deg, var(--blue-muted) 0deg)`,
             }}
           />
 
@@ -57,7 +57,7 @@ export default function ReadinessScoreHeader({
 
           <div className="mt-5 h-3 overflow-hidden rounded-full bg-white ring-1 ring-slate-200">
             <div
-              className="h-full rounded-full bg-orange-600 transition-all"
+              className="h-full rounded-full bg-ara-blue transition-all"
               style={{ width: `${percentage}%` }}
             />
           </div>

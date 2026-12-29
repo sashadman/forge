@@ -66,26 +66,24 @@ export default async function TrainingProviderProfilePage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <Link
             href="/training-providers/dashboard"
-            className="inline-flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/10 px-4 py-2 text-sm font-bold text-white transition hover:bg-white/15"
+            className="inline-flex w-fit items-center gap-2 rounded-full border border-ara-border bg-white px-4 py-2 text-sm font-bold text-ara-primary transition hover:bg-ara-blue-muted"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to provider dashboard
           </Link>
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">Provider profile</p>
+            <p className="eyebrow">Provider profile</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Manage your provider profile.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Update the core organization information connected to your approved
               provider workspace.
             </p>

@@ -16,17 +16,15 @@ export default function PageHero({
   actions,
 }: PageHeroProps) {
   return (
-    <section className="hero-dark">
-      <div className="hero-fade" />
-
+    <section className="page-hero">
       <div className="section-shell relative py-20">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">{eyebrow}</p>
+            <p className="eyebrow">{eyebrow}</p>
 
-            <h1 className="page-title-dark mt-6">{title}</h1>
+            <h1 className="page-title mt-6">{title}</h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">{description}</p>
+            <p className="lead-text mt-6 max-w-3xl">{description}</p>
           </div>
 
           {actions && <div className="shrink-0">{actions}</div>}

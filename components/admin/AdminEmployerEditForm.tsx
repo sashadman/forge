@@ -219,7 +219,7 @@ export default function AdminEmployerEditForm({
           </Link>
 
           {employer.is_active && (
-            <Link href={`/employers/${employer.slug}`} className="btn-dark">
+            <Link href={`/employers/${employer.slug}`} className="btn-secondary">
               Public profile
               <ExternalLink className="h-4 w-4" />
             </Link>

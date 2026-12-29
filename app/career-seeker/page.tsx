@@ -83,34 +83,32 @@ export default async function CareerSeekerPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-24">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">
+            <p className="eyebrow">
               <Trophy className="h-4 w-4" />
               Career seeker path
             </p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Your skilled-trades mission hub.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Build your profile, compare career paths, find training, save
               jobs, and track applications from one focused seeker workspace.
             </p>
 
             <div className="mt-10 flex flex-col gap-4 sm:flex-row">
-              <Link href="/dashboard" className="btn-light px-7 py-4">
+              <Link href="/dashboard" className="btn-primary px-7 py-4">
                 Open seeker dashboard
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
               <Link
                 href="/trades"
-                className="btn-outline border-white/20 bg-white/10 px-7 py-4 text-white hover:bg-white/15"
+                className="btn-outline px-7 py-4"
               >
                 Start exploring paths
               </Link>
@@ -148,7 +146,7 @@ export default async function CareerSeekerPage() {
                     <div className="flex items-start justify-between gap-4">
                       <div
                         className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                        style={{ background: 'var(--amber-muted)', color: 'var(--amber)' }}
+                        style={{ background: 'var(--orange-muted)', color: 'var(--text-primary)' }}
                       >
                         <Icon className="h-7 w-7" />
                       </div>
@@ -174,7 +172,7 @@ export default async function CareerSeekerPage() {
 
                     <div
                       className="mt-6 inline-flex items-center gap-2 text-sm font-black"
-                      style={{ color: 'var(--amber)' }}
+                      style={{ color: 'var(--text-primary)' }}
                     >
                       Open mission
                       <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />

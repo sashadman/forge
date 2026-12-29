@@ -31,10 +31,6 @@ const rolePaths: RoleCardData[] = [
       'Compare training',
       'Apply to real listings',
     ],
-    accentColor: 'var(--cyan)',
-    accentMuted: 'var(--cyan-muted)',
-    accentBorder: 'var(--border-cyan)',
-    glowColor: 'rgba(0,229,255,0.12)',
   },
   {
     title: 'Employer',
@@ -46,10 +42,6 @@ const rolePaths: RoleCardData[] = [
     icon: 'employer',
     size: 'small',
     steps: ['Create profile', 'Post listings', 'Review applicants'],
-    accentColor: 'var(--amber)',
-    accentMuted: 'var(--amber-muted)',
-    accentBorder: 'rgba(255,179,0,0.28)',
-    glowColor: 'rgba(255,179,0,0.10)',
   },
   {
     title: 'Training Provider',
@@ -61,10 +53,6 @@ const rolePaths: RoleCardData[] = [
     icon: 'training-provider',
     size: 'small',
     steps: ['Request access', 'Verify profile', 'Submit programs'],
-    accentColor: 'var(--emerald)',
-    accentMuted: 'rgba(0,217,126,0.1)',
-    accentBorder: 'rgba(0,217,126,0.28)',
-    glowColor: 'rgba(0,217,126,0.10)',
   },
 ]
 
@@ -74,19 +62,12 @@ export default function HomePage() {
       className="relative min-h-screen overflow-hidden"
       style={{ background: 'var(--bg-void)', color: 'var(--text-primary)' }}
     >
-      {/* Ambient background glows */}
-      <div className="pointer-events-none fixed inset-0" aria-hidden="true">
-        <div className="absolute" style={{ top: '-12rem', left: '50%', transform: 'translateX(-50%)', width: '48rem', height: '48rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,229,255,0.06) 0%, transparent 70%)' }} />
-        <div className="absolute" style={{ bottom: '-8rem', right: '-6rem', width: '36rem', height: '36rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(255,179,0,0.05) 0%, transparent 70%)' }} />
-        <div className="absolute" style={{ bottom: '20rem', left: '-8rem', width: '32rem', height: '32rem', borderRadius: '50%', background: 'radial-gradient(circle, rgba(0,217,126,0.04) 0%, transparent 70%)' }} />
-      </div>
-
       <div className="relative mx-auto flex min-h-screen max-w-7xl flex-col px-5 py-8 sm:px-8 lg:px-10">
 
         {/* Header */}
         <header className="flex items-center justify-between">
           <Link href="/" className="flex items-center gap-3">
-            <div className="flex h-11 w-11 items-center justify-center overflow-hidden rounded-2xl bg-white" style={{ boxShadow: '0 10px 24px rgba(15,23,42,0.16)' }}>
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-white" style={{ boxShadow: '0 10px 24px rgba(15,23,42,0.16)' }}>
               <Image
                 src="/AraSkills-Logo.png"
                 alt={`${siteConfig.name} logo`}
@@ -100,7 +81,7 @@ export default function HomePage() {
               <p style={{ fontFamily: 'var(--font-display)', fontWeight: 900, fontSize: '18px', color: 'var(--text-primary)', letterSpacing: '-0.01em' }}>
                 {siteConfig.name}
               </p>
-              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '9px', fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--text-muted)', marginTop: '1px' }}>
+              <p style={{ fontFamily: 'var(--font-mono)', fontSize: '11px', fontWeight: 700, letterSpacing: '0.28em', textTransform: 'uppercase', color: 'var(--text-muted)', marginTop: '1px' }}>
                 Skilled-trades platform
               </p>
             </div>
@@ -112,7 +93,7 @@ export default function HomePage() {
             <Link href="/opportunities" style={{ fontFamily: 'var(--font-display)', fontSize: '13px', fontWeight: 700, letterSpacing: '0.04em', textTransform: 'uppercase', color: 'var(--text-secondary)' }}>Jobs</Link>
           </nav>
 
-          <Link href="/auth/sign-in" className="btn-outline" style={{ fontSize: '12px', padding: '9px 20px' }}>
+          <Link href="/auth/sign-in" className="btn-primary shrink-0" style={{ fontSize: '12px', padding: '9px 20px' }}>
             Sign in
           </Link>
         </header>
@@ -121,9 +102,7 @@ export default function HomePage() {
         <section className="grid flex-1 content-center gap-8 py-12">
 
           {/* Top hero card */}
-          <div className="relative overflow-hidden" style={{ background: 'var(--bg-raised)', border: '1px solid var(--border-mid)', borderRadius: '2.5rem', padding: 'clamp(28px, 5vw, 56px)' }}>
-            <div className="pointer-events-none absolute inset-0" style={{ background: 'radial-gradient(ellipse 55% 50% at 100% 0%, rgba(0,229,255,0.06) 0%, transparent 65%), radial-gradient(ellipse 40% 40% at 0% 100%, rgba(255,179,0,0.04) 0%, transparent 65%)' }} aria-hidden="true" />
-
+          <div className="page-hero overflow-hidden rounded-[2rem] border border-ara-border p-7 sm:p-10 lg:p-14">
             <div className="relative grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-center">
               <div>
                 <span className="eyebrow">
@@ -131,7 +110,7 @@ export default function HomePage() {
                   Choose your path
                 </span>
 
-                <h1 className="mt-6" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(1.0rem, 5vw, 3.5rem)', fontWeight: 700, lineHeight: 1.02, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
+                <h1 className="mt-6" style={{ fontFamily: 'var(--font-display)', fontSize: 'clamp(2.125rem, 5vw, 3.5rem)', fontWeight: 700, lineHeight: 1.02, letterSpacing: '-0.03em', color: 'var(--text-primary)' }}>
                  Start your future in skilled trades. {' '}
                 
                 </h1>
@@ -142,8 +121,8 @@ export default function HomePage() {
               </div>
 
               {/* Platform logic panel */}
-              <div style={{ background: 'var(--bg-void)', border: '1px solid var(--border)', borderRadius: '1.5rem', padding: '24px' }}>
-                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '10px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '20px' }}>
+              <div style={{ background: 'var(--bg-raised)', border: '1px solid var(--border)', borderRadius: '1.5rem', padding: '24px' }}>
+                <p style={{ fontFamily: 'var(--font-mono)', fontSize: '12px', fontWeight: 700, letterSpacing: '0.22em', textTransform: 'uppercase', color: 'var(--text-muted)', marginBottom: '20px' }}>
                   Platform logic
                 </p>
                 <div style={{ display: 'grid', gap: '14px' }}>
@@ -153,13 +132,13 @@ export default function HomePage() {
                     'Training providers verify and submit programs.',
                   ].map((item) => (
                     <div key={item} style={{ display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--cyan)' }} aria-hidden="true" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--blue)' }} aria-hidden="true" />
                       <p style={{ fontSize: '15px', lineHeight: 1.7, color: 'var(--text-secondary)' }}>{item}</p>
                     </div>
                   ))}
                 </div>
-                <div style={{ marginTop: '20px', borderRadius: '14px', background: 'var(--cyan-muted)', border: '1px solid var(--border-cyan)', padding: '14px 16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--cyan)' }} aria-hidden="true" />
+                <div style={{ marginTop: '20px', borderRadius: '14px', background: 'var(--blue-muted)', border: '1px solid var(--border-blue)', padding: '14px 16px', display: 'flex', gap: '12px', alignItems: 'flex-start' }}>
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--blue)' }} aria-hidden="true" />
                   <p style={{ fontSize: '13px', lineHeight: 1.65, color: 'var(--text-secondary)' }}>
                     Each path is kept separate so users do not cross into the wrong dashboard or workflow.
                   </p>
@@ -168,7 +147,7 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Role cards — client components, hover handled inside */}
+          {/* Role cards */}
           <div className="grid gap-6 lg:grid-cols-[1.2fr_0.8fr]">
             <RoleCard role={rolePaths[0]} />
             <div className="grid gap-6">

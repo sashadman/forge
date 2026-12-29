@@ -42,20 +42,18 @@ export default function PricingPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative grid gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <p className="eyebrow-dark">Pricing</p>
+            <p className="eyebrow">Pricing</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               {partnerFeesWaived
                 ? 'Join Ara Skills free as an early partner.'
                 : 'Plans for employers and training providers.'}
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               {partnerFeesWaived
                 ? 'We’re waiving fees for employers and training providers while we grow the directory and reach more career seekers. No credit card required. You’ll only pay if you choose a paid plan later.'
                 : 'Career seekers use Ara Skills for free. Employers and training providers can choose a plan below.'}
@@ -67,20 +65,20 @@ export default function PricingPage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
 
-              <Link href="/training-providers/claim" className="btn-outline-dark px-7 py-4">
+              <Link href="/training-providers/claim" className="btn-outline px-7 py-4">
                 Request provider access
               </Link>
             </div>
           </div>
 
-          <div className="card-dark p-6 shadow-2xl shadow-black/30">
+          <div className="card p-6 shadow-card">
             <div className="grid gap-4">
               {pricingPrinciples.map((principle) => {
                 const Icon = principle.icon
 
                 return (
                   <div key={principle.title} className="mini-card flex gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-cyan)] bg-[var(--cyan-muted)] text-[var(--cyan)]">
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-blue)] bg-[var(--blue-muted)] text-[var(--blue)]">
                       <Icon className="h-6 w-6" />
                     </div>
 

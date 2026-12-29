@@ -72,18 +72,16 @@ export default async function ProviderProgramUpdateRequestPage({
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Provider update request</p>
+            <p className="eyebrow">Provider update request</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Request a correction to a program listing.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Submit proposed changes for admin review. The public listing will
               not change until an admin reviews the request.
             </p>

@@ -17,18 +17,16 @@ export default async function DashboardApplicationsPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
-          <BackLink href="/dashboard" label="Back to mission hub" variant="light" />
+          <BackLink href="/dashboard" label="Back to mission hub" />
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">Application mission</p>
-            <h1 className="page-title-dark mt-6">
+            <p className="eyebrow">Application mission</p>
+            <h1 className="page-title mt-6">
               Manage applications and next actions.
             </h1>
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Review submitted applications, follow-up tasks, saved listings, and
               next actions from one focused page.
             </p>
@@ -41,7 +39,7 @@ export default async function DashboardApplicationsPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell space-y-8 pt-8">
           <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3">

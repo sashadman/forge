@@ -92,25 +92,16 @@ export default function ForEmployersPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(135deg, #0F172A 0%, #172033 52%, #1E293B 100%)',
-          color: '#F8FAFC',
-        }}
-      >
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative grid gap-12 py-24 lg:grid-cols-[1.05fr_0.95fr] lg:items-center">
           <div>
-            <p className="eyebrow-dark">For employers</p>
+            <p className="eyebrow">For employers</p>
 
-            <h1 className="page-title-dark mt-6" style={{ color: '#FFFFFF' }}>
+            <h1 className="page-title mt-6">
               Build a stronger pipeline for skilled-trades talent.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl" style={{ color: '#E2E8F0' }}>
+            <p className="lead-text mt-6 max-w-3xl">
               {siteConfig.name} helps skilled-trades employers create a
               credible public profile, submit real jobs or apprenticeships for
               review, and manage applicant follow-up in one workspace.
@@ -124,28 +115,21 @@ export default function ForEmployersPage() {
 
               <Link
                 href="/employers/sign-in"
-                className="btn-outline-dark px-7 py-4"
+                className="btn-outline px-7 py-4"
               >
                 Employer sign in
               </Link>
             </div>
 
-            <p className="mt-5 max-w-2xl text-sm leading-6" style={{ color: '#CBD5E1' }}>
+            <p className="mt-5 max-w-2xl text-sm leading-6">
               Employer accounts stay separate from career-seeker dashboards so
               hiring workflows, listings, and applicants remain attached to the
               correct organization.
             </p>
           </div>
 
-          <div className="card-dark p-6 shadow-2xl shadow-black/30">
-            <div
-              className="rounded-[1.5rem] p-6"
-              style={{
-                background: '#D97706',
-                color: '#111827',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.28)',
-              }}
-            >
+          <div className="card p-6 shadow-card">
+            <div className="rounded-[1.5rem] p-6 bg-ara-orange-muted">
               <div className="flex items-center gap-3">
                 <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-slate-950 shadow-sm">
                   <BriefcaseBusiness className="h-6 w-6" />
@@ -189,7 +173,7 @@ export default function ForEmployersPage() {
                 >
                   <div
                     className="flex h-12 w-12 items-center justify-center rounded-2xl"
-                    style={{ background: 'var(--amber-muted)', color: 'var(--amber)' }}
+                    style={{ background: 'var(--orange-muted)', color: 'var(--text-primary)' }}
                   >
                     <Icon className="h-6 w-6" />
                   </div>
@@ -210,7 +194,7 @@ export default function ForEmployersPage() {
 
                   <div
                     className="mt-5 inline-flex items-center gap-2 text-sm font-bold"
-                    style={{ color: 'var(--amber)' }}
+                    style={{ color: 'var(--text-primary)' }}
                   >
                     Open
                     <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
@@ -243,7 +227,7 @@ export default function ForEmployersPage() {
                   <div key={benefit.title} className="card card-hover p-8">
                     <div
                       className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                      style={{ background: 'var(--amber-muted)', color: 'var(--amber)' }}
+                      style={{ background: 'var(--orange-muted)', color: 'var(--text-primary)' }}
                     >
                       <Icon className="h-7 w-7" />
                     </div>
@@ -264,18 +248,18 @@ export default function ForEmployersPage() {
 
       <ThemedPublicSection className="pb-20">
         <div className="section-shell">
-          <section className="dark-panel p-8 md:p-12">
-            <div className="dark-panel-content grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-center">
+          <section className="feature-panel p-8 md:p-12">
+            <div className="relative grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-center">
               <div>
-                <p className="eyebrow-dark">Employer pricing</p>
+                <p className="eyebrow">Employer pricing</p>
 
-                <h2 className="section-title-dark mt-6">
+                <h2 className="section-title mt-6">
                   {partnerFeesWaived
                     ? 'Post jobs for free as an early partner.'
                     : 'Start free, then upgrade as your hiring needs grow.'}
                 </h2>
 
-                <p className="lead-text-dark mt-5">
+                <p className="lead-text mt-5">
                   {partnerFeesWaived
                     ? 'Submit openings for review and manage applicants without a subscription or credit card.'
                     : 'Start with one reviewed opportunity. Paid plans include more listings and applicant review tools.'}

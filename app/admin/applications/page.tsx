@@ -25,10 +25,10 @@ export default async function AdminApplicationsPage() {
         eyebrow="Admin application review"
         title="Review applications across the platform."
         description="Monitor submitted application packages, employer review status, readiness snapshots, and application timeline history."
-        actions={<BackLink href="/admin" label="Back to admin" variant="light" />}
+        actions={<BackLink href="/admin" label="Back to admin" />}
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <ApplicationStats stats={stats} />
 

@@ -41,12 +41,10 @@ export default function ReadinessMissionGuide() {
 
   return (
     <section className="grid gap-6 lg:grid-cols-[0.95fr_1.05fr]">
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-8 text-white shadow-2xl shadow-slate-950/20">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/8 via-slate-700/10 to-slate-700/8" />
-        <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-indigo-500/8 blur-xl" />
+      <div className="relative overflow-hidden rounded-[2rem] feature-panel p-8">
 
         <div className="relative">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-indigo-300">
+          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-ara-primary">
             <FileText className="h-4 w-4" />
             Readiness strategy
           </div>
@@ -55,17 +53,17 @@ export default function ReadinessMissionGuide() {
             Build the package before you apply.
           </h2>
 
-          <p className="mt-4 leading-7 text-slate-300">
+          <p className="mt-4 leading-7 text-ara-secondary">
             This mission is about reducing friction before you submit real job
             or apprenticeship applications. Start with the required items, then
             add optional boosters when they make sense.
           </p>
 
-          <div className="mt-6 rounded-2xl border border-indigo-300/20 bg-orange-500/10 p-5">
+          <div className="mt-6 rounded-2xl border border-ara-border-blue bg-ara-orange-muted p-5">
             <div className="flex gap-3">
-              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-indigo-300" />
+              <AlertCircle className="mt-0.5 h-5 w-5 shrink-0 text-ara-primary" />
 
-              <p className="text-sm leading-6 text-orange-100">
+              <p className="text-sm leading-6 text-ara-primary">
                 Do not wait for a perfect profile forever. The goal is to become
                 ready enough to apply, then keep improving as you learn what
                 employers and programs expect.
@@ -95,7 +93,7 @@ export default function ReadinessMissionGuide() {
                       {card.title}
                     </h3>
 
-                    <span className="rounded-full bg-slate-950 px-3 py-1 text-sm font-black text-white">
+                    <span className="rounded-full bg-ara-blue-fill px-3 py-1 text-sm font-black text-ara-primary">
                       {card.value}
                     </span>
                   </div>

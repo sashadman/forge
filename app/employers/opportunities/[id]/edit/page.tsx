@@ -71,25 +71,23 @@ export default async function EditOpportunityPage({ params }: PageProps) {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Manage listing</p>
+            <p className="eyebrow">Manage listing</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Edit opportunity listing.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Update this listing or deactivate it when the opportunity is no longer available.
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12">
             <OpportunityEditForm

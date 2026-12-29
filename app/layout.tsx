@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from 'next'
 import { Barlow, DM_Sans, JetBrains_Mono } from 'next/font/google'
 import './globals.css'
 import { siteConfig } from '@/config/site'
-import ThemeProvider from '@/components/theme/ThemeProvider'
 import SiteFooter from '@/components/layout/SiteFooter'
 
 const barlow = Barlow({
@@ -85,10 +84,8 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   viewportFit: 'cover',
-  themeColor: [
-    { media: '(prefers-color-scheme: light)', color: '#FFFFFF' },
-    { media: '(prefers-color-scheme: dark)', color: '#101827' },
-  ],
+  themeColor: '#e1efff',
+  colorScheme: 'light',
 }
 
 export default function RootLayout({
@@ -99,14 +96,11 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      data-theme="light"
-      className={`theme-light ${barlow.variable} ${dmSans.variable} ${jetbrains.variable}`}
+      className={`${barlow.variable} ${dmSans.variable} ${jetbrains.variable}`}
     >
       <body>
-        <ThemeProvider>
-          {children}
-          <SiteFooter />
-        </ThemeProvider>
+        {children}
+        <SiteFooter />
       </body>
     </html>
   )

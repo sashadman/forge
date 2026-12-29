@@ -162,7 +162,7 @@ export default function OpportunitySourceForm() {
             <button
               type="submit"
               disabled={isPending}
-              className="btn-dark px-6 py-3"
+              className="btn-secondary px-6 py-3"
             >
               {isPending ? 'Creating...' : 'Create source'}
             </button>

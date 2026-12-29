@@ -189,7 +189,7 @@ export function ProgramCandidateReviewTable({
                       />
                       <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-1 rounded-2xl bg-slate-950 px-3 py-2.5 text-xs font-bold text-white transition hover:bg-slate-800"
+                        className="inline-flex w-full items-center justify-center gap-1 rounded-2xl bg-ara-blue-fill px-3 py-2.5 text-xs font-bold text-ara-primary transition hover:bg-ara-blue-hover"
                       >
                         <CheckCircle2 className="h-4 w-4" />
                         Promote

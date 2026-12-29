@@ -52,14 +52,12 @@ export default function ProfileCompletionMeter({
   const completionPercent = Math.round((completedCount / items.length) * 100)
 
   return (
-    <section className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-6 text-white shadow-2xl shadow-slate-950/20">
-      <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/8 via-slate-700/10 to-slate-700/8" />
-      <div className="absolute -right-16 -top-16 h-48 w-48 rounded-full bg-indigo-500/8 blur-xl" />
+    <section className="relative overflow-hidden rounded-[2rem] feature-panel p-6">
 
       <div className="relative">
         <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-start">
           <div>
-            <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-indigo-300">
+            <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-ara-primary">
               <Trophy className="h-4 w-4" />
               Profile status
             </div>
@@ -68,13 +66,13 @@ export default function ProfileCompletionMeter({
               {completionPercent}% complete
             </h2>
 
-            <p className="mt-2 max-w-2xl leading-7 text-slate-300">
+            <p className="mt-2 max-w-2xl leading-7 text-ara-secondary">
               Complete your basic profile mission before moving deeper into
               readiness, career paths, training, and applications.
             </p>
           </div>
 
-          <div className="w-fit rounded-2xl border border-white/10 bg-white/10 px-5 py-4 text-center">
+          <div className="w-fit rounded-2xl border border-ara-border bg-white px-5 py-4 text-center">
             <p className="text-4xl font-black">{completedCount}/4</p>
             <p className="text-xs font-bold uppercase tracking-wide text-slate-400">
               Items
@@ -82,9 +80,9 @@ export default function ProfileCompletionMeter({
           </div>
         </div>
 
-        <div className="mt-6 h-3 overflow-hidden rounded-full bg-white/10">
+        <div className="mt-6 h-3 overflow-hidden rounded-full bg-white">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-orange-400 to-cyan-300 transition-all"
+            className="h-full rounded-full bg-ara-blue transition-all"
             style={{ width: `${completionPercent}%` }}
           />
         </div>
@@ -96,14 +94,14 @@ export default function ProfileCompletionMeter({
             return (
               <div
                 key={item.label}
-                className="flex min-h-[150px] flex-col justify-between rounded-2xl border border-white/10 bg-white/10 p-5"
+                className="flex min-h-[150px] flex-col justify-between rounded-2xl border border-ara-border bg-white p-5"
               >
                 <div className="flex items-start justify-between gap-3">
                   <div
                     className={
                       item.complete
-                        ? 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-emerald-400/15 text-emerald-300'
-                        : 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-slate-400'
+                        ? 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-blue-muted text-ara-primary'
+                        : 'flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-white text-slate-400'
                     }
                   >
                     <Icon className="h-6 w-6" />
@@ -112,8 +110,8 @@ export default function ProfileCompletionMeter({
                   <div
                     className={
                       item.complete
-                        ? 'rounded-full bg-emerald-400/15 px-3 py-1 text-xs font-black uppercase tracking-wide text-emerald-300'
-                        : 'rounded-full bg-white/10 px-3 py-1 text-xs font-black uppercase tracking-wide text-slate-400'
+                        ? 'rounded-full bg-ara-blue-muted px-3 py-1 text-xs font-black uppercase tracking-wide text-ara-primary'
+                        : 'rounded-full bg-white px-3 py-1 text-xs font-black uppercase tracking-wide text-slate-400'
                     }
                   >
                     {item.complete ? 'Done' : 'Open'}
@@ -133,8 +131,8 @@ export default function ProfileCompletionMeter({
                 <div className="mt-5 flex items-center gap-2 text-sm font-bold">
                   {item.complete ? (
                     <>
-                      <CheckCircle2 className="h-4 w-4 text-emerald-300" />
-                      <span className="text-emerald-300">Mission item complete</span>
+                      <CheckCircle2 className="h-4 w-4 text-ara-primary" />
+                      <span className="text-ara-primary">Mission item complete</span>
                     </>
                   ) : (
                     <>

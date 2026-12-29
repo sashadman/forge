@@ -214,7 +214,7 @@ Implemented:
 - Admin review queues
 - Public trust filters
 - System readiness dashboard
-- Dark/light theme readability
+- Unified blue and orange palette with high-contrast navy text
 - Passing type-check and build
 
 ## License

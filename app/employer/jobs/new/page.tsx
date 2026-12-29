@@ -81,28 +81,26 @@ export default async function NewEmployerJobPage() {
       <SiteNavbar />
 
       <main className="page-shell">
-        <section className="hero-dark">
-          <div className="hero-fade" />
-
+        <section className="page-hero">
           <div className="section-shell relative py-14">
             <Link
               href="/jobs"
-              className="inline-flex items-center gap-2 text-sm font-bold text-cyan-100 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-bold text-ara-primary transition hover:text-ara-primary"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to jobs
             </Link>
 
-            <p className="eyebrow-dark mt-8">
+            <p className="eyebrow mt-8">
               <BriefcaseBusiness className="h-4 w-4" />
               Employer workspace
             </p>
 
-            <h1 className="page-title-dark mt-5 max-w-4xl">
+            <h1 className="page-title mt-5 max-w-4xl">
               Post a job
             </h1>
 
-            <p className="lead-text-dark mt-5 max-w-3xl">
+            <p className="lead-text mt-5 max-w-3xl">
               Create a skilled-trades job for Ara Skills career seekers. You
               can save it as a draft or publish it immediately.
             </p>

@@ -163,7 +163,7 @@ export default function AdminOpportunityReviewCard({
           {opportunity.is_active && (
             <Link
               href={`/opportunities/${opportunity.slug}`}
-              className="btn-dark px-5 py-3 text-sm"
+              className="btn-secondary px-5 py-3 text-sm"
             >
               Public listing
               <ExternalLink className="h-4 w-4" />

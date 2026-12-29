@@ -47,7 +47,7 @@ export default function DashboardReadinessWidget({
         <div className="flex items-start gap-4">
           <div
             className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl"
-            style={{ background: 'var(--cyan-muted)', color: 'var(--cyan)' }}
+            style={{ background: 'var(--blue-muted)', color: 'var(--blue)' }}
           >
             <ShieldCheck className="h-6 w-6" />
           </div>
@@ -67,13 +67,13 @@ export default function DashboardReadinessWidget({
           className="flex h-20 w-20 shrink-0 flex-col items-center justify-center rounded-2xl"
           style={{
             background: 'var(--bg-base)',
-            border: '1px solid var(--border-cyan)',
-            boxShadow: 'var(--cyan-glow)',
+            border: '1px solid var(--border-blue)',
+            boxShadow: 'var(--panel-shadow)',
           }}
         >
           <p
             className="text-3xl font-black"
-            style={{ color: 'var(--cyan)', fontFamily: 'var(--font-display)', lineHeight: 1 }}
+            style={{ color: 'var(--blue)', fontFamily: 'var(--font-display)', lineHeight: 1 }}
           >
             {percentage}
             <span className="text-lg">%</span>
@@ -106,7 +106,7 @@ export default function DashboardReadinessWidget({
         </div>
         <div className="mt-2 flex justify-between">
           <span className="mono-label">Readiness XP</span>
-          <span className="mono-label" style={{ color: 'var(--cyan)' }}>
+          <span className="mono-label" style={{ color: 'var(--blue)' }}>
             {percentage} / 100
           </span>
         </div>
@@ -124,20 +124,20 @@ export default function DashboardReadinessWidget({
               key={configItem.type}
               className="rounded-2xl p-4 transition-colors"
               style={{
-                border: isNext ? '1px solid var(--border-cyan)' : '1px solid var(--border)',
-                background: isNext ? 'var(--cyan-muted)' : 'var(--bg-base)',
+                border: isNext ? '1px solid var(--border-blue)' : '1px solid var(--border)',
+                background: isNext ? 'var(--blue-muted)' : 'var(--bg-base)',
               }}
             >
               <div className="flex items-start gap-3">
                 {complete ? (
                   <CheckCircle2
                     className="mt-0.5 h-5 w-5 shrink-0"
-                    style={{ color: 'var(--emerald)' }}
+                    style={{ color: 'var(--blue)' }}
                   />
                 ) : (
                   <Circle
                     className="mt-0.5 h-5 w-5 shrink-0"
-                    style={{ color: isNext ? 'var(--cyan)' : 'var(--text-muted)' }}
+                    style={{ color: isNext ? 'var(--blue)' : 'var(--text-muted)' }}
                   />
                 )}
 

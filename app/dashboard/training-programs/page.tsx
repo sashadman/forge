@@ -146,18 +146,16 @@ export default async function DashboardTrainingProgramsPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Saved training programs</p>
+            <p className="eyebrow">Saved training programs</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Turn saved programs into an action plan.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Track which programs you are researching, contacting, applying to,
               or actively considering for enrollment.
             </p>

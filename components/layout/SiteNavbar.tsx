@@ -14,7 +14,6 @@ import {
 } from 'lucide-react'
 import { siteConfig } from '@/config/site'
 import AuthNav from '@/components/layout/AuthNav'
-import ThemeToggle from '@/components/theme/ThemeToggle'
 
 const roleLinks = [
   {
@@ -60,7 +59,7 @@ export default function SiteNavbar() {
     <nav
       className="sticky top-0 z-50 backdrop-blur-md"
       style={{
-        background: 'color-mix(in srgb, var(--bg-base) 92%, transparent)',
+        background: 'var(--bg-base)',
         borderBottom: '1px solid var(--border)',
       }}
     >
@@ -95,14 +94,14 @@ export default function SiteNavbar() {
           </Link>
 
           {/* Desktop nav links */}
-          <div className="hidden items-center gap-1 lg:flex">
+          <div className="hidden items-center gap-1 xl:flex">
             {seekerLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}
                 className="rounded-lg px-3 py-2 text-sm font-semibold transition-colors"
                 style={{ color: 'var(--text-secondary)', fontFamily: 'var(--font-body)' }}
-                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--cyan)')}
+                onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--blue)')}
                 onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
               >
                 {link.label}
@@ -111,9 +110,7 @@ export default function SiteNavbar() {
           </div>
 
           {/* Desktop right actions */}
-          <div className="hidden items-center gap-2 lg:flex">
-            <ThemeToggle />
-
+          <div className="hidden items-center gap-2 xl:flex">
             {/* Role picker */}
             <div className="relative">
               <button
@@ -137,7 +134,7 @@ export default function SiteNavbar() {
                   style={{
                     background: 'var(--bg-overlay)',
                     border: '1px solid var(--border-mid)',
-                    boxShadow: '0 24px 64px rgba(0,0,0,0.5)',
+                    boxShadow: 'var(--panel-shadow)',
                   }}
                 >
                   <p
@@ -156,13 +153,13 @@ export default function SiteNavbar() {
                           onClick={closeMenu}
                           className="group rounded-xl p-3 transition-colors"
                           style={{ color: 'var(--text-primary)' }}
-                          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-raised)')}
+                          onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--blue-muted)')}
                           onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                         >
                           <div className="flex gap-3">
                             <div
                               className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
-                              style={{ background: 'var(--cyan-muted)', color: 'var(--cyan)' }}
+                              style={{ background: 'var(--blue-muted)', color: 'var(--blue)' }}
                             >
                               <Icon className="h-4 w-4" />
                             </div>
@@ -171,7 +168,7 @@ export default function SiteNavbar() {
                                 <p className="text-sm font-bold" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
                                   {link.label}
                                 </p>
-                                <span className="level-badge" style={{ fontSize: '9px', padding: '2px 6px' }}>
+                                <span className="level-badge" style={{ fontSize: '11px', padding: '2px 6px' }}>
                                   {link.level}
                                 </span>
                               </div>
@@ -192,8 +189,7 @@ export default function SiteNavbar() {
           </div>
 
           {/* Mobile controls */}
-          <div className="flex items-center gap-2 lg:hidden">
-            <ThemeToggle />
+          <div className="flex items-center gap-2 xl:hidden">
             <button
               type="button"
               onClick={() => setIsOpen((v) => !v)}
@@ -214,7 +210,7 @@ export default function SiteNavbar() {
         {/* Mobile menu */}
         {isOpen && (
           <div
-            className="pb-4 lg:hidden"
+            className="max-h-[80dvh] overflow-y-auto pb-4 xl:hidden"
             style={{ borderTop: '1px solid var(--border)' }}
           >
             <div className="mt-4 grid gap-1">
@@ -232,10 +228,10 @@ export default function SiteNavbar() {
                     href={link.href}
                     onClick={closeMenu}
                     className="flex items-start gap-3 rounded-xl px-3 py-3 transition-colors"
-                    onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--bg-raised)')}
+                    onMouseEnter={(e) => (e.currentTarget.style.background = 'var(--blue-muted)')}
                     onMouseLeave={(e) => (e.currentTarget.style.background = 'transparent')}
                   >
-                    <Icon className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--cyan)' }} />
+                    <Icon className="mt-0.5 h-5 w-5 shrink-0" style={{ color: 'var(--blue)' }} />
                     <div>
                       <p className="text-sm font-bold" style={{ color: 'var(--text-primary)', fontFamily: 'var(--font-display)' }}>
                         {link.label}
@@ -263,7 +259,7 @@ export default function SiteNavbar() {
                   onClick={closeMenu}
                   className="rounded-xl px-3 py-2 text-sm font-semibold transition-colors"
                   style={{ color: 'var(--text-secondary)' }}
-                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--cyan)')}
+                  onMouseEnter={(e) => (e.currentTarget.style.color = 'var(--blue)')}
                   onMouseLeave={(e) => (e.currentTarget.style.color = 'var(--text-secondary)')}
                 >
                   {link.label}

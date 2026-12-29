@@ -95,28 +95,19 @@ export default function ForProgramsPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section
-        className="relative overflow-hidden"
-        style={{
-          background:
-            'linear-gradient(135deg, #0F172A 0%, #172033 52%, #1E293B 100%)',
-          color: '#F8FAFC',
-        }}
-      >
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative grid gap-8 py-14 sm:py-16 lg:grid-cols-[0.95fr_0.75fr] lg:items-center">
           <div className="max-w-3xl">
-            <p className="eyebrow-dark">For training providers</p>
+            <p className="eyebrow">For training providers</p>
 
             <h1
               className="mt-5 font-bold leading-tight tracking-tight"
-              style={{ color: '#FFFFFF', fontSize: 'clamp(1.8rem, 3.2vw, 2.65rem)' }}
+              style={{ fontSize: 'clamp(1.8rem, 3.2vw, 2.65rem)' }}
             >
               Help future skilled workers find accurate training pathways.
             </h1>
 
-            <p className="mt-5 max-w-2xl text-base leading-7 sm:text-lg" style={{ color: '#E2E8F0' }}>
+            <p className="mt-5 max-w-2xl text-base leading-7 sm:text-lg">
               {siteConfig.name} helps training providers,
               apprenticeship programs, workforce organizations, and schools
               request access, manage verified provider profiles, submit programs,
@@ -135,28 +126,20 @@ export default function ForProgramsPage() {
               <Link
                 href="#provider-workflow"
                 className="btn-outline px-6 py-3"
-                style={{ borderColor: 'rgba(255,255,255,0.28)', color: '#F8FAFC' }}
               >
                 Review provider workflow
               </Link>
             </div>
 
-            <p className="mt-4 max-w-2xl text-sm leading-6" style={{ color: '#CBD5E1' }}>
+            <p className="mt-4 max-w-2xl text-sm leading-6">
               Provider tools stay behind claim review, verification,
               admin approval, and secure provider membership checks. This keeps program
               data trustworthy.
             </p>
           </div>
 
-          <div className="card-dark p-4 shadow-2xl shadow-black/30">
-            <div
-              className="rounded-[1.25rem] p-5"
-              style={{
-                background: '#D97706',
-                color: '#111827',
-                boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.24)',
-              }}
-            >
+          <div className="card p-4 shadow-card">
+            <div className="rounded-[1.25rem] p-5 bg-ara-orange-muted">
               <div className="flex items-center gap-3">
                 <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-slate-950 shadow-sm">
                   <GraduationCap className="h-5 w-5" />
@@ -221,7 +204,7 @@ export default function ForProgramsPage() {
                   <div key={step.title} className="card card-hover p-8">
                     <div
                       className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                      style={{ background: '#D97706', color: '#FFFFFF' }}
+                      style={{ background: 'var(--orange-fill)' }}
                     >
                       <Icon className="h-7 w-7" />
                     </div>
@@ -239,31 +222,19 @@ export default function ForProgramsPage() {
 
           <section
             id="program-data"
-            className="scroll-mt-28 rounded-[2rem] p-8 shadow-sm md:p-12"
-            style={{
-              background:
-                'linear-gradient(135deg, #111827 0%, #172033 60%, #1E293B 100%)',
-              border: '1px solid rgba(255,255,255,0.14)',
-            }}
+            className="feature-panel scroll-mt-28 rounded-[2rem] p-8 md:p-12"
           >
             <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
               <div>
-                <p
-                  className="inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold uppercase tracking-[0.12em]"
-                  style={{
-                    borderColor: 'rgba(217,119,6,0.45)',
-                    background: 'rgba(217,119,6,0.18)',
-                    color: '#FDBA74',
-                  }}
-                >
+                <p className="eyebrow">
                   Program data model
                 </p>
 
-                <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-white">
+                <h2 className="mt-4 text-3xl font-bold leading-tight tracking-tight text-ara-primary">
                   What a provider should be able to enter and maintain.
                 </h2>
 
-                <p className="mt-5 text-base leading-7 text-slate-200">
+                <p className="mt-5 text-base leading-7 text-ara-secondary">
                   Before provider editing is enabled, the platform should define
                   program fields clearly. This prevents fake listings,
                   incomplete records, and confusing provider claims.
@@ -274,14 +245,10 @@ export default function ForProgramsPage() {
                 {programDataFields.map((field) => (
                   <div
                     key={field}
-                    className="flex gap-3 rounded-xl border p-4 shadow-sm"
-                    style={{
-                      background: 'rgba(255,255,255,0.08)',
-                      borderColor: 'rgba(255,255,255,0.14)',
-                    }}
+                    className="mini-card-white flex gap-3 shadow-sm"
                   >
-                    <ListChecks className="mt-0.5 h-5 w-5 shrink-0" style={{ color: '#D97706' }} />
-                    <p className="font-medium leading-7 text-slate-100">{field}</p>
+                    <ListChecks className="mt-0.5 h-5 w-5 shrink-0" />
+                    <p className="font-medium leading-7 text-ara-secondary">{field}</p>
                   </div>
                 ))}
               </div>
@@ -311,7 +278,7 @@ export default function ForProgramsPage() {
                   <div key={principle.title} className="card card-hover p-8">
                     <div
                       className="flex h-14 w-14 items-center justify-center rounded-2xl"
-                      style={{ background: '#D97706', color: '#FFFFFF' }}
+                      style={{ background: 'var(--orange-fill)' }}
                     >
                       <Icon className="h-7 w-7" />
                     </div>
@@ -332,16 +299,16 @@ export default function ForProgramsPage() {
 
       <ThemedPublicSection className="pb-20">
         <div className="section-shell">
-          <section className="dark-panel p-8 md:p-12">
-            <div className="dark-panel-content grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-center">
+          <section className="feature-panel p-8 md:p-12">
+            <div className="relative grid gap-8 lg:grid-cols-[1fr_0.7fr] lg:items-center">
               <div>
-                <p className="eyebrow-dark">Provider pricing</p>
+                <p className="eyebrow">Provider pricing</p>
 
-                <h2 className="section-title-dark mt-6">
+                <h2 className="section-title mt-6">
                   Claim your profile and keep program information current.
                 </h2>
 
-                <p className="lead-text-dark mt-5">
+                <p className="lead-text mt-5">
                   {partnerFeesWaived
                     ? 'Early partners can claim a profile and submit programs and updates for review for free. No credit card required.'
                     : 'Start with a reviewed claim. Paid plans include more visibility, inquiry tracking, and analytics.'}

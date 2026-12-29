@@ -102,10 +102,10 @@ export default async function AdminEmployerOpportunitySubmissionsPage() {
         eyebrow="Admin employer submissions"
         title="Review employer-submitted opportunities before they go public."
         description="Approve only real, useful, current opportunities. Rejected submissions return to the employer with notes so they can improve quality before publication."
-        actions={<BackLink href="/admin" label="Back to admin" variant="light" />}
+        actions={<BackLink href="/admin" label="Back to admin" />}
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             <MetricCard
@@ -176,14 +176,14 @@ export default async function AdminEmployerOpportunitySubmissionsPage() {
             </div>
           )}
 
-          <section className="mt-8 rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl">
+          <section className="mt-8 rounded-[2rem] feature-panel p-8">
             <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-orange-300 ring-1 ring-white/15">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
                 <ShieldCheck className="h-8 w-8" />
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   Review standard
                 </p>
 
@@ -191,20 +191,20 @@ export default async function AdminEmployerOpportunitySubmissionsPage() {
                   Employer-submitted does not mean automatically public.
                 </h2>
 
-                <p className="mt-4 max-w-4xl leading-7 text-slate-300">
+                <p className="mt-4 max-w-4xl leading-7 text-ara-secondary">
                   This review queue protects seekers from fake, vague, stale, or
                   low-quality listings. Keep the public directory smaller but
                   more trustworthy.
                 </p>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                  <Link href="/admin/opportunities" className="btn-light">
+                  <Link href="/admin/opportunities" className="btn-primary">
                     Main opportunities
                   </Link>
 
                   <Link
                     href="/admin/employers"
-                    className="btn-outline border-white/20 bg-white/10 text-white hover:bg-white/15"
+                    className="btn-outline"
                   >
                     Employer records
                   </Link>

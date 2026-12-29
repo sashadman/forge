@@ -15,16 +15,14 @@ export default async function DashboardProfilePage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
-          <BackLink href="/dashboard" label="Back to mission hub" variant="light" />
+          <BackLink href="/dashboard" label="Back to mission hub" />
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">Profile mission</p>
-            <h1 className="page-title-dark mt-6">Complete your seeker profile.</h1>
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="eyebrow">Profile mission</p>
+            <h1 className="page-title mt-6">Complete your seeker profile.</h1>
+            <p className="lead-text mt-6 max-w-3xl">
               Keep your basic profile information current so your career journey,
               readiness work, and applications have a strong foundation.
             </p>
@@ -32,7 +30,7 @@ export default async function DashboardProfilePage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell max-w-4xl pt-8">
           <DashboardProfilePanel
             userId={user.id}

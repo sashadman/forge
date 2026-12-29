@@ -205,7 +205,7 @@ export default function OpportunityEditForm({
             {opportunity.is_active && (
               <Link
                 href={`/opportunities/${opportunity.slug}`}
-                className="btn-dark"
+                className="btn-secondary"
               >
                 View public listing
                 <ExternalLink className="h-4 w-4" />
@@ -397,7 +397,7 @@ export default function OpportunityEditForm({
                 type="button"
                 onClick={deactivateListing}
                 disabled={deactivating}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-red-600 px-6 py-3 font-semibold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-red-100 px-6 py-3 font-semibold text-ara-primary transition hover:bg-red-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {deactivating ? 'Deactivating...' : 'Deactivate listing'}
               </button>

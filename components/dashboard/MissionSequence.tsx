@@ -59,7 +59,7 @@ export default function MissionSequence() {
     <section className="border-b border-[var(--border)] bg-[var(--bg-void)] py-8">
       <div className="section-shell">
         <div className="mb-5">
-          <p className="font-display text-sm font-black uppercase tracking-[0.25em] text-[var(--cyan)]">
+          <p className="font-display text-sm font-black uppercase tracking-[0.25em] text-[var(--blue)]">
             Mission sequence
           </p>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
@@ -67,7 +67,7 @@ export default function MissionSequence() {
           </p>
         </div>
 
-        <div className="rounded-[var(--radius-xl)] border border-[var(--border-cyan)] bg-[var(--bg-raised)] p-4">
+        <div className="rounded-[var(--radius-xl)] border border-[var(--border-blue)] bg-[var(--bg-raised)] p-4">
           <div className="grid gap-3 md:grid-cols-3 xl:grid-cols-6">
             {missions.map((mission) => {
               const Icon = mission.icon
@@ -78,20 +78,20 @@ export default function MissionSequence() {
                 <Link
                   key={mission.href}
                   href={mission.href}
-                  className={`rounded-[var(--radius-lg)] border p-4 transition hover:-translate-y-0.5 hover:border-[var(--border-cyan)] ${
+                  className={`rounded-[var(--radius-lg)] border p-4 transition hover:-translate-y-0.5 hover:border-[var(--border-blue)] ${
                     isActive
-                      ? 'border-[var(--border-cyan)] bg-[var(--cyan-muted)]'
+                      ? 'border-[var(--border-blue)] bg-[var(--blue-muted)]'
                       : isComplete
-                        ? 'border-[rgba(0,217,126,0.25)] bg-[rgba(0,217,126,0.08)]'
+                        ? 'border-ara-border bg-ara-blue-muted'
                         : 'border-[var(--border)] bg-[var(--bg-base)]'
                   }`}
                 >
                   <div
                     className={`mb-4 grid h-11 w-11 place-items-center rounded-[var(--radius-md)] ${
                       isComplete
-                        ? 'bg-[rgba(0,217,126,0.12)] text-[var(--emerald)]'
+                        ? 'bg-ara-blue-muted text-[var(--blue)]'
                         : isActive
-                          ? 'bg-[var(--cyan)] text-[var(--text-on-cyan)]'
+                          ? 'bg-ara-blue-fill text-ara-primary'
                           : 'bg-[var(--bg-overlay)] text-[var(--text-secondary)]'
                     }`}
                   >
@@ -110,7 +110,7 @@ export default function MissionSequence() {
           </div>
 
           <div className="mt-4 h-2 overflow-hidden rounded-full bg-[var(--bg-input)] ring-1 ring-[var(--border)]">
-            <div className="h-full w-1/5 rounded-full bg-[var(--cyan)] shadow-[var(--cyan-glow)]" />
+            <div className="h-full w-1/5 rounded-full bg-[var(--blue)] shadow-[var(--panel-shadow)]" />
           </div>
         </div>
       </div>

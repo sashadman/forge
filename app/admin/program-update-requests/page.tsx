@@ -140,18 +140,16 @@ export default async function AdminProgramUpdateRequestsPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Admin review</p>
+            <p className="eyebrow">Admin review</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Review provider program update requests.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Providers can request corrections, but public program records stay
               protected until an admin reviews the request.
             </p>
@@ -159,7 +157,7 @@ export default async function AdminProgramUpdateRequestsPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-5 md:grid-cols-3">
             <StatusPanel label="Total requests" value={`${requests.length}`} />

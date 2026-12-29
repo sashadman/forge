@@ -288,7 +288,7 @@ export default function OpportunitiesExplorer({
                       )}
                     </div>
 
-                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-slate-950 text-white transition group-hover:bg-orange-600">
+                    <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-ara-blue-fill text-ara-primary transition group-hover:bg-ara-orange-fill">
                       <ArrowRight className="h-5 w-5" />
                     </div>
                   </div>
@@ -390,7 +390,7 @@ export default function OpportunitiesExplorer({
             path, location, listing type, or clear the verified-employer filter.
           </p>
 
-          <button type="button" onClick={clearFilters} className="btn-dark mt-6">
+          <button type="button" onClick={clearFilters} className="btn-secondary mt-6">
             Clear filters
           </button>
         </div>
@@ -411,7 +411,7 @@ export default function OpportunitiesExplorer({
             </p>
 
             <div className="mt-8 flex flex-col justify-center gap-4 sm:flex-row">
-              <Link href="/programs" className="btn-dark">
+              <Link href="/programs" className="btn-secondary">
                 Compare training programs
                 <CheckCircle2 className="h-4 w-4" />
               </Link>

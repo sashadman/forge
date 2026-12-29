@@ -12,16 +12,14 @@ export default async function DashboardCareerPathsPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
-          <BackLink href="/dashboard" label="Back to mission hub" variant="light" />
+          <BackLink href="/dashboard" label="Back to mission hub" />
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">Career path mission</p>
-            <h1 className="page-title-dark mt-6">Track your saved career paths.</h1>
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="eyebrow">Career path mission</p>
+            <h1 className="page-title mt-6">Track your saved career paths.</h1>
+            <p className="lead-text mt-6 max-w-3xl">
               Use this page to keep your career direction focused before comparing
               training programs or applying to jobs and apprenticeships.
             </p>
@@ -34,7 +32,7 @@ export default async function DashboardCareerPathsPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell pt-8">
           <div className="mb-8 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3">

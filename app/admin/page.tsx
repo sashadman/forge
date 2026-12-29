@@ -167,7 +167,7 @@ export default async function AdminPage() {
         description="Review imported records, provider claims, update requests, public programs, employers, opportunities, and source quality without mixing user-role workflows."
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             <AdminMetricCard
@@ -356,10 +356,10 @@ export default async function AdminPage() {
               description="Use these pages to operate platform data quality, review queues, and role-safe publishing workflows."
             />
           </section>
-          <section className="mt-10 rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl">
+          <section className="mt-10 rounded-[2rem] feature-panel p-8">
             <div className="grid gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   Operating standard
                 </p>
 
@@ -367,7 +367,7 @@ export default async function AdminPage() {
                   Keep the data real, reviewed, and role-safe.
                 </h2>
 
-                <p className="mt-4 leading-7 text-slate-300">
+                <p className="mt-4 leading-7 text-ara-secondary">
                   Career seekers need trustworthy listings. Providers need a
                   path to request corrections. Admins must remain the final
                   control point before public data changes.
@@ -448,7 +448,7 @@ function AdminActionCard({
     >
       <div
         className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-          featured ? 'bg-orange-600 text-white' : 'bg-orange-100 text-orange-700'
+          featured ? 'bg-ara-orange-fill text-ara-primary' : 'bg-orange-100 text-orange-700'
         }`}
       >
         {icon}
@@ -477,9 +477,9 @@ function QualityCard({
   description: string
 }) {
   return (
-    <div className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15">
-      <p className="text-xl font-bold text-white">{title}</p>
-      <p className="mt-2 text-sm leading-6 text-slate-300">{description}</p>
+    <div className="rounded-2xl bg-white p-5 ring-1 ring-ara-border">
+      <p className="text-xl font-bold text-ara-primary">{title}</p>
+      <p className="mt-2 text-sm leading-6 text-ara-secondary">{description}</p>
     </div>
   )
 }

@@ -35,18 +35,16 @@ export default async function NewAdminProgramPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Admin</p>
+            <p className="eyebrow">Admin</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Add a real training program.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Manually add a real apprenticeship, trade school, community college,
               workforce program, or employer training pathway.
             </p>
@@ -54,7 +52,7 @@ export default async function NewAdminProgramPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12">
             <AdminProgramForm />

@@ -118,28 +118,25 @@ export default async function ProgramDetailPage({ params }: PageProps) {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <BackLink
             href="/programs"
             label="Back to training programs"
-            variant="light"
           />
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">
+            <p className="eyebrow">
               {formatProgramType(program.program_type)}
             </p>
 
-            <h1 className="page-title-dark mt-6">{program.name}</h1>
+            <h1 className="page-title mt-6">{program.name}</h1>
 
-            <p className="mt-5 text-xl font-semibold text-orange-300">
+            <p className="mt-5 text-xl font-semibold text-ara-primary">
               {program.provider_name}
             </p>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               {program.description}
             </p>
 
@@ -152,7 +149,7 @@ export default async function ProgramDetailPage({ params }: PageProps) {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="pt-8">
             <NextStepPanel
@@ -351,9 +348,9 @@ export default async function ProgramDetailPage({ params }: PageProps) {
                 </div>
               </div>
 
-              <div className="dark-panel p-6">
-                <div className="dark-panel-content">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white/10 text-orange-300 ring-1 ring-white/15">
+              <div className="feature-panel p-6">
+                <div className="relative">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
                     <ShieldCheck className="h-6 w-6" />
                   </div>
 
@@ -361,20 +358,20 @@ export default async function ProgramDetailPage({ params }: PageProps) {
                     Not sure this is the right path?
                   </h3>
 
-                  <p className="mt-3 leading-7 text-slate-300">
+                  <p className="mt-3 leading-7 text-ara-secondary">
                     Compare this program with real jobs, apprenticeships, and
                     career paths before deciding where to spend time or money.
                   </p>
 
                   <div className="mt-6 flex flex-col gap-3">
-                    <Link href="/opportunities" className="btn-light">
+                    <Link href="/opportunities" className="btn-primary">
                       View jobs & apprenticeships
                       <ArrowRight className="h-4 w-4" />
                     </Link>
 
                     <Link
                       href="/trades"
-                      className="btn-outline border-white/20 bg-white/10 text-white hover:bg-white/15"
+                      className="btn-outline"
                     >
                       Compare career paths
                     </Link>

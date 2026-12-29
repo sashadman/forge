@@ -369,7 +369,7 @@ export default function CareerQuiz() {
 
         <div className="mt-4 h-2 overflow-hidden rounded-full bg-slate-100">
           <div
-            className="h-full rounded-full bg-orange-600 transition-all"
+            className="h-full rounded-full bg-ara-blue transition-all"
             style={{ width: `${progressPercentage}%` }}
           />
         </div>
@@ -473,7 +473,7 @@ function ResultCard({
       <div className="flex flex-col gap-6 md:flex-row md:items-start md:justify-between">
         <div>
           <div className="flex items-center gap-3">
-            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-orange-600 font-bold text-white">
+            <span className="flex h-10 w-10 items-center justify-center rounded-full bg-ara-orange-fill font-bold text-ara-primary">
               {rank}
             </span>
 
@@ -510,7 +510,7 @@ function ResultCard({
       </div>
 
       <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-        <Link href={`/trades/${tradeSlug}`} className="btn-dark">
+        <Link href={`/trades/${tradeSlug}`} className="btn-secondary">
           View career profile
           <ArrowRight className="h-4 w-4" />
         </Link>

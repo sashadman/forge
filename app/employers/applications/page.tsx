@@ -29,12 +29,11 @@ export default async function EmployerApplicationsPage() {
           <BackLink
             href="/employers/dashboard"
             label="Back to employer dashboard"
-            variant="light"
           />
         }
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <ApplicationStats stats={stats} />
 

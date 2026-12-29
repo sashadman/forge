@@ -28,10 +28,10 @@ export default async function AdminOpportunitySourcesPage() {
         eyebrow="Opportunity source management"
         title="Build the trusted source directory before scaling listings."
         description="Manage official directories, workforce boards, apprenticeship sources, employer career pages, and other trusted sources that support real opportunity discovery."
-        actions={<BackLink href="/admin" label="Back to admin" variant="light" />}
+        actions={<BackLink href="/admin" label="Back to admin" />}
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
             <StatCard label="Sources" value={stats.totalSources} />

@@ -41,13 +41,11 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
       <SiteNavbar />
 
       <main className="page-shell">
-        <section className="hero-dark">
-          <div className="hero-fade" />
-
+        <section className="page-hero">
           <div className="section-shell relative py-16">
             <Link
               href="/jobs"
-              className="inline-flex items-center gap-2 text-sm font-bold text-cyan-100 transition hover:text-white"
+              className="inline-flex items-center gap-2 text-sm font-bold text-ara-primary transition hover:text-ara-primary"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to jobs
@@ -55,33 +53,33 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
 
             <div className="mt-8 flex flex-wrap gap-2">
               {job.is_external ? (
-                <span className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-orange-400/15 px-3 py-1 text-xs font-black uppercase tracking-wide text-orange-100">
+                <span className="inline-flex items-center gap-2 rounded-full border border-orange-300/30 bg-ara-orange-muted px-3 py-1 text-xs font-black uppercase tracking-wide text-ara-primary">
                   <ExternalLink className="h-3.5 w-3.5" />
                   External Opportunity
                 </span>
               ) : (
-                <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/15 px-3 py-1 text-xs font-black uppercase tracking-wide text-cyan-100">
+                <span className="inline-flex items-center gap-2 rounded-full border border-ara-border-blue bg-ara-blue-muted px-3 py-1 text-xs font-black uppercase tracking-wide text-ara-primary">
                   <ShieldCheck className="h-3.5 w-3.5" />
                   Ara Skills Employer
                 </span>
               )}
 
               {job.trade_category && (
-                <span className="rounded-full border border-white/10 bg-white/10 px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">
+                <span className="rounded-full border border-ara-border bg-white px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary">
                   {job.trade_category}
                 </span>
               )}
             </div>
 
-            <h1 className="page-title-dark mt-6 max-w-4xl">
+            <h1 className="page-title mt-6 max-w-4xl">
               {job.title}
             </h1>
 
-            <p className="mt-4 text-xl font-bold text-slate-200">
+            <p className="mt-4 text-xl font-bold text-ara-secondary">
               {job.company_name}
             </p>
 
-            <p className="mt-2 inline-flex items-center gap-2 text-slate-300">
+            <p className="mt-2 inline-flex items-center gap-2 text-ara-secondary">
               <MapPin className="h-4 w-4" />
               {[job.city, job.state].filter(Boolean).join(', ') ||
                 job.location ||

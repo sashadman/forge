@@ -247,18 +247,16 @@ export default async function AdminSystemReadinessPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Production readiness</p>
+            <p className="eyebrow">Production readiness</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Review platform readiness before serious deployment.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Use this page as an internal checklist for security, role
               separation, RLS, provider workflows, employer review operations,
               admin controls, and deployment hygiene.
@@ -267,7 +265,7 @@ export default async function AdminSystemReadinessPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-5 md:grid-cols-4">
             <StatusPanel label="Checklist items" value={`${totalItems}`} />
@@ -276,10 +274,10 @@ export default async function AdminSystemReadinessPage() {
             <StatusPanel label="Manual checks" value={`${manualItems}`} />
           </div>
 
-          <section className="mt-8 rounded-[2rem] border border-slate-200 bg-slate-950 p-8 text-white shadow-xl">
+          <section className="mt-8 rounded-[2rem] feature-panel p-8">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   Readiness standard
                 </p>
 
@@ -287,14 +285,14 @@ export default async function AdminSystemReadinessPage() {
                   Type-check and build are required, but not enough.
                 </h2>
 
-                <p className="mt-4 max-w-3xl leading-7 text-slate-300">
+                <p className="mt-4 max-w-3xl leading-7 text-ara-secondary">
                   Before real users test Ara Skills, verify role routing, public
                   visibility, RLS behavior, admin-only controls, environment
                   variables, and Supabase migration state.
                 </p>
               </div>
 
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white/10 text-orange-300 ring-1 ring-white/15">
+              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
                 <ShieldCheck className="h-8 w-8" />
               </div>
             </div>

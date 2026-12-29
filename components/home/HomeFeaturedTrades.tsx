@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowRight, Droplets, Sun, Wind, Zap } from 'lucide-react'
+import { ArrowRight, Droplets, PanelsTopLeft, Wind, Zap } from 'lucide-react'
 
 const featuredTrades = [
   {
@@ -14,14 +14,14 @@ const featuredTrades = [
     icon: Wind,
     description:
       'Work with heating, cooling, and ventilation systems that keep buildings comfortable and efficient.',
-    accent: 'from-sky-500 to-cyan-400',
+    accent: 'from-blue-500 to-sky-400',
   },
   {
     name: 'Solar Technician',
-    icon: Sun,
+    icon: PanelsTopLeft,
     description:
       'Help expand clean energy by installing and maintaining solar systems in a growing market.',
-    accent: 'from-yellow-500 to-orange-400',
+    accent: 'from-orange-500 to-amber-400',
   },
   {
     name: 'Plumber',
@@ -34,7 +34,7 @@ const featuredTrades = [
 
 export default function HomeFeaturedTrades() {
   return (
-    <section id="trades" className="section-light section-padding">
+    <section id="trades" className="section-body section-padding">
       <div className="section-shell">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div className="max-w-3xl">

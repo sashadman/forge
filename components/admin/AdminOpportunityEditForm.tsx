@@ -269,7 +269,7 @@ export default function AdminOpportunityEditForm({
           </Link>
 
           {isActive && (
-            <Link href={`/opportunities/${opportunity.slug}`} className="btn-dark">
+            <Link href={`/opportunities/${opportunity.slug}`} className="btn-secondary">
               Public listing
               <ExternalLink className="h-4 w-4" />
             </Link>

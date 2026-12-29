@@ -163,7 +163,7 @@ export default function OpportunitySourceCard({
             type="button"
             onClick={handleMarkChecked}
             disabled={isPending}
-            className="btn-dark px-5 py-2 text-sm"
+            className="btn-secondary px-5 py-2 text-sm"
           >
             <CalendarCheck className="h-4 w-4" />
             {isPending ? 'Saving...' : 'Mark checked'}

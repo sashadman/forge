@@ -154,7 +154,7 @@ export default async function CandidateDetailPage({
         description="Review the candidate fields, source link, raw public-source payload, and status before promoting it into the public program directory."
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-6 md:grid-cols-3">
             <DetailMetricCard
@@ -358,7 +358,7 @@ export default async function CandidateDetailPage({
                         />
                         <button
                           type="submit"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-slate-950 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-slate-800"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-ara-blue-fill px-5 py-3 text-sm font-bold text-ara-primary shadow-sm transition hover:bg-ara-blue-hover"
                         >
                           <CheckCircle2 className="h-4 w-4" />
                           Promote to published program

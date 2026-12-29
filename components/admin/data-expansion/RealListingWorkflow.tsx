@@ -184,7 +184,7 @@ export default function RealListingWorkflow({
               appear here for freshness monitoring.
             </p>
 
-            <Link href="/admin/opportunities/new" className="btn-dark mt-5">
+            <Link href="/admin/opportunities/new" className="btn-secondary mt-5">
               <PlusCircle className="h-4 w-4" />
               Create first sourced listing
             </Link>

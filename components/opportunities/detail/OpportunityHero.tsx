@@ -25,25 +25,22 @@ export default function OpportunityHero({
   })
 
   return (
-    <section className="hero-dark">
-      <div className="hero-fade" />
-
+    <section className="page-hero">
       <div className="section-shell relative py-20">
         <BackLink
           href="/opportunities"
           label="Back to jobs & apprenticeships"
-          variant="light"
         />
 
         <div className="mt-10 max-w-4xl">
-          <p className="eyebrow-dark">
+          <p className="eyebrow">
             {formatOpportunityType(opportunity.opportunity_type)}
           </p>
 
-          <h1 className="page-title-dark mt-6">{opportunity.title}</h1>
+          <h1 className="page-title mt-6">{opportunity.title}</h1>
 
           <div className="mt-5 flex flex-wrap items-center gap-3">
-            <p className="text-xl font-semibold text-orange-300">
+            <p className="text-xl font-semibold text-ara-primary">
               {employer?.name || 'Employer listing'}
             </p>
 
@@ -51,10 +48,10 @@ export default function OpportunityHero({
               <span
                 className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide ${
                   !externalOpportunity && employer?.is_verified
-                    ? 'bg-green-400/15 text-green-200 ring-1 ring-green-300/30'
+                    ? 'bg-ara-blue-muted text-ara-primary ring-1 ring-green-300/30'
                     : externalOpportunity
-                      ? 'bg-orange-400/15 text-orange-100 ring-1 ring-orange-300/30'
-                      : 'bg-white/10 text-slate-200 ring-1 ring-white/15'
+                      ? 'bg-ara-orange-muted text-ara-primary ring-1 ring-orange-300/30'
+                      : 'bg-white text-ara-secondary ring-1 ring-ara-border'
                 }`}
               >
                 {trustLabel}
@@ -63,7 +60,7 @@ export default function OpportunityHero({
           </div>
 
           {externalOpportunity && (
-            <p className="mt-4 max-w-3xl text-sm font-semibold leading-6 text-slate-300">
+            <p className="mt-4 max-w-3xl text-sm font-semibold leading-6 text-ara-secondary">
               Source:{' '}
               {opportunity.source_name ||
                 employer?.name ||
@@ -71,7 +68,7 @@ export default function OpportunityHero({
             </p>
           )}
 
-          <p className="lead-text-dark mt-6 max-w-3xl">
+          <p className="lead-text mt-6 max-w-3xl">
             {opportunity.description}
           </p>
 

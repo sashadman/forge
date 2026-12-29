@@ -4,7 +4,6 @@ import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { Bookmark, BookmarkCheck } from 'lucide-react'
 import { createClient } from '@/lib/supabase/client'
-import { useTheme } from '@/components/theme/ThemeProvider'
 
 type SaveTradeButtonProps = {
   tradeSlug: string
@@ -12,7 +11,6 @@ type SaveTradeButtonProps = {
 
 export default function SaveTradeButton({ tradeSlug }: SaveTradeButtonProps) {
   const supabase = useMemo(() => createClient(), [])
-  const { isLight } = useTheme()
 
   const [userId, setUserId] = useState<string | null>(null)
   const [isSaved, setIsSaved] = useState(false)
@@ -102,13 +100,8 @@ export default function SaveTradeButton({ tradeSlug }: SaveTradeButtonProps) {
     }
   }
 
-  const neutralButtonClass = isLight
-    ? 'inline-flex items-center justify-center gap-2 rounded-full border border-slate-300 px-7 py-4 font-semibold text-slate-800 transition hover:bg-slate-100 disabled:cursor-not-allowed disabled:opacity-60'
-    : 'inline-flex items-center justify-center gap-2 rounded-full border border-white/15 bg-white/10 px-7 py-4 font-semibold text-white transition hover:border-cyan-300/40 hover:bg-white/15 disabled:cursor-not-allowed disabled:opacity-60'
-
-  const savedButtonClass = isLight
-    ? 'inline-flex items-center justify-center gap-2 rounded-full bg-orange-100 px-7 py-4 font-semibold text-orange-700 transition hover:bg-orange-200 disabled:cursor-not-allowed disabled:opacity-60'
-    : 'inline-flex items-center justify-center gap-2 rounded-full border border-orange-300/30 bg-orange-500/15 px-7 py-4 font-semibold text-orange-200 transition hover:bg-orange-500/20 disabled:cursor-not-allowed disabled:opacity-60'
+  const neutralButtonClass = 'btn-outline'
+  const savedButtonClass = 'btn-secondary'
 
   if (loading) {
     return (

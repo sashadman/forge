@@ -164,13 +164,11 @@ export default async function EmployerDetailPage({ params }: PageProps) {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <Link
             href="/opportunities"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-slate-300 hover:text-white"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-ara-secondary hover:text-ara-primary"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to jobs & apprenticeships
@@ -178,37 +176,37 @@ export default async function EmployerDetailPage({ params }: PageProps) {
 
           <div className="mt-10 max-w-4xl">
             <div className="inline-flex flex-wrap items-center gap-3">
-              <p className="eyebrow-dark">
+              <p className="eyebrow">
                 {employer.is_verified ? 'Verified employer' : 'Employer profile'}
               </p>
 
               <span
                 className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide ${
                   employer.is_verified
-                    ? 'bg-green-400/15 text-green-200 ring-1 ring-green-300/30'
-                    : 'bg-white/10 text-slate-200 ring-1 ring-white/15'
+                    ? 'bg-ara-blue-muted text-ara-primary ring-1 ring-green-300/30'
+                    : 'bg-white text-ara-secondary ring-1 ring-ara-border'
                 }`}
               >
                 {employer.is_verified ? 'Admin reviewed' : 'Not yet verified'}
               </span>
             </div>
 
-            <h1 className="page-title-dark mt-6">{employer.name}</h1>
+            <h1 className="page-title mt-6">{employer.name}</h1>
 
             {employer.industry && (
-              <p className="mt-5 text-xl font-semibold text-orange-300">
+              <p className="mt-5 text-xl font-semibold text-ara-primary">
                 {employer.industry}
               </p>
             )}
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               {employer.description}
             </p>
           </div>
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell grid gap-8 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="-mt-12 space-y-8">
             <section className="content-panel">
@@ -422,15 +420,15 @@ export default async function EmployerDetailPage({ params }: PageProps) {
               </div>
             </div>
 
-            <div className="dark-panel p-6">
-              <div className="dark-panel-content">
+            <div className="feature-panel p-6">
+              <div className="relative">
                 <h3 className="text-2xl font-bold">Still exploring?</h3>
 
-                <p className="mt-3 leading-7 text-slate-300">
+                <p className="mt-3 leading-7 text-ara-secondary">
                   Compare trade paths and training programs before applying.
                 </p>
 
-                <Link href="/trades" className="btn-light mt-6">
+                <Link href="/trades" className="btn-primary mt-6">
                   Explore career paths
                   <ArrowRight className="h-4 w-4" />
                 </Link>

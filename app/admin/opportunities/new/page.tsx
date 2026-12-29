@@ -24,7 +24,7 @@ export default async function AdminOpportunityNewPage() {
 
   return (
     <main className="page-shell">
-      <section className="section-light min-h-screen py-12">
+      <section className="section-body min-h-screen py-12">
         <div className="section-shell">
           <Link
             href="/admin/opportunities"
@@ -34,10 +34,10 @@ export default async function AdminOpportunityNewPage() {
             Back to opportunities
           </Link>
 
-          <div className="mt-8 rounded-[2rem] bg-slate-950 p-8 text-white shadow-xl">
+          <div className="mt-8 rounded-[2rem] feature-panel p-8">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   Admin opportunity creation
                 </p>
 
@@ -45,16 +45,16 @@ export default async function AdminOpportunityNewPage() {
                   Add real listings from trusted sources.
                 </h1>
 
-                <p className="mt-5 max-w-3xl text-lg leading-8 text-slate-300">
+                <p className="mt-5 max-w-3xl text-lg leading-8 text-ara-secondary">
                   Create opportunity records only when they connect to a real
                   employer and a trusted external source. Every listing should
                   have source attribution and a review status.
                 </p>
               </div>
 
-              <div className="rounded-2xl bg-white/10 p-5 ring-1 ring-white/15">
-                <Database className="h-8 w-8 text-orange-300" />
-                <p className="mt-3 text-sm font-semibold text-white">
+              <div className="rounded-2xl bg-white p-5 ring-1 ring-ara-border">
+                <Database className="h-8 w-8 text-ara-primary" />
+                <p className="mt-3 text-sm font-semibold text-ara-primary">
                   {employers.length} employers · {sources.length} active sources
                 </p>
               </div>
@@ -63,7 +63,7 @@ export default async function AdminOpportunityNewPage() {
 
           <section className="mt-8 rounded-[2rem] border border-orange-200 bg-orange-50 p-6">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-start">
-              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-600 text-white">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-fill text-ara-primary">
                 <ShieldCheck className="h-6 w-6" />
               </div>
 

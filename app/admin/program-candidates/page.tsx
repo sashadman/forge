@@ -85,7 +85,7 @@ export default async function AdminProgramCandidatesPage({
         description="Use this queue to inspect trusted public-source records, promote useful training pathways into the public directory, and reject records outside the platform scope."
       />
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-6 md:grid-cols-3">
             <ReviewMetricCard
@@ -194,7 +194,7 @@ export default async function AdminProgramCandidatesPage({
 
                 <button
                   type="submit"
-                  className="rounded-2xl bg-orange-600 px-5 py-3 text-sm font-bold text-white shadow-sm transition hover:bg-orange-700"
+                  className="rounded-2xl bg-ara-orange-fill px-5 py-3 text-sm font-bold text-ara-primary shadow-sm transition hover:bg-ara-orange-hover"
                 >
                   Filter queue
                 </button>

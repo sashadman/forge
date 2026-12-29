@@ -262,7 +262,7 @@ export default function AdminEmployerOpportunitySubmissionCard({
               type="button"
               disabled={working}
               onClick={handleApprove}
-              className="btn-dark px-5 py-3 text-sm"
+              className="btn-secondary px-5 py-3 text-sm"
             >
               {working ? 'Working...' : 'Approve & publish'}
               <ShieldCheck className="h-4 w-4" />

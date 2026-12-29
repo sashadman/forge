@@ -252,7 +252,7 @@ export default function ProgramsExplorer({
             <span>Include public sources</span>
           </label>
 
-          <button type="submit" className="btn-dark rounded-2xl px-4 py-3">
+          <button type="submit" className="btn-secondary rounded-2xl px-4 py-3">
             Search
           </button>
 
@@ -278,7 +278,7 @@ export default function ProgramsExplorer({
         <div className="card p-10 text-center" role="alert">
           <h3 className="text-2xl font-bold">We couldn’t load training programs.</h3>
           <p className="mt-3">Try again shortly or browse the training sources.</p>
-          <Link href="/training-sources" className="btn-dark mt-6">
+          <Link href="/training-sources" className="btn-secondary mt-6">
             Browse training sources
           </Link>
         </div>
@@ -292,7 +292,7 @@ export default function ProgramsExplorer({
           <p className="program-empty-copy mx-auto mt-3 max-w-2xl">
             Try a different location or include public sources in your search.
           </p>
-          <Link href={activeFilters || currentPage > 1 ? '/programs' : '/training-sources'} className="btn-dark mt-6">
+          <Link href={activeFilters || currentPage > 1 ? '/programs' : '/training-sources'} className="btn-secondary mt-6">
             {activeFilters || currentPage > 1 ? 'Clear filters' : 'Browse training sources'}
           </Link>
         </div>
@@ -373,7 +373,7 @@ export default function ProgramsExplorer({
                     {program.record_kind === 'program' && program.slug ? (
                       <Link
                         href={`/programs/${program.slug}`}
-                        className="btn-dark flex-1"
+                        className="btn-secondary flex-1"
                       >
                         View program
                         <ArrowRight className="h-4 w-4" />
@@ -385,7 +385,7 @@ export default function ProgramsExplorer({
                         href={programHref}
                         target="_blank"
                         rel="noreferrer"
-                        className="btn-dark flex-1"
+                        className="btn-secondary flex-1"
                       >
                         View source
                         <ExternalLink className="h-4 w-4" />
@@ -493,17 +493,17 @@ export default function ProgramsExplorer({
                   Previous
                 </Link>
               ) : (
-                <span className="btn-outline pointer-events-none opacity-50">
+                <span className="btn-outline btn-disabled pointer-events-none">
                   Previous
                 </span>
               )}
 
               {hasNextPage ? (
-                <Link href={nextPageHref} className="btn-dark">
+                <Link href={nextPageHref} className="btn-secondary">
                   Next
                 </Link>
               ) : (
-                <span className="btn-dark pointer-events-none opacity-50">
+                <span className="btn-secondary btn-disabled pointer-events-none">
                   Next
                 </span>
               )}

@@ -72,27 +72,24 @@ export default function CareerPathDetailPage({
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <BackLink
             href="/trades"
             label="Back to career paths"
-            variant="light"
           />
 
           <div className="mt-10 grid gap-10 lg:grid-cols-[1.1fr_0.9fr] lg:items-start">
             <div>
-              <p className="eyebrow-dark">Career path</p>
+              <p className="eyebrow">Career path</p>
 
-              <h1 className="page-title-dark mt-6">{trade.name}</h1>
+              <h1 className="page-title mt-6">{trade.name}</h1>
 
-              <p className="mt-5 text-2xl font-semibold text-orange-300">
+              <p className="mt-5 text-2xl font-semibold text-ara-primary">
                 {trade.tagline}
               </p>
 
-              <p className="lead-text-dark mt-6 max-w-3xl">
+              <p className="lead-text mt-6 max-w-3xl">
                 {trade.description}
               </p>
 
@@ -104,7 +101,7 @@ export default function CareerPathDetailPage({
               </div>
             </div>
 
-            <div className="rounded-[2rem] border border-white/10 bg-white/[0.08] p-5 shadow-2xl shadow-black/30 backdrop-blur">
+            <div className="rounded-[2rem] border border-ara-border bg-white p-5 shadow-card">
               <div className="rounded-[1.5rem] bg-white p-6 text-slate-950">
                 <div className="grid gap-4 sm:grid-cols-2">
                   <StatCard
@@ -138,7 +135,7 @@ export default function CareerPathDetailPage({
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="pt-8">
             <NextStepPanel

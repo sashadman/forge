@@ -54,13 +54,10 @@ export default function ApplicationsMissionGuide({
 
   return (
     <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-8 text-white shadow-2xl shadow-slate-950/20">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/8 via-slate-700/10 to-slate-700/8" />
-        <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-indigo-500/8 blur-xl" />
-        <div className="absolute -bottom-20 left-8 h-52 w-52 rounded-full bg-cyan-500/10 blur-xl" />
+      <div className="relative overflow-hidden rounded-[2rem] feature-panel p-8">
 
         <div className="relative">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-indigo-300">
+          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-ara-primary">
             <ClipboardCheck className="h-4 w-4" />
             Application strategy
           </div>
@@ -69,39 +66,39 @@ export default function ApplicationsMissionGuide({
             Applying is not the finish line.
           </h2>
 
-          <p className="mt-4 leading-7 text-slate-300">
+          <p className="mt-4 leading-7 text-ara-secondary">
             This mission helps you track what happened after you applied. Keep
             applications visible, watch status changes, and use follow-up actions
             so strong listings do not disappear.
           </p>
 
           <div className="mt-7 grid gap-4 sm:grid-cols-4">
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <Send className="h-6 w-6 text-indigo-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <Send className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{submittedCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Submitted
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <Target className="h-6 w-6 text-cyan-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <Target className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{contactedCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Contacted
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <BriefcaseBusiness className="h-6 w-6 text-indigo-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <BriefcaseBusiness className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{interviewingCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Interviewing
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <CheckCircle2 className="h-6 w-6 text-emerald-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <CheckCircle2 className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{offeredCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Offered
@@ -110,17 +107,17 @@ export default function ApplicationsMissionGuide({
           </div>
 
           {!hasApplications && (
-            <div className="mt-7 rounded-2xl border border-indigo-300/20 bg-orange-500/10 p-5">
-              <p className="font-bold text-orange-100">
+            <div className="mt-7 rounded-2xl border border-ara-border-blue bg-ara-orange-muted p-5">
+              <p className="font-bold text-ara-primary">
                 No applications submitted yet.
               </p>
 
-              <p className="mt-2 text-sm leading-6 text-orange-100/80">
+              <p className="mt-2 text-sm leading-6 text-ara-primary">
                 Before applying, make sure your readiness profile is strong and
                 your saved jobs or apprenticeships are realistic fits.
               </p>
 
-              <Link href="/opportunities" className="btn-light mt-5">
+              <Link href="/opportunities" className="btn-primary mt-5">
                 Find jobs & apprenticeships
                 <ArrowRight className="h-4 w-4" />
               </Link>

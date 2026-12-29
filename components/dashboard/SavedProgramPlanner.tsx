@@ -391,7 +391,7 @@ function SavedProgramCard({
           </div>
 
           <div className="mt-6 flex flex-wrap gap-3">
-            <Link href={`/programs/${program.slug}`} className="btn-dark">
+            <Link href={`/programs/${program.slug}`} className="btn-secondary">
               View program
               <ArrowRight className="h-4 w-4" />
             </Link>

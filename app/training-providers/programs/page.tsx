@@ -119,18 +119,16 @@ export default async function TrainingProviderProgramsPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Provider programs</p>
+            <p className="eyebrow">Provider programs</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               View programs connected to your provider workspace.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Claimed public listings and submitted program drafts appear here.
               Public listings remain protected by admin review and verification.
             </p>
@@ -269,7 +267,7 @@ export default async function TrainingProviderProgramsPage() {
 
                       <div className="flex shrink-0 flex-col gap-3">
                         {program.is_active && (
-                          <Link href={`/programs/${program.slug}`} className="btn-dark">
+                          <Link href={`/programs/${program.slug}`} className="btn-secondary">
                             View public page
                             <ArrowRight className="h-4 w-4" />
                           </Link>

@@ -108,16 +108,8 @@ export default function AuthForm({ mode }: AuthFormProps) {
 
   return (
     <div className="w-full max-w-6xl">
-      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-2xl shadow-slate-900/12 lg:grid lg:min-h-[38rem] lg:grid-cols-[0.92fr_1.08fr]">
-        <div
-          className="relative overflow-hidden bg-slate-950 p-7 text-white sm:p-9 lg:p-10 xl:p-12"
-          style={{
-            background:
-              'linear-gradient(180deg, rgba(14,165,233,0.18) 0%, transparent 18rem), linear-gradient(135deg, rgba(217,119,6,0.14) 0%, transparent 34rem), linear-gradient(135deg, #0F172A 0%, #172033 52%, #1E293B 100%)',
-          }}
-        >
-          <div className="pointer-events-none absolute inset-0 bg-[repeating-linear-gradient(0deg,rgba(255,255,255,0.045),rgba(255,255,255,0.045)_1px,transparent_1px,transparent_8px)]" />
-
+      <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-card lg:grid lg:min-h-[38rem] lg:grid-cols-[0.92fr_1.08fr]">
+        <div className="feature-panel p-7 sm:p-9 lg:p-10 xl:p-12">
           <div className="relative flex h-full flex-col justify-between">
             <div>
               <div className="flex items-center gap-3">
@@ -133,29 +125,29 @@ export default function AuthForm({ mode }: AuthFormProps) {
                 </div>
 
                 <div>
-                  <p className="font-display text-lg font-black text-white">
+                  <p className="font-display text-lg font-black text-ara-primary">
                     {siteConfig.name}
                   </p>
-                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-cyan-200">
+                  <p className="text-xs font-bold uppercase tracking-[0.18em] text-ara-primary">
                     Mission access
                   </p>
                 </div>
               </div>
 
               <p
-                className="mt-10 inline-flex items-center gap-2 rounded-full border border-cyan-300/25 bg-cyan-400/10 px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-cyan-100"
+                className="mt-10 inline-flex items-center gap-2 rounded-full border border-ara-border-blue bg-ara-blue-muted px-3 py-1.5 text-xs font-bold uppercase tracking-[0.16em] text-ara-primary"
               >
                 <Sparkles className="h-3.5 w-3.5" />
                 {isSignUp ? 'New seeker profile' : 'Returning seeker'}
               </p>
 
-              <h1 className="mt-5 max-w-lg font-display text-4xl font-black leading-tight text-white sm:text-5xl">
+              <h1 className="mt-5 max-w-lg font-display text-4xl font-black leading-tight text-ara-primary sm:text-5xl">
                 {isSignUp
                   ? 'Build your skilled-trades mission file.'
                   : 'Welcome back to your mission hub.'}
               </h1>
 
-              <p className="mt-5 max-w-lg text-base leading-7 text-slate-200">
+              <p className="mt-5 max-w-lg text-base leading-7 text-ara-secondary">
                 {isSignUp
                   ? 'Create a career-seeker account, save the paths that fit, and move through training, readiness, and job discovery with a clear dashboard.'
                   : 'Sign in to pick up your saved career paths, training programs, applications, and readiness work.'}
@@ -166,13 +158,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
               {missionSteps.map((step, index) => (
                 <div
                   key={step}
-                  className="flex items-center gap-3 rounded-lg border border-white/10 bg-white/10 p-3 backdrop-blur"
+                  className="flex items-center gap-3 rounded-lg border border-ara-border bg-white p-3 backdrop-blur"
                 >
-                  <span className="font-mono text-xs font-bold text-orange-200">
+                  <span className="font-mono text-xs font-bold text-ara-primary">
                     {String(index + 1).padStart(2, '0')}
                   </span>
-                  <CheckCircle2 className="h-4 w-4 text-cyan-200" />
-                  <span className="text-sm font-semibold text-slate-100">
+                  <CheckCircle2 className="h-4 w-4 text-ara-primary" />
+                  <span className="text-sm font-semibold text-ara-secondary">
                     {step}
                   </span>
                 </div>
@@ -267,7 +259,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
               <button
                 type="submit"
                 disabled={loading}
-                className="btn-primary w-full py-4 disabled:cursor-not-allowed disabled:opacity-60"
+                className="btn-primary w-full py-4 disabled:cursor-not-allowed"
               >
                 {loading && <Loader2 className="h-4 w-4 animate-spin" />}
                 {loading ? (

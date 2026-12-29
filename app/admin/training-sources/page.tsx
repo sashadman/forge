@@ -199,18 +199,16 @@ export default async function AdminTrainingSourcesPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Admin data sources</p>
+            <p className="eyebrow">Admin data sources</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Monitor training source trust and freshness.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Track ingestion health, candidate volume, trust level, and source
               freshness so public program data stays reliable.
             </p>
@@ -218,7 +216,7 @@ export default async function AdminTrainingSourcesPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell">
           <div className="-mt-12 grid gap-5 md:grid-cols-4">
             <StatusPanel label="Training sources" value={`${sources.length}`} />

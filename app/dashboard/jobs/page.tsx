@@ -12,18 +12,16 @@ export default async function DashboardJobsPage() {
     <main className="page-shell">
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
-          <BackLink href="/dashboard" label="Back to mission hub" variant="light" />
+          <BackLink href="/dashboard" label="Back to mission hub" />
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">Jobs mission</p>
-            <h1 className="page-title-dark mt-6">
+            <p className="eyebrow">Jobs mission</p>
+            <h1 className="page-title mt-6">
               Track jobs and apprenticeships.
             </h1>
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Keep saved listings organized from interest to research, applying,
               interviewing, and closed.
             </p>
@@ -36,7 +34,7 @@ export default async function DashboardJobsPage() {
         </div>
       </section>
 
-      <section className="section-light pb-20">
+      <section className="section-body pb-20">
         <div className="section-shell pt-8">
           <div className="mb-8 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3">

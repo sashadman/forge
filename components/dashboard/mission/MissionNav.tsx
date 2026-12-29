@@ -81,8 +81,7 @@ export default function MissionNav() {
       style={{
         borderTop: '1px solid var(--border)',
         borderBottom: '1px solid var(--border)',
-        background: 'rgba(6, 11, 24, 0.8)',
-        backdropFilter: 'blur(12px)',
+        background: 'var(--bg-base)',
       }}
     >
       <div className="section-shell py-4">
@@ -91,7 +90,7 @@ export default function MissionNav() {
           <div>
             <p
               className="text-xs font-black uppercase tracking-widest"
-              style={{ color: 'var(--cyan)', fontFamily: 'var(--font-display)' }}
+              style={{ color: 'var(--blue)', fontFamily: 'var(--font-display)' }}
             >
               Mission sequence
             </p>
@@ -102,7 +101,7 @@ export default function MissionNav() {
 
           {/* Mission steps container */}
           <div
-            className="rounded-2xl p-3"
+            className="min-w-0 rounded-2xl p-3"
             style={{ background: 'var(--bg-raised)', border: '1px solid var(--border)' }}
           >
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-6">
@@ -115,11 +114,11 @@ export default function MissionNav() {
                 let iconBg: string
                 let iconColor: string
                 if (isActive) {
-                  iconBg = 'var(--cyan)'
-                  iconColor = 'var(--text-on-cyan)'
+                  iconBg = 'var(--blue-fill)'
+                  iconColor = 'var(--text-primary)'
                 } else if (isComplete) {
-                  iconBg = 'rgba(0, 217, 126, 0.15)'
-                  iconColor = 'var(--emerald)'
+                  iconBg = 'var(--blue-muted)'
+                  iconColor = 'var(--blue)'
                 } else {
                   iconBg = 'var(--bg-overlay)'
                   iconColor = 'var(--text-muted)'
@@ -130,9 +129,9 @@ export default function MissionNav() {
                 let cardBg: string
                 let cardBoxShadow: string | undefined
                 if (isActive) {
-                  cardBorder = 'var(--border-cyan)'
-                  cardBg = 'var(--cyan-muted)'
-                  cardBoxShadow = '0 0 16px rgba(0,229,255,0.15)'
+                  cardBorder = 'var(--border-blue)'
+                  cardBg = 'var(--blue-muted)'
+                  cardBoxShadow = 'var(--panel-shadow)'
                 } else {
                   cardBorder = 'var(--border)'
                   cardBg = 'var(--bg-base)'
@@ -151,7 +150,7 @@ export default function MissionNav() {
                     }}
                     onMouseEnter={(e) => {
                       if (!isActive) {
-                        e.currentTarget.style.borderColor = 'var(--border-cyan)'
+                        e.currentTarget.style.borderColor = 'var(--border-blue)'
                         e.currentTarget.style.transform = 'translateY(-2px)'
                       }
                     }}
@@ -179,7 +178,7 @@ export default function MissionNav() {
                         <p
                           className="truncate text-sm font-black"
                           style={{
-                            color: isActive ? 'var(--cyan)' : 'var(--text-primary)',
+                            color: isActive ? 'var(--blue)' : 'var(--text-primary)',
                             fontFamily: 'var(--font-display)',
                           }}
                         >

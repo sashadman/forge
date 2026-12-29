@@ -57,7 +57,7 @@ export default function AdminOpportunityFilters({
       <Search className="absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
     </div>
 
-    <button type="submit" className="btn-dark shrink-0 px-5 py-3">
+    <button type="submit" className="btn-secondary shrink-0 px-5 py-3">
       <Search className="h-4 w-4" />
       Search
     </button>
@@ -127,7 +127,7 @@ export default function AdminOpportunityFilters({
               Clear filters
             </Link>
 
-            <button type="submit" className="btn-dark px-5 py-3">
+            <button type="submit" className="btn-secondary px-5 py-3">
               <Filter className="h-4 w-4" />
               Apply filters
             </button>

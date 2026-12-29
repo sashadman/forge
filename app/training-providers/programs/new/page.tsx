@@ -73,18 +73,16 @@ export default async function NewProviderProgramPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
           <div className="max-w-4xl">
-            <p className="eyebrow-dark">Submit program</p>
+            <p className="eyebrow">Submit program</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Submit a training program for admin review.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Add a real training pathway connected to your approved provider
               workspace. The program will stay private until admin approval.
             </p>

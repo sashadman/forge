@@ -19,20 +19,18 @@ export default function QuizPage() {
     <ThemedPublicPage>
       <SiteNavbar />
 
-      <section className="hero-dark">
-        <div className="hero-fade" />
-
+      <section className="page-hero">
         <div className="section-shell relative py-20">
-          <BackLink href="/trades" label="Back to career paths" variant="light" />
+          <BackLink href="/trades" label="Back to career paths" />
 
           <div className="mt-10 max-w-4xl">
-            <p className="eyebrow-dark">Career seeker quiz</p>
+            <p className="eyebrow">Career seeker quiz</p>
 
-            <h1 className="page-title-dark mt-6">
+            <h1 className="page-title mt-6">
               Find skilled-trades career paths that fit you.
             </h1>
 
-            <p className="lead-text-dark mt-6 max-w-3xl">
+            <p className="lead-text mt-6 max-w-3xl">
               Answer a few questions about your interests, work style, and goals.
               {siteConfig.name} will compare your answers with skilled-trades
               career paths so you can choose a more focused next step.
@@ -59,14 +57,14 @@ export default function QuizPage() {
             <CareerQuiz />
           </div>
 
-          <section className="mt-8 rounded-[2rem] border border-white/10 bg-slate-950 p-8 text-white shadow-xl">
+          <section className="mt-8 rounded-[2rem] feature-panel p-8">
             <div className="grid gap-6 lg:grid-cols-[0.8fr_1.2fr] lg:items-center">
-              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white/10 text-orange-300 ring-1 ring-white/15">
+              <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-white text-ara-primary ring-1 ring-ara-border">
                 <GraduationCap className="h-8 w-8" />
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.3em] text-orange-300">
+                <p className="text-xs font-bold uppercase tracking-[0.3em] text-ara-primary">
                   After the quiz
                 </p>
 
@@ -74,7 +72,7 @@ export default function QuizPage() {
                   Turn your result into a practical training or application plan.
                 </h2>
 
-                <p className="mt-4 max-w-4xl leading-7 text-slate-300">
+                <p className="mt-4 max-w-4xl leading-7 text-ara-secondary">
                   A career match is only the first step. Use the result to
                   compare training programs, build your readiness profile, and
                   eventually apply to real jobs or apprenticeships.

@@ -51,13 +51,10 @@ export default function TrainingProgramMissionGuide({
 
   return (
     <section className="grid gap-6 xl:grid-cols-[1.05fr_0.95fr]">
-      <div className="relative overflow-hidden rounded-[2rem] border border-white/10 bg-slate-950 p-8 text-white shadow-2xl shadow-slate-950/20">
-        <div className="absolute inset-0 bg-gradient-to-br from-indigo-500/8 via-slate-700/10 to-slate-700/8" />
-        <div className="absolute -right-16 -top-16 h-52 w-52 rounded-full bg-indigo-500/8 blur-xl" />
-        <div className="absolute -bottom-20 left-8 h-52 w-52 rounded-full bg-cyan-500/10 blur-xl" />
+      <div className="relative overflow-hidden rounded-[2rem] feature-panel p-8">
 
         <div className="relative">
-          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-indigo-300">
+          <div className="flex items-center gap-2 text-xs font-black uppercase tracking-[0.3em] text-ara-primary">
             <GraduationCap className="h-4 w-4" />
             Training strategy
           </div>
@@ -66,39 +63,39 @@ export default function TrainingProgramMissionGuide({
             Turn career interest into a preparation plan.
           </h2>
 
-          <p className="mt-4 leading-7 text-slate-300">
+          <p className="mt-4 leading-7 text-ara-secondary">
             Training programs should help you answer a practical question:
             which path gives you the best chance to move from interest into real
             jobs or apprenticeships without wasting time or money?
           </p>
 
           <div className="mt-7 grid gap-4 sm:grid-cols-4">
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <Layers3 className="h-6 w-6 text-indigo-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <Layers3 className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{savedCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Saved
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <Target className="h-6 w-6 text-emerald-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <Target className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{activeCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Active
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <ClipboardList className="h-6 w-6 text-cyan-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <ClipboardList className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{applyingCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Applying
               </p>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/10 p-4">
-              <CheckCircle2 className="h-6 w-6 text-emerald-300" />
+            <div className="rounded-2xl border border-ara-border bg-white p-4">
+              <CheckCircle2 className="h-6 w-6 text-ara-primary" />
               <p className="mt-3 text-3xl font-black">{enrolledCount}</p>
               <p className="mt-1 text-xs font-bold uppercase tracking-wide text-slate-400">
                 Enrolled
@@ -107,18 +104,18 @@ export default function TrainingProgramMissionGuide({
           </div>
 
           {!hasSavedPrograms && (
-            <div className="mt-7 rounded-2xl border border-indigo-300/20 bg-orange-500/10 p-5">
-              <p className="font-bold text-orange-100">
+            <div className="mt-7 rounded-2xl border border-ara-border-blue bg-ara-orange-muted p-5">
+              <p className="font-bold text-ara-primary">
                 Start by saving training programs that match your career path.
               </p>
 
-              <p className="mt-2 text-sm leading-6 text-orange-100/80">
+              <p className="mt-2 text-sm leading-6 text-ara-primary">
                 Compare programs by provider, cost, duration, location,
                 requirements, and how directly they connect to jobs or
                 apprenticeships.
               </p>
 
-              <Link href="/programs" className="btn-light mt-5">
+              <Link href="/programs" className="btn-primary mt-5">
                 Compare training programs
                 <ArrowRight className="h-4 w-4" />
               </Link>

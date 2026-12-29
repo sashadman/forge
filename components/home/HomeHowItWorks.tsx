@@ -35,18 +35,18 @@ const roleSteps = [
 
 export default function HomeHowItWorks() {
   return (
-    <section id="how" className="section-dark section-padding">
+    <section id="how" className="feature-panel section-padding">
       <div className="section-shell relative">
         <div className="grid gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:items-end">
           <div>
-            <p className="eyebrow-dark">How it works</p>
+            <p className="eyebrow">How it works</p>
 
-            <h2 className="section-title-dark mt-6">
+            <h2 className="section-title mt-6">
               Start by choosing your role.
             </h2>
           </div>
 
-          <p className="lead-text-dark max-w-3xl lg:justify-self-end">
+          <p className="lead-text max-w-3xl lg:justify-self-end">
             The platform works best when each user enters the right journey.
             Career seekers should not be mixed with employer tools, and employers
             should not have to navigate through seeker pages to manage hiring.
@@ -61,25 +61,25 @@ export default function HomeHowItWorks() {
               <Link
                 key={step.title}
                 href={step.href}
-                className="card-dark group relative overflow-hidden transition hover:-translate-y-1 hover:border-orange-400/30"
+                className="card group relative overflow-hidden transition hover:-translate-y-1 hover:border-orange-400/30"
               >
-                <div className="absolute right-6 top-6 text-6xl font-bold text-white/5">
+                <div className="absolute right-6 top-6 text-6xl font-bold text-ara-primary">
                   0{index + 1}
                 </div>
 
-                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-500/15 text-orange-300 ring-1 ring-orange-400/20">
+                <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary ring-1 ring-orange-400/20">
                   <Icon className="h-7 w-7" />
                 </div>
 
-                <h3 className="mt-8 text-2xl font-bold text-white">
+                <h3 className="mt-8 text-2xl font-bold text-ara-primary">
                   {step.title}
                 </h3>
 
-                <p className="mt-4 leading-7 text-slate-300">
+                <p className="mt-4 leading-7 text-ara-secondary">
                   {step.description}
                 </p>
 
-                <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-orange-300">
+                <div className="mt-8 flex items-center gap-2 text-sm font-semibold text-ara-primary">
                   {step.action}
                   <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
                 </div>
