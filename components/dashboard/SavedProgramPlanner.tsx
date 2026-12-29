@@ -74,30 +74,30 @@ function formatDate(value: string | null) {
 
 function statusBadgeClass(status: string) {
   if (status === 'enrolled' || status === 'completed') {
-    return 'bg-emerald-50 text-emerald-700 ring-emerald-100'
+    return 'bg-blue-50 text-ara-primary ring-blue-100'
   }
 
   if (status === 'applying' || status === 'contacted') {
-    return 'bg-orange-50 text-orange-700 ring-orange-100'
+    return 'bg-orange-50 text-ara-blue ring-orange-100'
   }
 
   if (status === 'closed') {
     return 'bg-slate-100 text-slate-600 ring-slate-200'
   }
 
-  return 'bg-blue-50 text-blue-700 ring-blue-100'
+  return 'bg-blue-50 text-ara-blue ring-blue-100'
 }
 
 function priorityBadgeClass(priority: string) {
   if (priority === 'high') {
-    return 'bg-red-50 text-red-700 ring-red-100'
+    return 'bg-orange-50 text-ara-primary ring-orange-100'
   }
 
   if (priority === 'low') {
     return 'bg-slate-100 text-slate-600 ring-slate-200'
   }
 
-  return 'bg-orange-50 text-orange-700 ring-orange-100'
+  return 'bg-orange-50 text-ara-blue ring-orange-100'
 }
 
 export default function SavedProgramPlanner({
@@ -216,7 +216,7 @@ export default function SavedProgramPlanner({
         </div>
       ) : (
         <section className="content-panel text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
             <GraduationCap className="h-8 w-8" />
           </div>
 
@@ -474,13 +474,13 @@ function SavedProgramCard({
           </div>
 
           {notice && (
-            <div className="mt-4 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+            <div className="mt-4 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary">
               {notice}
             </div>
           )}
 
           {error && (
-            <div className="mt-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+            <div className="mt-4 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary">
               {error}
             </div>
           )}
@@ -499,7 +499,7 @@ function SavedProgramCard({
               type="button"
               onClick={handleRemove}
               disabled={isUpdating || isRemoving}
-              className="btn-outline border-red-200 text-red-700 hover:bg-red-50"
+              className="btn-outline border-orange-200 text-ara-primary hover:bg-orange-50"
             >
               {isRemoving ? (
                 <Loader2 className="h-4 w-4 animate-spin" />
@@ -527,7 +527,7 @@ function InfoCard({
   return (
     <div className="mini-card">
       <div className="flex items-center gap-2 text-slate-500">
-        <span className="text-orange-600">{icon}</span>
+        <span className="text-ara-blue">{icon}</span>
         <p className="text-xs font-bold uppercase tracking-wide">{label}</p>
       </div>
 

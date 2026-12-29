@@ -409,7 +409,7 @@ function AdminMetricCard({
 }) {
   return (
     <div className="content-panel">
-      <div className="text-orange-600">{icon}</div>
+      <div className="text-ara-blue">{icon}</div>
 
       <p className="eyebrow mt-5">{eyebrow}</p>
 
@@ -448,7 +448,7 @@ function AdminActionCard({
     >
       <div
         className={`flex h-12 w-12 items-center justify-center rounded-2xl ${
-          featured ? 'bg-ara-orange-fill text-ara-primary' : 'bg-orange-100 text-orange-700'
+          featured ? 'bg-ara-orange-fill text-ara-primary' : 'bg-ara-orange-muted text-ara-primary'
         }`}
       >
         {icon}
@@ -461,7 +461,7 @@ function AdminActionCard({
 
       <p className="muted-text mt-3">{description}</p>
 
-      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-orange-700 transition group-hover:text-orange-800">
+      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-ara-blue transition group-hover:text-ara-primary">
         {action}
         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
       </span>

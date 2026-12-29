@@ -113,7 +113,7 @@ export default function ProviderClaimForm({
   return (
     <form onSubmit={handleSubmit} className="content-panel">
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
           <Building2 className="h-7 w-7" />
         </div>
 
@@ -136,7 +136,7 @@ export default function ProviderClaimForm({
         <section className="mt-8 rounded-3xl border border-orange-200 bg-orange-50 p-6">
           <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <div className="flex items-center gap-2 text-orange-700">
+              <div className="flex items-center gap-2 text-ara-blue">
                 <GraduationCap className="h-5 w-5" />
                 <p className="text-xs font-bold uppercase tracking-[0.25em]">
                   Selected program
@@ -159,7 +159,7 @@ export default function ProviderClaimForm({
             <div className="flex flex-wrap gap-3">
               <Link
                 href={`/programs/${linkedProgram.slug}`}
-                className="rounded-2xl border border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-orange-700 transition hover:bg-orange-100"
+                className="rounded-2xl border border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-ara-blue transition hover:bg-orange-100"
               >
                 View listing
               </Link>
@@ -169,7 +169,7 @@ export default function ProviderClaimForm({
                   href={linkedProgram.websiteUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-2xl border border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-orange-700 transition hover:bg-orange-100"
+                  className="inline-flex items-center gap-2 rounded-2xl border border-orange-200 bg-white px-4 py-2.5 text-sm font-bold text-ara-blue transition hover:bg-orange-100"
                 >
                   Provider website
                   <ExternalLink className="h-4 w-4" />
@@ -326,14 +326,14 @@ export default function ProviderClaimForm({
       </div>
 
       {error && (
-        <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+        <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary">
           {error}
         </div>
       )}
 
       <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex gap-3 text-sm leading-6 text-slate-500">
-          <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+          <FileCheck2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
           <p>
             Submission does not automatically publish or grant access. An admin
             must review and approve the request.

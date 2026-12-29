@@ -307,7 +307,7 @@ export default async function AdminProgramsPage() {
 
                           <span className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600">
                             {strongQuality ? (
-                              <ShieldCheck className="h-4 w-4 text-orange-600" />
+                              <ShieldCheck className="h-4 w-4 text-ara-blue" />
                             ) : (
                               <AlertCircle className="h-4 w-4 text-slate-500" />
                             )}
@@ -322,7 +322,7 @@ export default async function AdminProgramsPage() {
             ) : (
               <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-8">
                 <div className="flex items-start gap-4">
-                  <GraduationCap className="mt-1 h-6 w-6 text-orange-600" />
+                  <GraduationCap className="mt-1 h-6 w-6 text-ara-blue" />
 
                   <div>
                     <h3 className="text-xl font-bold text-slate-950">
@@ -365,7 +365,7 @@ function MiniCheck({
     <div className="rounded-2xl border border-slate-200 bg-white p-3">
       <div className="flex items-center gap-2">
         {complete ? (
-          <CheckCircle2 className="h-4 w-4 text-orange-600" />
+          <CheckCircle2 className="h-4 w-4 text-ara-blue" />
         ) : (
           <AlertCircle className="h-4 w-4 text-slate-400" />
         )}

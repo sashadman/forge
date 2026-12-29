@@ -113,12 +113,12 @@ export default function CareerPathMissionGuide({
       <div className="grid gap-4">
         <div className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <Route className="h-6 w-6" />
             </div>
 
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-orange-700">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-ara-blue">
                 Mission rule
               </p>
 
@@ -137,12 +137,12 @@ export default function CareerPathMissionGuide({
 
         <div className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-ara-blue">
               <Layers3 className="h-6 w-6" />
             </div>
 
             <div className="min-w-0">
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-cyan-700">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-ara-blue">
                 Saved path signal
               </p>
 

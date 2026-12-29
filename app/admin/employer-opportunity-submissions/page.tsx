@@ -229,7 +229,7 @@ function MetricCard({
 }) {
   return (
     <div className="content-panel">
-      <div className="text-orange-600">{icon}</div>
+      <div className="text-ara-blue">{icon}</div>
       <p className="eyebrow mt-5">{label}</p>
       <h2 className="mt-3 text-3xl font-bold text-slate-950">{value}</h2>
     </div>

@@ -47,15 +47,15 @@ const WORD_MIME_TYPES = [
 
 function getStatusIcon(status: ReadinessItemRowData['status']) {
   if (status === 'verified') {
-    return <CheckCircle2 className="h-4 w-4 text-emerald-600" />
+    return <CheckCircle2 className="h-4 w-4 text-ara-primary" />
   }
 
   if (status === 'uploaded' || status === 'complete') {
-    return <CheckCircle2 className="h-4 w-4 text-green-600" />
+    return <CheckCircle2 className="h-4 w-4 text-ara-primary" />
   }
 
   if (status === 'in_progress') {
-    return <Clock className="h-4 w-4 text-orange-600" />
+    return <Clock className="h-4 w-4 text-ara-blue" />
   }
 
   return <AlertCircle className="h-4 w-4 text-slate-400" />
@@ -63,15 +63,15 @@ function getStatusIcon(status: ReadinessItemRowData['status']) {
 
 function getStatusBadgeClass(status: ReadinessItemRowData['status']) {
   if (status === 'verified') {
-    return 'bg-emerald-50 text-emerald-700 ring-1 ring-emerald-200'
+    return 'bg-blue-50 text-ara-primary ring-1 ring-blue-200'
   }
 
   if (status === 'uploaded' || status === 'complete') {
-    return 'bg-green-50 text-green-700 ring-1 ring-green-200'
+    return 'bg-blue-50 text-ara-primary ring-1 ring-blue-200'
   }
 
   if (status === 'in_progress') {
-    return 'bg-orange-50 text-orange-700 ring-1 ring-orange-200'
+    return 'bg-orange-50 text-ara-blue ring-1 ring-orange-200'
   }
 
   return 'bg-slate-100 text-slate-600'
@@ -344,7 +344,7 @@ export default function ReadinessItemRow({
     <div
       className={`overflow-hidden rounded-3xl border transition ${
         complete
-          ? 'border-green-100 bg-green-50/40'
+          ? 'border-blue-100 bg-blue-50/40'
           : 'border-slate-200 bg-white'
       }`}
     >
@@ -352,7 +352,7 @@ export default function ReadinessItemRow({
         <div className="flex items-start gap-4">
           <div className="mt-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-slate-50 ring-1 ring-slate-200">
             {isPending ? (
-              <Loader2 className="h-5 w-5 animate-spin text-orange-600" />
+              <Loader2 className="h-5 w-5 animate-spin text-ara-blue" />
             ) : (
               getStatusIcon(status)
             )}
@@ -365,7 +365,7 @@ export default function ReadinessItemRow({
               </h3>
 
               {config.isRequired && (
-                <span className="rounded-full bg-orange-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-700">
+                <span className="rounded-full bg-orange-100 px-3 py-1 text-[10px] font-bold uppercase tracking-wide text-ara-blue">
                   Required
                 </span>
               )}
@@ -392,18 +392,18 @@ export default function ReadinessItemRow({
             {hasFile && (
               <div className="mt-3 flex max-w-full flex-wrap items-center gap-2">
                 <span className="inline-flex max-w-full items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-600 ring-1 ring-slate-200">
-                  <FileText className="h-3.5 w-3.5 shrink-0 text-orange-600" />
+                  <FileText className="h-3.5 w-3.5 shrink-0 text-ara-blue" />
                   <span className="truncate">{item?.file_name}</span>
                 </span>
 
                 {isWordDocument(item?.file_mime_type) && (
-                  <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-blue-700 ring-1 ring-blue-100">
+                  <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-semibold text-ara-blue ring-1 ring-blue-100">
                     Word files download instead of previewing
                   </span>
                 )}
 
                 {isGeneratedTextFile && (
-                  <span className="rounded-full bg-orange-50 px-3 py-1.5 text-xs font-semibold text-orange-700 ring-1 ring-orange-100">
+                  <span className="rounded-full bg-orange-50 px-3 py-1.5 text-xs font-semibold text-ara-blue ring-1 ring-orange-100">
                     Generated from pasted text
                   </span>
                 )}
@@ -441,7 +441,7 @@ export default function ReadinessItemRow({
                 type="button"
                 onClick={handleCheckboxToggle}
                 disabled={isPending}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-green-50 hover:text-green-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl p-2 text-slate-400 transition hover:bg-blue-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:opacity-60"
                 aria-label={complete ? 'Mark incomplete' : 'Mark complete'}
               >
                 {complete ? (
@@ -457,7 +457,7 @@ export default function ReadinessItemRow({
                 type="button"
                 onClick={handleExternalToggle}
                 disabled={isPending}
-                className="rounded-xl p-2 text-slate-400 transition hover:bg-green-50 hover:text-green-600 disabled:cursor-not-allowed disabled:opacity-60"
+                className="rounded-xl p-2 text-slate-400 transition hover:bg-blue-50 hover:text-ara-primary disabled:cursor-not-allowed disabled:opacity-60"
                 aria-label={complete ? 'Mark incomplete' : 'Mark complete'}
               >
                 {complete ? (
@@ -472,7 +472,7 @@ export default function ReadinessItemRow({
 
         {showInfo && (
           <div className="mt-5 rounded-2xl border border-blue-100 bg-blue-50 p-4">
-            <p className="text-sm leading-6 text-blue-800">
+            <p className="text-sm leading-6 text-ara-primary">
               <span className="font-semibold">Why this matters: </span>
               {config.whyItMatters}
             </p>
@@ -480,13 +480,13 @@ export default function ReadinessItemRow({
         )}
 
         {success && (
-          <p className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700 ring-1 ring-green-100">
+          <p className="mt-4 rounded-2xl bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-blue-100">
             {success}
           </p>
         )}
 
         {error && (
-          <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+          <p className="mt-4 rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
             {error}
           </p>
         )}
@@ -517,13 +517,13 @@ export default function ReadinessItemRow({
                   </p>
                 </div>
 
-                <Upload className="h-6 w-6 shrink-0 text-orange-600" />
+                <Upload className="h-6 w-6 shrink-0 text-ara-blue" />
               </div>
 
               {hasFile && (
                 <div className="mt-5 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex items-start gap-3">
-                    <FileText className="mt-1 h-5 w-5 shrink-0 text-orange-600" />
+                    <FileText className="mt-1 h-5 w-5 shrink-0 text-ara-blue" />
 
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold text-slate-950">
@@ -567,7 +567,7 @@ export default function ReadinessItemRow({
                       type="button"
                       onClick={handleRemoveFile}
                       disabled={isPending}
-                      className="inline-flex items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+                      className="inline-flex items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-ara-primary transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60"
                     >
                       <Trash2 className="h-4 w-4" />
                       Remove
@@ -598,7 +598,7 @@ export default function ReadinessItemRow({
                 }`}
               >
                 {isPending ? (
-                  <Loader2 className="mx-auto h-8 w-8 animate-spin text-orange-600" />
+                  <Loader2 className="mx-auto h-8 w-8 animate-spin text-ara-blue" />
                 ) : (
                   <Upload className="mx-auto h-8 w-8 text-slate-400" />
                 )}

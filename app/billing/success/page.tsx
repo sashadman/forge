@@ -12,7 +12,7 @@ export default function BillingSuccessPage() {
       <ThemedPublicSection className="py-20">
         <div className="section-shell">
           <section className="content-panel mx-auto max-w-3xl text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <CheckCircle2 className="h-8 w-8" />
             </div>
 

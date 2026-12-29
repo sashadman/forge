@@ -138,7 +138,7 @@ export default function SaveTradeButton({ tradeSlug }: SaveTradeButtonProps) {
         {saving ? 'Saving...' : isSaved ? 'Saved career path' : 'Save career path'}
       </button>
 
-      {error && <p className="mt-2 text-sm font-semibold text-red-600">{error}</p>}
+      {error && <p className="mt-2 text-sm font-semibold text-ara-primary">{error}</p>}
     </div>
   )
 }

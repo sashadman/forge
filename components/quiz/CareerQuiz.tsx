@@ -293,13 +293,13 @@ export default function CareerQuiz() {
         </div>
 
         {saveMessage && (
-          <div className="mt-5 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm font-semibold text-green-700">
+          <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary">
             {saveMessage}
           </div>
         )}
 
         {saveError && (
-          <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+          <div className="mt-5 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary">
             {saveError}
           </div>
         )}
@@ -415,7 +415,7 @@ export default function CareerQuiz() {
               </div>
 
               {isSelected && (
-                <CheckCircle2 className="h-5 w-5 shrink-0 text-orange-600" />
+                <CheckCircle2 className="h-5 w-5 shrink-0 text-ara-blue" />
               )}
             </button>
           )
@@ -501,7 +501,7 @@ function ResultCard({
             Match score
           </p>
 
-          <p className="mt-1 text-3xl font-bold text-orange-600">{score}%</p>
+          <p className="mt-1 text-3xl font-bold text-ara-blue">{score}%</p>
 
           <div className="mt-4">
             <TradeWage trade={TRADE_MAP[tradeSlug]} />

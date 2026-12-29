@@ -106,13 +106,13 @@ export default function ProfileForm({
       </div>
 
       {error && (
-        <div className="rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-ara-primary">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+        <div className="rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-ara-primary">
           {success}
         </div>
       )}

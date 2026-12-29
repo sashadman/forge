@@ -118,7 +118,7 @@ export default async function JobDetailPage({ params }: JobDetailPageProps) {
             </article>
 
             <aside className="content-panel p-6">
-              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-orange-100 text-orange-700">
+              <div className="flex h-12 w-12 items-center justify-center rounded-lg bg-ara-orange-muted text-ara-primary">
                 <BriefcaseBusiness className="h-6 w-6" />
               </div>
 

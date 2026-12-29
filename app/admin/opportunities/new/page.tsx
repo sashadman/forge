@@ -28,7 +28,7 @@ export default async function AdminOpportunityNewPage() {
         <div className="section-shell">
           <Link
             href="/admin/opportunities"
-            className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 transition hover:text-orange-800"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue transition hover:text-ara-primary"
           >
             <ArrowLeft className="h-4 w-4" />
             Back to opportunities
@@ -68,7 +68,7 @@ export default async function AdminOpportunityNewPage() {
               </div>
 
               <div>
-                <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-800">
+                <p className="text-xs font-bold uppercase tracking-[0.2em] text-ara-primary">
                   Source safety rules
                 </p>
 
@@ -79,7 +79,7 @@ export default async function AdminOpportunityNewPage() {
                 <div className="mt-5 grid gap-3 md:grid-cols-2">
                   {sourceSafetyRules.map((rule) => (
                     <div key={rule} className="flex gap-3">
-                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-700" />
+                      <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
                       <p className="text-sm font-semibold leading-6 text-slate-800">
                         {rule}
                       </p>

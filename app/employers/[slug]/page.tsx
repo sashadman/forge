@@ -183,7 +183,7 @@ export default async function EmployerDetailPage({ params }: PageProps) {
               <span
                 className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide ${
                   employer.is_verified
-                    ? 'bg-ara-blue-muted text-ara-primary ring-1 ring-green-300/30'
+                    ? 'bg-ara-blue-muted text-ara-primary ring-1 ring-blue-300/30'
                     : 'bg-white text-ara-secondary ring-1 ring-ara-border'
                 }`}
               >
@@ -275,7 +275,7 @@ export default async function EmployerDetailPage({ params }: PageProps) {
                             )}
                           </span>
 
-                          <h3 className="mt-4 text-2xl font-bold text-slate-950 transition group-hover:text-orange-700">
+                          <h3 className="mt-4 text-2xl font-bold text-slate-950 transition group-hover:text-ara-blue">
                             {opportunity.title}
                           </h3>
 
@@ -285,7 +285,7 @@ export default async function EmployerDetailPage({ params }: PageProps) {
                         </div>
 
                         <div className="rounded-full bg-white p-3 ring-1 ring-slate-200 transition group-hover:ring-orange-200">
-                          <ArrowRight className="h-5 w-5 text-slate-700 group-hover:text-orange-700" />
+                          <ArrowRight className="h-5 w-5 text-slate-700 group-hover:text-ara-blue" />
                         </div>
                       </div>
 
@@ -385,7 +385,7 @@ export default async function EmployerDetailPage({ params }: PageProps) {
                         href={link.href}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-orange-200 hover:bg-orange-50 hover:text-orange-700"
+                        className="inline-flex items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-slate-50 px-4 py-3 text-sm font-semibold text-slate-700 transition hover:border-orange-200 hover:bg-orange-50 hover:text-ara-blue"
                       >
                         <span className="inline-flex items-center gap-2">
                           {link.icon}
@@ -401,7 +401,7 @@ export default async function EmployerDetailPage({ params }: PageProps) {
 
               <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                 <div className="flex items-start gap-3">
-                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+                  <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
 
                   <div>
                     <p className="font-semibold text-slate-950">

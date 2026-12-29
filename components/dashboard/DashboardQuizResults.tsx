@@ -75,7 +75,7 @@ export default function DashboardQuizResults({
                       Match score
                     </p>
 
-                    <p className="mt-1 text-3xl font-bold text-orange-600">
+                    <p className="mt-1 text-3xl font-bold text-ara-blue">
                       {result.score}%
                     </p>
 
@@ -88,7 +88,7 @@ export default function DashboardQuizResults({
                 <div className="mt-6">
                   <Link
                     href={`/trades/${trade.slug}`}
-                    className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+                    className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
                   >
                     View career profile
                     <ArrowRight className="h-4 w-4" />

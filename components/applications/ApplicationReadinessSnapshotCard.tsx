@@ -16,7 +16,7 @@ export default function ApplicationReadinessSnapshotCard({
   return (
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
       <div className="flex items-start gap-3">
-        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-ara-orange-muted text-ara-primary">
           {snapshot.file_name ? (
             <FileText className="h-5 w-5" />
           ) : (

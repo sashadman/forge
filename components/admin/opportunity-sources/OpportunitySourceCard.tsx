@@ -94,7 +94,7 @@ export default function OpportunitySourceCard({
             <span
               className={
                 source.is_active
-                  ? 'rounded-full bg-green-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-green-700 ring-1 ring-green-200'
+                  ? 'rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary ring-1 ring-blue-200'
                   : 'rounded-full bg-slate-100 px-3 py-1 text-xs font-bold uppercase tracking-wide text-slate-600'
               }
             >
@@ -102,7 +102,7 @@ export default function OpportunitySourceCard({
             </span>
 
             {dueForReview && (
-              <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-orange-700 ring-1 ring-orange-200">
+              <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-blue ring-1 ring-orange-200">
                 Review due
               </span>
             )}
@@ -194,7 +194,7 @@ export default function OpportunitySourceCard({
       )}
 
       {error && (
-        <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+        <p className="mt-4 rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
           {error}
         </p>
       )}

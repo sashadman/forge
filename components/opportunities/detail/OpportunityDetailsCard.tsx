@@ -76,9 +76,9 @@ export default function OpportunityDetailsCard({
       <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4">
         <div className="flex items-start gap-3">
           {externalOpportunity ? (
-            <ExternalLink className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+            <ExternalLink className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
           ) : (
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
           )}
 
           <div>
@@ -103,7 +103,7 @@ export default function OpportunityDetailsCard({
       {employer && !externalOpportunity && (
         <div className="mt-8 rounded-2xl border border-slate-200 bg-slate-50 p-4">
           <div className="flex items-start gap-3">
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
 
             <div>
               <p className="font-semibold text-slate-950">

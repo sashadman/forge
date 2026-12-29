@@ -211,9 +211,9 @@ export default function CareerPathDetailPage({
           </div>
 
           <div className="mt-8 grid gap-8 lg:grid-cols-2">
-            <section className="rounded-3xl border border-emerald-200 bg-white p-8 shadow-sm">
+            <section className="rounded-3xl border border-blue-200 bg-white p-8 shadow-sm">
               <div className="flex items-center gap-3">
-                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700">
+                <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-blue-100 text-ara-primary">
                   <CheckCircle2 className="h-5 w-5" />
                 </div>
 
@@ -225,7 +225,7 @@ export default function CareerPathDetailPage({
               <ul className="mt-6 space-y-3">
                 {trade.pros.map((item) => (
                   <li key={item} className="flex gap-3 text-slate-700">
-                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-600" />
+                    <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-primary" />
                     <span>{item}</span>
                   </li>
                 ))}
@@ -271,7 +271,7 @@ function StatCard({
 }) {
   return (
     <div className="rounded-2xl bg-white p-5 ring-1 ring-slate-200">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-ara-orange-muted text-ara-primary">
         <Icon className="h-5 w-5" />
       </div>
 
@@ -296,7 +296,7 @@ function InfoList({
   return (
     <section className="content-panel">
       <div className="flex items-center gap-3">
-        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-100 text-orange-700">
+        <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-ara-orange-muted text-ara-primary">
           <Icon className="h-5 w-5" />
         </div>
 
@@ -306,7 +306,7 @@ function InfoList({
       <ul className="mt-6 space-y-3">
         {items.map((item) => (
           <li key={item} className="flex gap-3 text-slate-700">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
             <span>{item}</span>
           </li>
         ))}

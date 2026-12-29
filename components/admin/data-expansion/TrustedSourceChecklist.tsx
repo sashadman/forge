@@ -80,7 +80,7 @@ export default function TrustedSourceChecklist({
                       </span>
 
                       {dueForReview && (
-                        <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-red-700 ring-1 ring-red-200">
+                        <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary ring-1 ring-orange-200">
                           Review due
                         </span>
                       )}
@@ -185,7 +185,7 @@ function ChecklistItem({
     <div className="rounded-2xl bg-white p-3 ring-1 ring-slate-200">
       <div className="flex items-center gap-2">
         {complete ? (
-          <CheckCircle2 className="h-4 w-4 text-orange-600" />
+          <CheckCircle2 className="h-4 w-4 text-ara-blue" />
         ) : (
           <AlertCircle className="h-4 w-4 text-slate-400" />
         )}

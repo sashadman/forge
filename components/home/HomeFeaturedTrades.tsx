@@ -65,7 +65,7 @@ export default function HomeFeaturedTrades() {
                 <div className={`h-2 w-full bg-gradient-to-r ${trade.accent}`} />
 
                 <div className="p-6">
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition group-hover:bg-orange-100 group-hover:text-orange-700">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-slate-100 text-slate-900 transition group-hover:bg-orange-100 group-hover:text-ara-blue">
                     <Icon className="h-7 w-7" />
                   </div>
 
@@ -80,7 +80,7 @@ export default function HomeFeaturedTrades() {
                   <div className="mt-8 flex items-center justify-between">
                     <span className="badge-slate">In demand</span>
 
-                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700">
+                    <span className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue">
                       Learn more
                       <ArrowRight className="h-4 w-4" />
                     </span>

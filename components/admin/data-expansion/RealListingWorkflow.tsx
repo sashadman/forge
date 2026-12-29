@@ -78,7 +78,7 @@ export default function RealListingWorkflow({
 
       <div className="mt-10">
         <div className="flex items-center gap-3">
-          <ListChecks className="h-5 w-5 text-orange-600" />
+          <ListChecks className="h-5 w-5 text-ara-blue" />
           <h3 className="text-2xl font-bold text-slate-950">
             Recent sourced opportunities
           </h3>
@@ -206,14 +206,14 @@ function WorkflowStep({
 }) {
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-5">
-      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-sm font-bold text-orange-700">
+      <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-100 text-sm font-bold text-ara-blue">
         {step}
       </div>
 
       <h3 className="mt-4 text-lg font-bold text-slate-950">{title}</h3>
       <p className="muted-text mt-2">{description}</p>
 
-      <div className="mt-4 flex items-center gap-2 text-orange-700">
+      <div className="mt-4 flex items-center gap-2 text-ara-blue">
         <CheckCircle2 className="h-4 w-4" />
         <span className="text-sm font-semibold">Required</span>
       </div>

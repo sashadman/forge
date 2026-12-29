@@ -236,13 +236,13 @@ export default function ProgramPipelineStatusSelect({
       )}
 
       {message && !saving && (
-        <p className="mt-3 text-sm font-semibold text-green-700">
+        <p className="mt-3 text-sm font-semibold text-ara-primary">
           {message}
         </p>
       )}
 
       {error && (
-        <p className="mt-3 text-sm font-semibold text-red-600">
+        <p className="mt-3 text-sm font-semibold text-ara-primary">
           {error}
         </p>
       )}

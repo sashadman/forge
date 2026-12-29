@@ -129,12 +129,12 @@ export default function ApplicationsMissionGuide({
       <div className="grid gap-4">
         <div className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <RefreshCcw className="h-6 w-6" />
             </div>
 
             <div>
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-orange-700">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-ara-blue">
                 Mission rule
               </p>
 
@@ -153,12 +153,12 @@ export default function ApplicationsMissionGuide({
 
         <div className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-sm">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-cyan-100 text-cyan-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-ara-blue">
               <CalendarDays className="h-6 w-6" />
             </div>
 
             <div className="min-w-0">
-              <p className="text-xs font-black uppercase tracking-[0.25em] text-cyan-700">
+              <p className="text-xs font-black uppercase tracking-[0.25em] text-ara-blue">
                 Follow-up discipline
               </p>
 
@@ -178,7 +178,7 @@ export default function ApplicationsMissionGuide({
               {averageReadinessAtApply !== null && (
                 <div className="mt-4 rounded-2xl border border-slate-200 bg-slate-50 p-4">
                   <div className="flex items-center gap-3">
-                    <ShieldCheck className="h-5 w-5 text-orange-700" />
+                    <ShieldCheck className="h-5 w-5 text-ara-blue" />
 
                     <p className="font-bold text-slate-950">
                       Average readiness at apply: {averageReadinessAtApply}%
@@ -190,13 +190,13 @@ export default function ApplicationsMissionGuide({
           </div>
         </div>
 
-        <div className="rounded-[2rem] border border-emerald-200 bg-emerald-50 p-6">
+        <div className="rounded-[2rem] border border-blue-200 bg-blue-50 p-6">
           <div className="flex gap-3">
-            <Layers3 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+            <Layers3 className="mt-0.5 h-5 w-5 shrink-0 text-ara-primary" />
 
             <div>
-              <p className="font-black text-emerald-900">Best path</p>
-              <p className="mt-1 text-sm leading-6 text-emerald-800">
+              <p className="font-black text-ara-primary">Best path</p>
+              <p className="mt-1 text-sm leading-6 text-ara-primary">
                 Keep applying only to real fits. If applications are not moving,
                 go back to readiness, adjust your saved jobs, or compare more
                 training programs.

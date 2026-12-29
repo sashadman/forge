@@ -160,7 +160,7 @@ export default function OpportunityApplicationPanel({
   if (externalOpportunity) {
     return (
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
           <ExternalLink className="h-6 w-6" />
         </div>
 
@@ -209,7 +209,7 @@ export default function OpportunityApplicationPanel({
   if (!userIsSignedIn) {
     return (
       <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
-        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+        <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
           <Send className="h-6 w-6" />
         </div>
 
@@ -243,14 +243,14 @@ export default function OpportunityApplicationPanel({
 
   if (alreadyApplied && application) {
     return (
-      <section className="rounded-3xl border border-green-200 bg-green-50 p-6 shadow-sm">
+      <section className="rounded-3xl border border-blue-200 bg-blue-50 p-6 shadow-sm">
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-green-100 text-green-700">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-blue-100 text-ara-primary">
             <CheckCircle2 className="h-6 w-6" />
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wide text-green-700">
+            <p className="text-xs font-bold uppercase tracking-wide text-ara-primary">
               Application status
             </p>
 
@@ -264,7 +264,7 @@ export default function OpportunityApplicationPanel({
               </span>
             </div>
 
-            <p className="mt-3 text-sm leading-6 text-green-800">
+            <p className="mt-3 text-sm leading-6 text-ara-primary">
               Submitted on{' '}
               {new Date(application.submitted_at).toLocaleDateString()}. You can
               track this application from your dashboard.
@@ -272,8 +272,8 @@ export default function OpportunityApplicationPanel({
           </div>
         </div>
 
-        <div className="mt-5 rounded-2xl border border-green-200 bg-white/70 p-4">
-          <p className="text-sm leading-6 text-green-900">
+        <div className="mt-5 rounded-2xl border border-blue-200 bg-white/70 p-4">
+          <p className="text-sm leading-6 text-ara-primary">
             This official application record includes the readiness snapshot you
             had at the time of submission.
           </p>
@@ -287,7 +287,7 @@ export default function OpportunityApplicationPanel({
           type="button"
           onClick={handleWithdrawApplication}
           disabled={isPending}
-          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-5 py-3 text-sm font-semibold text-red-700 transition hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-full border border-orange-200 bg-white px-5 py-3 text-sm font-semibold text-ara-primary transition hover:bg-orange-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <XCircle className="h-4 w-4" />
           {isPending ? 'Withdrawing...' : 'Withdraw application'}
@@ -306,7 +306,7 @@ export default function OpportunityApplicationPanel({
         )}
 
         {error && (
-          <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+          <p className="mt-3 rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
             {error}
           </p>
         )}
@@ -317,7 +317,7 @@ export default function OpportunityApplicationPanel({
   return (
     <section className="rounded-3xl border border-slate-200 bg-white p-6 shadow-sm">
       <div className="flex items-start gap-4">
-        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
           <Send className="h-6 w-6" />
         </div>
 
@@ -338,19 +338,19 @@ export default function OpportunityApplicationPanel({
       <div
         className={`mt-6 rounded-2xl border p-4 ${
           readiness.tone === 'strong'
-            ? 'border-green-200 bg-green-50'
+            ? 'border-blue-200 bg-blue-50'
             : readiness.tone === 'medium'
               ? 'border-orange-200 bg-orange-50'
-              : 'border-red-200 bg-red-50'
+              : 'border-orange-200 bg-orange-50'
         }`}
       >
         <div className="flex items-start gap-3">
           {readiness.tone === 'strong' ? (
-            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-green-700" />
+            <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ara-primary" />
           ) : (
             <AlertCircle
               className={`mt-0.5 h-5 w-5 shrink-0 ${
-                readiness.tone === 'medium' ? 'text-orange-700' : 'text-red-700'
+                readiness.tone === 'medium' ? 'text-ara-blue' : 'text-ara-primary'
               }`}
             />
           )}
@@ -366,7 +366,7 @@ export default function OpportunityApplicationPanel({
 
             <Link
               href="/dashboard/readiness"
-              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+              className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
             >
               Improve readiness profile
               <ExternalLink className="h-3.5 w-3.5" />
@@ -422,7 +422,7 @@ export default function OpportunityApplicationPanel({
       )}
 
       {error && (
-        <p className="mt-3 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+        <p className="mt-3 rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
           {error}
         </p>
       )}

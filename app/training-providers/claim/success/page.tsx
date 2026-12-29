@@ -19,7 +19,7 @@ export default function TrainingProviderClaimSuccessPage() {
       <ThemedPublicSection className="py-20">
         <div className="section-shell">
           <section className="content-panel mx-auto max-w-3xl text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-700">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-100 text-ara-primary">
               <CheckCircle2 className="h-8 w-8" />
             </div>
 

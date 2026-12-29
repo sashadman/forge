@@ -183,7 +183,7 @@ export default async function ProgramDetailPage({ params }: PageProps) {
                     <div className="mt-5 grid gap-3">
                       {program.outcomes.map((outcome) => (
                         <div key={outcome} className="mini-card flex gap-3">
-                          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+                          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
                           <p className="leading-7 text-slate-700">
                             {outcome}
                           </p>
@@ -319,7 +319,7 @@ export default async function ProgramDetailPage({ params }: PageProps) {
                       href={officialSourceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:text-orange-800"
+                      className="mt-4 inline-flex items-center gap-2 text-sm font-bold text-ara-blue hover:underline"
                     >
                       View official source
                       <ExternalLink className="h-4 w-4" />
@@ -328,7 +328,7 @@ export default async function ProgramDetailPage({ params }: PageProps) {
                 </div>
 
                 <div className="mt-5 rounded-2xl border border-orange-200 bg-orange-50 p-4">
-                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-orange-700">
+                  <p className="text-xs font-bold uppercase tracking-[0.2em] text-ara-blue">
                     Provider access
                   </p>
 
@@ -340,7 +340,7 @@ export default async function ProgramDetailPage({ params }: PageProps) {
 
                   <Link
                     href={`/training-providers/claim?programId=${program.id}`}
-                    className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:text-orange-800"
+                    className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-ara-blue hover:underline"
                   >
                     Claim or request update
                     <ArrowRight className="h-4 w-4" />

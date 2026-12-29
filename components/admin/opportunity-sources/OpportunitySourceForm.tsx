@@ -171,13 +171,13 @@ export default function OpportunitySourceForm() {
       )}
 
       {success && (
-        <p className="mt-5 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700 ring-1 ring-green-100">
+        <p className="mt-5 rounded-2xl bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-blue-100">
           {success}
         </p>
       )}
 
       {error && (
-        <p className="mt-5 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+        <p className="mt-5 rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
           {error}
         </p>
       )}

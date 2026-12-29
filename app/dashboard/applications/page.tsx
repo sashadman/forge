@@ -43,7 +43,7 @@ export default async function DashboardApplicationsPage() {
         <div className="section-shell space-y-8 pt-8">
           <div className="rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                 <ClipboardCheck className="h-6 w-6" />
               </div>
               <div>

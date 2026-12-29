@@ -62,7 +62,7 @@ function getSourceHealth(source: TrainingSourceRow) {
     return {
       label: 'Failed',
       icon: AlertCircle,
-      className: 'bg-red-50 text-red-700 ring-red-100',
+      className: 'bg-orange-50 text-ara-primary ring-orange-100',
       description: source.last_error || 'The latest source run failed.',
     }
   }
@@ -71,7 +71,7 @@ function getSourceHealth(source: TrainingSourceRow) {
     return {
       label: 'Healthy',
       icon: CheckCircle2,
-      className: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+      className: 'bg-blue-50 text-ara-primary ring-blue-100',
       description: 'The latest source run completed successfully.',
     }
   }
@@ -80,7 +80,7 @@ function getSourceHealth(source: TrainingSourceRow) {
     return {
       label: 'Running',
       icon: Clock,
-      className: 'bg-orange-50 text-orange-700 ring-orange-100',
+      className: 'bg-orange-50 text-ara-blue ring-orange-100',
       description: 'A source run appears to be in progress.',
     }
   }
@@ -287,12 +287,12 @@ export default async function AdminTrainingSourcesPage() {
                         </div>
 
                         {source.last_error && (
-                          <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 p-4">
-                            <p className="text-sm font-bold text-red-800">
+                          <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-4">
+                            <p className="text-sm font-bold text-ara-primary">
                               Last error
                             </p>
 
-                            <p className="mt-2 whitespace-pre-line text-sm leading-6 text-red-700">
+                            <p className="mt-2 whitespace-pre-line text-sm leading-6 text-ara-primary">
                               {source.last_error}
                             </p>
                           </div>
@@ -302,7 +302,7 @@ export default async function AdminTrainingSourcesPage() {
                       <div className="flex shrink-0 flex-col gap-3 lg:w-64">
                         <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
                           <div className="flex items-center gap-2 text-slate-600">
-                            <Database className="h-4 w-4 text-orange-600" />
+                            <Database className="h-4 w-4 text-ara-blue" />
 
                             <p className="text-xs font-bold uppercase tracking-wide">
                               Domain
@@ -316,7 +316,7 @@ export default async function AdminTrainingSourcesPage() {
 
                         <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200">
                           <div className="flex items-center gap-2 text-slate-600">
-                            <ShieldCheck className="h-4 w-4 text-orange-600" />
+                            <ShieldCheck className="h-4 w-4 text-ara-blue" />
 
                             <p className="text-xs font-bold uppercase tracking-wide">
                               Source type

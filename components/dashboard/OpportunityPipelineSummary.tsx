@@ -81,7 +81,7 @@ export default function OpportunityPipelineSummary({
             Active pipeline
           </p>
 
-          <p className="mt-1 text-3xl font-bold text-orange-600">{total}</p>
+          <p className="mt-1 text-3xl font-bold text-ara-blue">{total}</p>
         </div>
       </div>
 
@@ -99,7 +99,7 @@ export default function OpportunityPipelineSummary({
                 </p>
               </div>
 
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-orange-700">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-ara-blue">
                 {stage.count}
               </span>
             </div>

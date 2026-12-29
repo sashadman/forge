@@ -38,19 +38,19 @@ function formatStatus(status: string) {
 
 function statusClass(status: string) {
   if (status === 'published') {
-    return 'bg-blue-50 text-blue-700 ring-blue-100'
+    return 'bg-blue-50 text-ara-blue ring-blue-100'
   }
 
   if (status === 'rejected') {
-    return 'bg-rose-50 text-rose-700 ring-rose-100'
+    return 'bg-orange-50 text-ara-primary ring-orange-100'
   }
 
   if (status === 'trusted_candidate' || status === 'approved') {
-    return 'bg-emerald-50 text-emerald-700 ring-emerald-100'
+    return 'bg-blue-50 text-ara-primary ring-blue-100'
   }
 
   if (status === 'needs_review') {
-    return 'bg-amber-50 text-amber-700 ring-amber-100'
+    return 'bg-orange-50 text-ara-primary ring-orange-100'
   }
 
   return 'bg-slate-100 text-slate-700 ring-slate-200'
@@ -104,12 +104,12 @@ export function ProgramCandidateReviewTable({
                     {formatStatus(candidate.verification_status)}
                   </span>
 
-                  <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 ring-1 ring-orange-100">
+                  <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-ara-blue ring-1 ring-orange-100">
                     {candidate.trade_slug}
                   </span>
 
                   {isPublished && (
-                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100">
+                    <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-ara-blue ring-1 ring-blue-100">
                       Published
                     </span>
                   )}
@@ -117,7 +117,7 @@ export function ProgramCandidateReviewTable({
 
                 <Link
                   href={`/admin/program-candidates/${candidate.id}`}
-                  className="mt-4 block text-xl font-bold leading-snug text-slate-950 transition hover:text-orange-700"
+                  className="mt-4 block text-xl font-bold leading-snug text-slate-950 transition hover:text-ara-blue"
                 >
                   {candidate.title}
                 </Link>
@@ -209,7 +209,7 @@ export function ProgramCandidateReviewTable({
                       />
                       <button
                         type="submit"
-                        className="inline-flex w-full items-center justify-center gap-1 rounded-2xl border border-rose-200 bg-rose-50 px-3 py-2.5 text-xs font-bold text-rose-700 transition hover:bg-rose-100"
+                        className="inline-flex w-full items-center justify-center gap-1 rounded-2xl border border-orange-200 bg-orange-50 px-3 py-2.5 text-xs font-bold text-ara-primary transition hover:bg-orange-100"
                       >
                         <XCircle className="h-4 w-4" />
                         Reject

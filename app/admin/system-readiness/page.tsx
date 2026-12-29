@@ -166,7 +166,7 @@ function getStatusConfig(status: ReadinessStatus) {
   if (status === 'ready') {
     return {
       label: 'Ready',
-      className: 'bg-emerald-50 text-emerald-700 ring-emerald-100',
+      className: 'bg-blue-50 text-ara-primary ring-blue-100',
       icon: CheckCircle2,
     }
   }
@@ -174,7 +174,7 @@ function getStatusConfig(status: ReadinessStatus) {
   if (status === 'needs_review') {
     return {
       label: 'Review',
-      className: 'bg-orange-50 text-orange-700 ring-orange-100',
+      className: 'bg-orange-50 text-ara-blue ring-orange-100',
       icon: AlertTriangle,
     }
   }
@@ -301,7 +301,7 @@ export default async function AdminSystemReadinessPage() {
           <section className="content-panel mt-8">
             <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
               <div>
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                   <Database className="h-6 w-6" />
                 </div>
 
@@ -401,7 +401,7 @@ export default async function AdminSystemReadinessPage() {
                 <section key={section.title} className="content-panel">
                   <div className="flex flex-col gap-5 lg:flex-row lg:items-start lg:justify-between">
                     <div className="max-w-3xl">
-                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                         <SectionIcon className="h-6 w-6" />
                       </div>
 
@@ -492,9 +492,9 @@ function EnvStatusCard({ label, ready }: { label: string; ready: boolean }) {
     <div className="mini-card-white">
       <div className="flex items-center gap-2">
         {ready ? (
-          <CheckCircle2 className="h-5 w-5 text-emerald-600" />
+          <CheckCircle2 className="h-5 w-5 text-ara-primary" />
         ) : (
-          <AlertTriangle className="h-5 w-5 text-orange-600" />
+          <AlertTriangle className="h-5 w-5 text-ara-blue" />
         )}
 
         <p className="font-bold text-slate-950">{label}</p>

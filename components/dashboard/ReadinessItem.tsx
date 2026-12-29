@@ -15,7 +15,7 @@ export default function ReadinessItem({
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
       <div className="flex items-start gap-3">
         {complete ? (
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
         ) : (
           <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
         )}

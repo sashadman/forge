@@ -59,11 +59,11 @@ export default function ApplicationStatusUpdateForm({
 
   if (isWithdrawn) {
     return (
-      <div className="rounded-2xl border border-red-200 bg-red-50 p-4">
-        <p className="font-semibold text-red-800">
+      <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
+        <p className="font-semibold text-ara-primary">
           This application was withdrawn by the seeker.
         </p>
-        <p className="mt-2 text-sm leading-6 text-red-700">
+        <p className="mt-2 text-sm leading-6 text-ara-primary">
           Withdrawn applications should remain visible for records but should not
           be moved forward.
         </p>
@@ -119,13 +119,13 @@ export default function ApplicationStatusUpdateForm({
       </label>
 
       {error && (
-        <p className="mt-4 rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+        <p className="mt-4 rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
           {error}
         </p>
       )}
 
       {success && (
-        <p className="mt-4 rounded-2xl bg-green-50 px-4 py-3 text-sm font-semibold text-green-700 ring-1 ring-green-100">
+        <p className="mt-4 rounded-2xl bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-blue-100">
           {success}
         </p>
       )}

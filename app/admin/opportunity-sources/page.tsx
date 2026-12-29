@@ -88,7 +88,7 @@ export default async function AdminOpportunitySourcesPage() {
 
             <aside className="space-y-5">
               <section className="content-panel">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
 
@@ -116,7 +116,7 @@ export default async function AdminOpportunitySourcesPage() {
 
               <section className="content-panel">
                 <div className="flex items-center gap-3">
-                  <RefreshCw className="h-5 w-5 text-orange-600" />
+                  <RefreshCw className="h-5 w-5 text-ara-blue" />
 
                   <h2 className="text-xl font-bold text-slate-950">
                     Recent import batches

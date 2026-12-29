@@ -48,7 +48,7 @@ export default function OpportunityHero({
               <span
                 className={`rounded-full px-4 py-2 text-xs font-bold uppercase tracking-wide ${
                   !externalOpportunity && employer?.is_verified
-                    ? 'bg-ara-blue-muted text-ara-primary ring-1 ring-green-300/30'
+                    ? 'bg-ara-blue-muted text-ara-primary ring-1 ring-blue-300/30'
                     : externalOpportunity
                       ? 'bg-ara-orange-muted text-ara-primary ring-1 ring-orange-300/30'
                       : 'bg-white text-ara-secondary ring-1 ring-ara-border'

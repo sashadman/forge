@@ -128,7 +128,7 @@ export default async function AdminProgramCandidatesPage({
               <div>
                 <Link
                   href="/admin"
-                  className="text-sm font-semibold text-orange-700 hover:text-orange-800"
+                  className="text-sm font-semibold text-ara-blue hover:underline"
                 >
                   ← Back to admin
                 </Link>
@@ -238,7 +238,7 @@ function ReviewMetricCard({
 }) {
   return (
     <div className="content-panel">
-      <div className="text-orange-600">{icon}</div>
+      <div className="text-ara-blue">{icon}</div>
       <p className="eyebrow mt-5">{eyebrow}</p>
       <h2 className="mt-3 text-3xl font-bold text-slate-950">{value}</h2>
       <p className="muted-text mt-3">{description}</p>

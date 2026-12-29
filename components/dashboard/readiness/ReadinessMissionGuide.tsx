@@ -83,7 +83,7 @@ export default function ReadinessMissionGuide() {
               className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-sm"
             >
               <div className="flex items-start gap-4">
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                   <Icon className="h-6 w-6" />
                 </div>
 
@@ -107,13 +107,13 @@ export default function ReadinessMissionGuide() {
           )
         })}
 
-        <div className="rounded-[2rem] border border-emerald-200 bg-emerald-50 p-6">
+        <div className="rounded-[2rem] border border-blue-200 bg-blue-50 p-6">
           <div className="flex gap-3">
-            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+            <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-primary" />
 
             <div>
-              <p className="font-black text-emerald-900">Best path</p>
-              <p className="mt-1 text-sm leading-6 text-emerald-800">
+              <p className="font-black text-ara-primary">Best path</p>
+              <p className="mt-1 text-sm leading-6 text-ara-primary">
                 Resume → intro message → experience summary → work authorization.
                 After that, complete optional items that match the jobs or
                 apprenticeships you are targeting.

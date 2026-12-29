@@ -32,7 +32,7 @@ export default function DashboardProfilePanel({
 }: DashboardProfilePanelProps) {
   return (
     <aside className="content-panel self-start">
-      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+      <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
         <User className="h-7 w-7" />
       </div>
 
@@ -61,7 +61,7 @@ export default function DashboardProfilePanel({
             </h3>
           </div>
 
-          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-lg font-bold text-orange-700">
+          <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-lg font-bold text-ara-blue">
             {readinessScore}%
           </div>
         </div>

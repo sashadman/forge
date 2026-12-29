@@ -37,7 +37,7 @@ export default function RoleFlowCards({
               {item.description}
             </p>
 
-            <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-orange-700">
+            <span className="mt-5 inline-flex items-center gap-2 text-sm font-bold text-ara-blue">
               Open
               <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
             </span>

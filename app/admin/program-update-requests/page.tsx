@@ -300,7 +300,7 @@ function InfoLine({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-orange-600">{icon}</span>
+      <span className="text-ara-blue">{icon}</span>
       <span>{value}</span>
     </div>
   )

@@ -101,7 +101,7 @@ export default function HomeHero() {
                     className="mini-card group block transition hover:border-orange-200 hover:bg-orange-50"
                   >
                     <div className="flex items-start gap-3">
-                      <Icon className="mt-1 h-5 w-5 shrink-0 text-orange-600" />
+                      <Icon className="mt-1 h-5 w-5 shrink-0 text-ara-blue" />
 
                       <div>
                         <div className="flex items-center justify-between gap-3">
@@ -109,14 +109,14 @@ export default function HomeHero() {
                             {path.title}
                           </p>
 
-                          <ArrowRight className="h-4 w-4 text-orange-600 transition group-hover:translate-x-1" />
+                          <ArrowRight className="h-4 w-4 text-ara-blue transition group-hover:translate-x-1" />
                         </div>
 
                         <p className="mt-2 text-sm leading-6 text-slate-600">
                           {path.description}
                         </p>
 
-                        <p className="mt-3 text-sm font-semibold text-orange-700">
+                        <p className="mt-3 text-sm font-semibold text-ara-blue">
                           {path.action}
                         </p>
                       </div>
@@ -128,7 +128,7 @@ export default function HomeHero() {
 
             <div className="mt-6 rounded-2xl border border-slate-200 bg-slate-50 p-4">
               <div className="flex items-start gap-3">
-                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+                <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
 
                 <p className="text-sm leading-6 text-slate-600">
                   Each role has a separate journey. Career seekers see career

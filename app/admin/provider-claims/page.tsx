@@ -196,7 +196,7 @@ export default async function AdminProviderClaimsPage() {
                           href={claim.website_url}
                           target="_blank"
                           rel="noreferrer"
-                          className="mt-4 inline-flex text-sm font-semibold text-orange-700 hover:text-orange-800"
+                          className="mt-4 inline-flex text-sm font-semibold text-ara-blue hover:underline"
                         >
                           {claim.website_url}
                         </a>
@@ -204,7 +204,7 @@ export default async function AdminProviderClaimsPage() {
 
                       {claim.programs && (
                         <div className="mt-6 rounded-3xl border border-orange-200 bg-orange-50 p-5">
-                          <div className="flex items-center gap-2 text-orange-700">
+                          <div className="flex items-center gap-2 text-ara-blue">
                             <GraduationCap className="h-5 w-5" />
                             <p className="text-xs font-bold uppercase tracking-[0.25em]">
                               Linked public program
@@ -314,7 +314,7 @@ function InfoLine({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-orange-600">{icon}</span>
+      <span className="text-ara-blue">{icon}</span>
       <span>{value}</span>
     </div>
   )

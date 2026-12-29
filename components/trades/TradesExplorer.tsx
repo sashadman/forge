@@ -107,7 +107,7 @@ export default function TradesExplorer() {
                 <div className="mt-6 grid grid-cols-2 gap-3">
                   <div className="mini-card">
                     <div className="flex items-center gap-2">
-                      <WalletCards className="h-4 w-4 text-orange-600" />
+                      <WalletCards className="h-4 w-4 text-ara-blue" />
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         Median annual wage
                       </p>
@@ -121,7 +121,7 @@ export default function TradesExplorer() {
 
                   <div className="mini-card">
                     <div className="flex items-center gap-2">
-                      <TrendingUp className="h-4 w-4 text-orange-600" />
+                      <TrendingUp className="h-4 w-4 text-ara-blue" />
                       <p className="text-xs font-semibold uppercase tracking-wide text-slate-500">
                         Projected job growth
                       </p>

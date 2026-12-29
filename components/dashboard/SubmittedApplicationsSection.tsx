@@ -121,7 +121,7 @@ export default function SubmittedApplicationsSection({
                 application.status === 'rejected' ? (
                   <BriefcaseBusiness className="mt-0.5 h-5 w-5 shrink-0 text-slate-500" />
                 ) : (
-                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+                  <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
                 )}
 
                 <p className="text-sm leading-6 text-slate-600">

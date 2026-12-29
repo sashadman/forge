@@ -177,8 +177,8 @@ export default function ApplicationReviewCard({
           </div>
 
           <div className="rounded-2xl border border-orange-200 bg-orange-50 p-4">
-            <p className="font-semibold text-orange-900">Privacy note</p>
-            <p className="mt-2 text-sm leading-6 text-orange-900/80">
+            <p className="font-semibold text-ara-primary">Privacy note</p>
+            <p className="mt-2 text-sm leading-6 text-ara-primary">
               Seeker private notes are intentionally not shown here. This page
               shows the submitted application package and review notes only.
             </p>

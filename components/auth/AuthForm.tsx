@@ -113,7 +113,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
           <div className="relative flex h-full flex-col justify-between">
             <div>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white shadow-lg shadow-black/20">
+                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white shadow-lg shadow-slate-900/10">
                   <Image
                     src="/AraSkills-Logo.png"
                     alt={`${siteConfig.name} logo`}
@@ -245,13 +245,13 @@ export default function AuthForm({ mode }: AuthFormProps) {
               </label>
 
               {error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+                <div className="rounded-lg border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary">
                   {error}
                 </div>
               )}
 
               {successMessage && (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-700">
+                <div className="rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary">
                   {successMessage}
                 </div>
               )}
@@ -285,7 +285,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   Already have an account?{' '}
                   <Link
                     href="/auth/sign-in"
-                    className="font-bold text-orange-700 hover:text-orange-800"
+                    className="font-bold text-ara-blue hover:underline"
                   >
                     Sign in
                   </Link>
@@ -295,7 +295,7 @@ export default function AuthForm({ mode }: AuthFormProps) {
                   Need an account?{' '}
                   <Link
                     href="/auth/sign-up"
-                    className="font-bold text-orange-700 hover:text-orange-800"
+                    className="font-bold text-ara-blue hover:underline"
                   >
                     Create one
                   </Link>
@@ -320,7 +320,7 @@ function AuthMiniStat({
 }) {
   return (
     <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
-      <div className="flex items-center gap-2 text-orange-700">
+      <div className="flex items-center gap-2 text-ara-blue">
         <span className="flex h-7 w-7 items-center justify-center rounded-md bg-orange-100">
           {icon}
         </span>

@@ -196,7 +196,7 @@ export default function AdminEmployerEditForm({
     <form onSubmit={handleSubmit} className="content-panel">
       <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
         <div className="flex items-start gap-4">
-          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+          <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
             <Building2 className="h-7 w-7" />
           </div>
 
@@ -243,7 +243,7 @@ export default function AdminEmployerEditForm({
             </p>
           </div>
 
-          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white text-xl font-bold text-orange-700 shadow-sm">
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl bg-white text-xl font-bold text-ara-blue shadow-sm">
             {verificationScore}%
           </div>
         </div>
@@ -338,7 +338,7 @@ export default function AdminEmployerEditForm({
 
       <div className="mt-10 border-t border-slate-200 pt-8">
         <div className="flex items-center gap-3">
-          <ExternalLink className="h-5 w-5 text-orange-600" />
+          <ExternalLink className="h-5 w-5 text-ara-blue" />
           <h3 className="text-2xl font-bold tracking-tight text-slate-950">
             Social links
           </h3>
@@ -369,7 +369,7 @@ export default function AdminEmployerEditForm({
 
       <div className="mt-10 border-t border-slate-200 pt-8">
         <div className="flex items-center gap-3">
-          <ShieldCheck className="h-5 w-5 text-orange-600" />
+          <ShieldCheck className="h-5 w-5 text-ara-blue" />
           <h3 className="text-2xl font-bold tracking-tight text-slate-950">
             Verification and visibility
           </h3>
@@ -398,13 +398,13 @@ export default function AdminEmployerEditForm({
       </div>
 
       {error && (
-        <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-ara-primary">
           {error}
         </div>
       )}
 
       {success && (
-        <div className="mt-8 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+        <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-ara-primary">
           {success}
         </div>
       )}
@@ -462,7 +462,7 @@ function AdminCheckbox({
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="mt-1 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+        className="mt-1 rounded border-slate-300 text-ara-blue focus:ring-orange-500"
       />
 
       <span>
@@ -488,7 +488,7 @@ function VerificationChecklistItem({
     <div className="rounded-2xl border border-slate-200 bg-white p-4">
       <div className="flex items-start gap-3">
         {complete ? (
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
         ) : (
           <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
         )}

@@ -272,7 +272,7 @@ function PipelineStat({ label, value }: { label: string; value: number }) {
         {label}
       </p>
 
-      <p className="mt-1 text-3xl font-bold text-orange-600">{value}</p>
+      <p className="mt-1 text-3xl font-bold text-ara-blue">{value}</p>
     </div>
   )
 }
@@ -294,7 +294,7 @@ function PipelineStageSummary({
           <p className="mt-1 text-sm leading-6 text-slate-500">{description}</p>
         </div>
 
-        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-orange-700">
+        <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-orange-100 text-sm font-bold text-ara-blue">
           {count}
         </span>
       </div>
@@ -340,7 +340,7 @@ function PipelineGroup({
       ) : (
         <div className="mt-6 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <CheckCircle2 className="h-6 w-6" />
             </div>
 
@@ -382,9 +382,9 @@ function ProgramPipelineCard({
               <span
                 className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
                   followUp.tone === 'danger'
-                    ? 'bg-red-50 text-red-700 ring-1 ring-red-200'
+                    ? 'bg-orange-50 text-ara-primary ring-1 ring-orange-200'
                     : followUp.tone === 'warning'
-                      ? 'bg-orange-50 text-orange-700 ring-1 ring-orange-200'
+                      ? 'bg-orange-50 text-ara-blue ring-1 ring-orange-200'
                       : 'bg-slate-100 text-slate-700'
                 }`}
               >
@@ -397,7 +397,7 @@ function ProgramPipelineCard({
               </span>
             </div>
 
-            <h4 className="mt-4 text-2xl font-bold text-slate-950 transition group-hover:text-orange-700">
+            <h4 className="mt-4 text-2xl font-bold text-slate-950 transition group-hover:text-ara-blue">
               {item.name}
             </h4>
 
@@ -407,7 +407,7 @@ function ProgramPipelineCard({
           </div>
 
           <div className="rounded-full bg-white p-3 ring-1 ring-slate-200 transition group-hover:ring-orange-200">
-            <ArrowRight className="h-5 w-5 text-slate-700 group-hover:text-orange-700" />
+            <ArrowRight className="h-5 w-5 text-slate-700 group-hover:text-ara-blue" />
           </div>
         </div>
       </Link>
@@ -438,11 +438,11 @@ function ProgramPipelineCard({
 
       {item.nextAction && (
         <div className="mt-4 rounded-2xl border border-orange-200 bg-orange-50 p-4">
-          <p className="text-xs font-semibold uppercase tracking-wide text-orange-900">
+          <p className="text-xs font-semibold uppercase tracking-wide text-ara-primary">
             Next action
           </p>
 
-          <p className="mt-1 text-sm font-semibold leading-6 text-orange-900">
+          <p className="mt-1 text-sm font-semibold leading-6 text-ara-primary">
             {item.nextAction}
           </p>
         </div>
@@ -461,7 +461,7 @@ function ProgramPipelineCard({
         <div className="mt-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={`/programs/${item.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+            className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
           >
             View program
             <GraduationCap className="h-4 w-4" />

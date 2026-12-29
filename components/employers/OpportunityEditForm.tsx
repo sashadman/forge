@@ -180,7 +180,7 @@ export default function OpportunityEditForm({
       <form onSubmit={handleSubmit} className="content-panel">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-start">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <BriefcaseBusiness className="h-7 w-7" />
             </div>
 
@@ -343,13 +343,13 @@ export default function OpportunityEditForm({
         </div>
 
         {error && (
-          <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+          <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm text-ara-primary">
             {error}
           </div>
         )}
 
         {success && (
-          <div className="mt-8 rounded-2xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-700">
+          <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-ara-primary">
             {success}
           </div>
         )}
@@ -367,14 +367,14 @@ export default function OpportunityEditForm({
       </form>
 
       {opportunity.is_active && (
-        <section className="content-panel border-red-200">
+        <section className="content-panel border-orange-200">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-red-100 text-red-700">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-ara-primary">
               <AlertTriangle className="h-7 w-7" />
             </div>
 
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wide text-red-600">
+              <p className="text-sm font-semibold uppercase tracking-wide text-ara-primary">
                 Deactivate listing
               </p>
 
@@ -388,7 +388,7 @@ export default function OpportunityEditForm({
               </p>
 
               {confirmDeactivate && (
-                <div className="mt-5 rounded-2xl border border-red-200 bg-red-50 p-4 text-sm text-red-700">
+                <div className="mt-5 rounded-2xl border border-orange-200 bg-orange-50 p-4 text-sm text-ara-primary">
                   Click deactivate again to confirm.
                 </div>
               )}
@@ -397,7 +397,7 @@ export default function OpportunityEditForm({
                 type="button"
                 onClick={deactivateListing}
                 disabled={deactivating}
-                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-red-100 px-6 py-3 font-semibold text-ara-primary transition hover:bg-red-200 disabled:cursor-not-allowed disabled:opacity-60"
+                className="mt-6 inline-flex items-center justify-center gap-2 rounded-full bg-orange-100 px-6 py-3 font-semibold text-ara-primary transition hover:bg-orange-200 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {deactivating ? 'Deactivating...' : 'Deactivate listing'}
               </button>

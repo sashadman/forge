@@ -83,7 +83,7 @@ export default function ProviderProgramUpdateRequestForm({
   return (
     <form onSubmit={handleSubmit} className="content-panel">
       <div className="flex items-start gap-4">
-        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+        <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
           <FileText className="h-7 w-7" />
         </div>
 
@@ -224,7 +224,7 @@ export default function ProviderProgramUpdateRequestForm({
       </div>
 
       {error && (
-        <div className="mt-8 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+        <div className="mt-8 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary">
           {error}
         </div>
       )}

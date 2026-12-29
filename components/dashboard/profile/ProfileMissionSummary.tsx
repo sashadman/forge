@@ -38,7 +38,7 @@ export default function ProfileMissionSummary({
 
   return (
     <section className="rounded-[2rem] border border-slate-200 bg-white/95 p-6 shadow-sm">
-      <p className="text-xs font-black uppercase tracking-[0.25em] text-orange-700">
+      <p className="text-xs font-black uppercase tracking-[0.25em] text-ara-blue">
         Current profile loadout
       </p>
 

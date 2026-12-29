@@ -47,7 +47,7 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
               height: isLarge ? '60px' : '52px',
               borderRadius: '16px',
               background: 'var(--blue-muted)',
-              border: `1px solid var(--border-mid)`,
+              border: '1px solid var(--border-mid)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -71,7 +71,7 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
               justifyContent: 'center',
               color: 'var(--text-secondary)',
               flexShrink: 0,
-              transition: 'background 200ms, border-color 200ms, color 200ms',
+
             }}
           >
             <ArrowRight style={{ width: '18px', height: '18px' }} />
@@ -91,7 +91,7 @@ export default function RoleCard({ role }: { role: RoleCardData }) {
               textTransform: 'uppercase',
               color: 'var(--text-primary)',
               background: 'var(--blue-muted)',
-              border: `1px solid var(--border-mid)`,
+              border: '1px solid var(--border-mid)',
               borderRadius: '6px',
               padding: '3px 8px',
               marginBottom: '14px',

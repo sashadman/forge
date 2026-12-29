@@ -54,7 +54,7 @@ export default function AdminOpportunityReviewCard({
             </span>
 
             {opportunity.review_due && (
-              <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-red-700 ring-1 ring-red-200">
+              <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary ring-1 ring-orange-200">
                 Review due
               </span>
             )}
@@ -137,13 +137,13 @@ export default function AdminOpportunityReviewCard({
 
           {opportunity.quality_issues.length > 0 && (
             <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-4">
-              <p className="font-semibold text-orange-900">Quality gaps</p>
+              <p className="font-semibold text-ara-primary">Quality gaps</p>
 
               <div className="mt-3 flex flex-wrap gap-2">
                 {opportunity.quality_issues.slice(0, 6).map((issue) => (
                   <span
                     key={issue}
-                    className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-orange-800 ring-1 ring-orange-200"
+                    className="rounded-full bg-white px-3 py-1 text-xs font-semibold text-ara-primary ring-1 ring-orange-200"
                   >
                     {issue}
                   </span>
@@ -202,7 +202,7 @@ export default function AdminOpportunityReviewCard({
 
           <span className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600">
             {strongQuality ? (
-              <ShieldCheck className="h-4 w-4 text-orange-600" />
+              <ShieldCheck className="h-4 w-4 text-ara-blue" />
             ) : (
               <AlertCircle className="h-4 w-4 text-slate-500" />
             )}
@@ -225,7 +225,7 @@ function MiniCheck({
     <div className="rounded-2xl border border-slate-200 bg-white p-3">
       <div className="flex items-center gap-2">
         {complete ? (
-          <CheckCircle2 className="h-4 w-4 text-orange-600" />
+          <CheckCircle2 className="h-4 w-4 text-ara-blue" />
         ) : (
           <AlertCircle className="h-4 w-4 text-slate-400" />
         )}

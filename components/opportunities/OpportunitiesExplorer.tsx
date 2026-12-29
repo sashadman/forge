@@ -209,7 +209,7 @@ export default function OpportunitiesExplorer({
               type="checkbox"
               checked={verifiedOnly}
               onChange={(event) => setVerifiedOnly(event.target.checked)}
-              className="rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+              className="rounded border-slate-300 text-ara-blue focus:ring-orange-500"
             />
             Verified employer only
           </label>
@@ -258,22 +258,22 @@ export default function OpportunitiesExplorer({
 
                         <span className="trust-badge">
                           {externalOpportunity ? (
-                            <ExternalLink className="h-3.5 w-3.5 text-orange-600" />
+                            <ExternalLink className="h-3.5 w-3.5 text-ara-blue" />
                           ) : (
-                            <ShieldCheck className="h-3.5 w-3.5 text-orange-600" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-ara-blue" />
                           )}
                           {trustLabel}
                         </span>
 
                         {opportunity.employerVerified && !externalOpportunity && (
                           <span className="trust-badge">
-                            <ShieldCheck className="h-3.5 w-3.5 text-orange-600" />
+                            <ShieldCheck className="h-3.5 w-3.5 text-ara-blue" />
                             Direct employer listing
                           </span>
                         )}
                       </div>
 
-                      <h3 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 transition group-hover:text-orange-700">
+                      <h3 className="mt-4 text-2xl font-bold tracking-tight text-slate-950 transition group-hover:text-ara-blue">
                         {opportunity.title}
                       </h3>
 
@@ -343,7 +343,7 @@ export default function OpportunitiesExplorer({
                   <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
                     <Link
                       href={opportunity.href}
-                      className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+                      className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
                     >
                       {outbound ? 'View and apply on employer site' : 'View listing'}
                       {outbound ? <ExternalLink className="h-4 w-4" /> : <ArrowRight className="h-4 w-4" />}
@@ -377,7 +377,7 @@ export default function OpportunitiesExplorer({
         </div>
       ) : opportunities.length > 0 ? (
         <div className="card border-dashed p-10 text-center">
-          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+          <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
             <Search className="h-8 w-8" />
           </div>
 
@@ -397,7 +397,7 @@ export default function OpportunitiesExplorer({
       ) : unavailable ? null : (
         <div className="card border-dashed p-10">
           <div className="mx-auto max-w-3xl text-center">
-            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <ClipboardList className="h-8 w-8" />
             </div>
 

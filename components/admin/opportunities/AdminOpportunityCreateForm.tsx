@@ -140,7 +140,7 @@ export default function AdminOpportunityCreateForm({
   if (employers.length === 0) {
     return (
       <div className="content-panel">
-        <BriefcaseBusiness className="h-10 w-10 text-orange-600" />
+        <BriefcaseBusiness className="h-10 w-10 text-ara-blue" />
 
         <h2 className="mt-5 text-2xl font-bold text-slate-950">
           Add an employer first
@@ -171,7 +171,7 @@ export default function AdminOpportunityCreateForm({
       <section className="content-panel">
         <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-start">
           <div className="flex items-start gap-4">
-            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <BriefcaseBusiness className="h-7 w-7" />
             </div>
 
@@ -371,7 +371,7 @@ export default function AdminOpportunityCreateForm({
         <aside className="space-y-6">
           <section className="content-panel">
             <div className="flex items-center gap-3">
-              <ShieldCheck className="h-6 w-6 text-orange-600" />
+              <ShieldCheck className="h-6 w-6 text-ara-blue" />
 
               <div>
                 <p className="eyebrow">Quality control</p>
@@ -388,8 +388,8 @@ export default function AdminOpportunityCreateForm({
 
             <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50 p-4">
               <div className="flex items-start gap-3">
-                <Info className="mt-0.5 h-5 w-5 shrink-0 text-orange-700" />
-                <p className="text-sm leading-6 text-orange-900">
+                <Info className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
+                <p className="text-sm leading-6 text-ara-primary">
                   Keep new listings inactive unless you are ready for seekers to
                   see them publicly.
                 </p>
@@ -427,7 +427,7 @@ export default function AdminOpportunityCreateForm({
                 type="checkbox"
                 checked={isActive}
                 onChange={(event) => setIsActive(event.target.checked)}
-                className="mt-1 rounded border-slate-300 text-orange-600 focus:ring-orange-500"
+                className="mt-1 rounded border-slate-300 text-ara-blue focus:ring-orange-500"
               />
 
               <span>
@@ -461,7 +461,7 @@ export default function AdminOpportunityCreateForm({
                   href={selectedSource.website_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+                  className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
                 >
                   Open source
                   <ExternalLink className="h-4 w-4" />
@@ -480,7 +480,7 @@ export default function AdminOpportunityCreateForm({
                 </p>
                 <Link
                   href="/admin/opportunity-sources"
-                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+                  className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
                 >
                   Manage sources
                   <Database className="h-4 w-4" />
@@ -490,7 +490,7 @@ export default function AdminOpportunityCreateForm({
           </section>
 
           {error && (
-            <p className="rounded-2xl bg-red-50 px-4 py-3 text-sm font-semibold text-red-700 ring-1 ring-red-100">
+            <p className="rounded-2xl bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary ring-1 ring-orange-100">
               {error}
             </p>
           )}

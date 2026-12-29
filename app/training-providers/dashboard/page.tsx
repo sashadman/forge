@@ -118,8 +118,8 @@ function getStatusConfig(status: ProviderClaimStatus) {
     return {
       label: 'Approved',
       icon: CheckCircle2,
-      panelClass: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-      iconClass: 'bg-emerald-100 text-emerald-700',
+      panelClass: 'border-blue-200 bg-blue-50 text-ara-primary',
+      iconClass: 'bg-blue-100 text-ara-primary',
       message:
         'Your request was approved. If an admin created your provider workspace, it appears below.',
     }
@@ -129,8 +129,8 @@ function getStatusConfig(status: ProviderClaimStatus) {
     return {
       label: 'Needs more information',
       icon: AlertCircle,
-      panelClass: 'border-orange-200 bg-orange-50 text-orange-800',
-      iconClass: 'bg-orange-100 text-orange-700',
+      panelClass: 'border-orange-200 bg-orange-50 text-ara-primary',
+      iconClass: 'bg-ara-orange-muted text-ara-primary',
       message:
         'An admin needs more information before approving this provider request. Review the admin notes and submit a clearer request if needed.',
     }
@@ -140,8 +140,8 @@ function getStatusConfig(status: ProviderClaimStatus) {
     return {
       label: 'Rejected',
       icon: AlertCircle,
-      panelClass: 'border-red-200 bg-red-50 text-red-800',
-      iconClass: 'bg-red-100 text-red-700',
+      panelClass: 'border-orange-200 bg-orange-50 text-ara-primary',
+      iconClass: 'bg-orange-100 text-ara-primary',
       message:
         'This request was not approved. You can review the notes and submit a new request with stronger evidence if appropriate.',
     }
@@ -380,7 +380,7 @@ export default async function TrainingProviderDashboardPage() {
                 {activeProviderProfiles.map((providerProfile) => (
                   <div key={providerProfile.id} className="mini-card">
                     <div className="flex items-start gap-4">
-                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                      <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                         <Building2 className="h-6 w-6" />
                       </div>
 
@@ -414,7 +414,7 @@ export default async function TrainingProviderDashboardPage() {
                             href={providerProfile.website_url}
                             target="_blank"
                             rel="noreferrer"
-                            className="mt-3 inline-flex text-sm font-semibold text-orange-700 hover:text-orange-800"
+                            className="mt-3 inline-flex text-sm font-semibold text-ara-blue hover:underline"
                           >
                             {providerProfile.website_url}
                           </a>
@@ -428,7 +428,7 @@ export default async function TrainingProviderDashboardPage() {
           ) : (
             <section className="mt-8 content-panel">
               <div className="flex items-start gap-4">
-                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                   <FileCheck2 className="h-7 w-7" />
                 </div>
 
@@ -518,7 +518,7 @@ function ProviderMetricCard({
 }) {
   return (
     <div className="content-panel">
-      <div className="text-orange-600">{icon}</div>
+      <div className="text-ara-blue">{icon}</div>
 
       <p className="eyebrow mt-5">{label}</p>
 
@@ -592,7 +592,7 @@ function ProviderActionCard({
       href={href}
       className="group card card-hover p-6"
     >
-      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+      <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
         {icon}
       </div>
 
@@ -605,7 +605,7 @@ function ProviderActionCard({
 
       <p className="muted-text mt-3">{description}</p>
 
-      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-orange-700 transition group-hover:text-orange-800">
+      <span className="mt-6 inline-flex items-center gap-2 font-semibold text-ara-blue transition group-hover:text-ara-primary">
         {action}
         <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" />
       </span>

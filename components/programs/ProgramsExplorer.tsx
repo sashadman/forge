@@ -327,7 +327,7 @@ export default function ProgramsExplorer({
               )
 
               const cardIcon = (
-                <GraduationCap className="h-8 w-8 shrink-0 text-orange-500" />
+                <GraduationCap className="h-8 w-8 shrink-0 text-ara-blue" />
               )
 
               const cardMeta = (

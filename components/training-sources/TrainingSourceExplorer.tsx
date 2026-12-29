@@ -302,7 +302,7 @@ export default function TrainingSourceExplorer({
                   href={source.program_index_url || source.base_url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+                  className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
                 >
                   View official source
                   <ArrowRight className="h-4 w-4" />

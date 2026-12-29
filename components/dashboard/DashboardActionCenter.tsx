@@ -174,9 +174,9 @@ export default function DashboardActionCenter({
                       <span
                         className={`inline-flex items-center gap-1 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide ${
                           urgency.tone === 'danger'
-                            ? 'bg-red-50 text-red-700 ring-1 ring-red-200'
+                            ? 'bg-orange-50 text-ara-primary ring-1 ring-orange-200'
                             : urgency.tone === 'warning'
-                              ? 'bg-orange-50 text-orange-700 ring-1 ring-orange-200'
+                              ? 'bg-orange-50 text-ara-blue ring-1 ring-orange-200'
                               : 'bg-slate-100 text-slate-700'
                         }`}
                       >
@@ -190,7 +190,7 @@ export default function DashboardActionCenter({
                       </span>
                     </div>
 
-                    <h3 className="mt-4 text-xl font-bold text-slate-950 transition group-hover:text-orange-700">
+                    <h3 className="mt-4 text-xl font-bold text-slate-950 transition group-hover:text-ara-blue">
                       {item.title}
                     </h3>
 
@@ -208,7 +208,7 @@ export default function DashboardActionCenter({
                     )}
                   </div>
 
-                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700">
+                  <div className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue">
                     Open
                     <ArrowRight className="h-4 w-4" />
                   </div>
@@ -220,7 +220,7 @@ export default function DashboardActionCenter({
       ) : (
         <div className="mt-8 rounded-3xl border border-dashed border-slate-300 bg-slate-50 p-6">
           <div className="flex items-start gap-4">
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+            <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
               <CheckCircle2 className="h-6 w-6" />
             </div>
 
@@ -248,7 +248,7 @@ function ActionStat({ label, value }: { label: string; value: number }) {
         {label}
       </p>
 
-      <p className="mt-1 text-2xl font-bold text-orange-600">{value}</p>
+      <p className="mt-1 text-2xl font-bold text-ara-blue">{value}</p>
     </div>
   )
 }

@@ -21,7 +21,7 @@ export default function DashboardEmptyState({
     <div className="empty-state-panel mt-8">
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="flex items-start gap-4">
-          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-orange-100 text-orange-700 ring-1 ring-orange-200">
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary ring-1 ring-orange-200">
             <CheckCircle2 className="h-6 w-6" />
           </div>
 

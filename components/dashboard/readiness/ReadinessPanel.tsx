@@ -136,9 +136,9 @@ export default function ReadinessPanel({
           <div className="rounded-2xl bg-slate-50 p-4 ring-1 ring-slate-200 lg:min-w-56">
             <div className="flex items-center gap-2">
               {readinessLevel === 'standout' || readinessLevel === 'ready' ? (
-                <ShieldCheck className="h-5 w-5 text-green-600" />
+                <ShieldCheck className="h-5 w-5 text-ara-primary" />
               ) : (
-                <CheckCircle2 className="h-5 w-5 text-orange-600" />
+                <CheckCircle2 className="h-5 w-5 text-ara-blue" />
               )}
 
               <p className="font-semibold text-slate-950">
@@ -251,7 +251,7 @@ function ReadinessSummaryCard({
         {label}
       </p>
 
-      <p className="mt-2 text-2xl font-bold text-orange-600">{value}</p>
+      <p className="mt-2 text-2xl font-bold text-ara-blue">{value}</p>
 
       <p className="mt-1 text-sm text-slate-600">{description}</p>
     </div>

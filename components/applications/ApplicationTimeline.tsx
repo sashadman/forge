@@ -18,7 +18,7 @@ export default function ApplicationTimeline({
   return (
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
       <div className="flex items-center gap-2">
-        <Clock className="h-4 w-4 text-orange-600" />
+        <Clock className="h-4 w-4 text-ara-blue" />
         <p className="font-semibold text-slate-950">Application timeline</p>
       </div>
 

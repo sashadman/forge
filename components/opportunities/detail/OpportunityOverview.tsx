@@ -23,7 +23,7 @@ export default function OpportunityOverview({
           <div className="mt-5 grid gap-3">
             {opportunity.benefits.map((benefit) => (
               <div key={benefit} className="mini-card flex gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
 
                 <p className="leading-7 text-slate-700">{benefit}</p>
               </div>

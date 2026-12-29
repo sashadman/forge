@@ -114,7 +114,7 @@ export default async function NewEmployerJobPage() {
           >
             <div className="mb-8 rounded-lg border border-orange-200 bg-orange-50 p-4">
               <div className="flex items-start gap-3">
-                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-700" />
+                <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
                 <p className="text-sm font-semibold leading-6 text-slate-800">
                   Direct employer jobs should be real openings with clear pay,
                   location, requirements, and current application instructions.

@@ -68,9 +68,9 @@ function getStatusBadgeClass(status: string) {
     case 'approved':
       return 'badge-orange'
     case 'rejected':
-      return 'rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-red-700 ring-1 ring-red-200'
+      return 'rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary ring-1 ring-orange-200'
     case 'submitted':
-      return 'rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-blue-700 ring-1 ring-blue-200'
+      return 'rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-blue ring-1 ring-blue-200'
     default:
       return 'badge-slate'
   }
@@ -222,13 +222,13 @@ export default function AdminEmployerOpportunitySubmissionCard({
           )}
 
           {message && (
-            <div className="mt-6 rounded-2xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm font-semibold text-emerald-800">
+            <div className="mt-6 rounded-2xl border border-blue-200 bg-blue-50 px-4 py-3 text-sm font-semibold text-ara-primary">
               {message}
             </div>
           )}
 
           {error && (
-            <div className="mt-6 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-semibold text-red-700">
+            <div className="mt-6 rounded-2xl border border-orange-200 bg-orange-50 px-4 py-3 text-sm font-semibold text-ara-primary">
               {error}
             </div>
           )}
@@ -300,7 +300,7 @@ export default function AdminEmployerOpportunitySubmissionCard({
             <button
               type="submit"
               disabled={working}
-              className="inline-flex items-center gap-2 rounded-full border border-red-200 bg-red-50 px-5 py-3 text-sm font-bold text-red-700 transition hover:bg-red-100 disabled:cursor-not-allowed disabled:opacity-60"
+              className="inline-flex items-center gap-2 rounded-full border border-orange-200 bg-orange-50 px-5 py-3 text-sm font-bold text-ara-primary transition hover:bg-orange-100 disabled:cursor-not-allowed disabled:opacity-60"
             >
               {working ? 'Working...' : 'Reject submission'}
               <XCircle className="h-4 w-4" />
@@ -323,7 +323,7 @@ function MiniCheck({
     <div className="rounded-2xl border border-slate-200 bg-white p-3">
       <div className="flex items-center gap-2">
         {complete ? (
-          <CheckCircle2 className="h-4 w-4 text-orange-600" />
+          <CheckCircle2 className="h-4 w-4 text-ara-blue" />
         ) : (
           <AlertCircle className="h-4 w-4 text-slate-400" />
         )}

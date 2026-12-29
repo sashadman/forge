@@ -234,15 +234,15 @@ export default async function TrainingProviderProgramsPage() {
                         </div>
 
                         {isClaimedPublicRecord && (
-                          <div className="mt-5 rounded-2xl border border-emerald-200 bg-emerald-50 p-4">
+                          <div className="mt-5 rounded-2xl border border-blue-200 bg-blue-50 p-4">
                             <div className="flex items-start gap-3">
-                              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700" />
+                              <ShieldCheck className="mt-0.5 h-5 w-5 shrink-0 text-ara-primary" />
                               <div>
-                                <p className="text-sm font-bold text-emerald-900">
+                                <p className="text-sm font-bold text-ara-primary">
                                   Connected claimed listing
                                 </p>
 
-                                <p className="mt-1 text-sm leading-6 text-emerald-800">
+                                <p className="mt-1 text-sm leading-6 text-ara-primary">
                                   This public listing is now connected to your
                                   provider workspace. Public edits still require
                                   admin review.
@@ -254,11 +254,11 @@ export default async function TrainingProviderProgramsPage() {
 
                         {program.review_notes && (
                           <div className="mt-5 rounded-2xl border border-orange-200 bg-orange-50 p-4">
-                            <p className="text-sm font-bold text-orange-900">
+                            <p className="text-sm font-bold text-ara-primary">
                               Admin review notes
                             </p>
 
-                            <p className="mt-2 text-sm leading-6 text-orange-800">
+                            <p className="mt-2 text-sm leading-6 text-ara-primary">
                               {program.review_notes}
                             </p>
                           </div>
@@ -295,7 +295,7 @@ export default async function TrainingProviderProgramsPage() {
               })
             ) : (
               <section className="content-panel text-center">
-                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+                <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                   <GraduationCap className="h-8 w-8" />
                 </div>
 

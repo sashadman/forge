@@ -248,7 +248,7 @@ export default async function AdminEmployersPage() {
 
                           <span className="inline-flex items-center justify-center gap-2 rounded-full border border-slate-200 bg-white px-5 py-3 text-sm font-semibold text-slate-600">
                             {employer.is_verified ? (
-                              <ShieldCheck className="h-4 w-4 text-orange-600" />
+                              <ShieldCheck className="h-4 w-4 text-ara-blue" />
                             ) : (
                               <AlertCircle className="h-4 w-4 text-slate-500" />
                             )}
@@ -301,7 +301,7 @@ function MiniCheck({
     <div className="rounded-2xl border border-slate-200 bg-white p-3">
       <div className="flex items-center gap-2">
         {complete ? (
-          <CheckCircle2 className="h-4 w-4 text-orange-600" />
+          <CheckCircle2 className="h-4 w-4 text-ara-blue" />
         ) : (
           <AlertCircle className="h-4 w-4 text-slate-400" />
         )}

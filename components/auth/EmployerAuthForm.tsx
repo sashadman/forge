@@ -127,7 +127,7 @@ export default function EmployerAuthForm({ mode }: EmployerAuthFormProps) {
           <div className="relative flex h-full flex-col justify-between">
             <div>
               <div className="flex items-center gap-3">
-                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white shadow-lg shadow-black/20">
+                <div className="flex h-12 w-12 items-center justify-center overflow-hidden rounded-lg bg-white shadow-lg shadow-slate-900/10">
                   <Image
                     src="/AraSkills-Logo.png"
                     alt={`${siteConfig.name} logo`}
@@ -275,13 +275,13 @@ export default function EmployerAuthForm({ mode }: EmployerAuthFormProps) {
               </label>
 
               {error && (
-                <div className="rounded-lg border border-red-200 bg-red-50 p-4 text-sm font-semibold text-red-700">
+                <div className="rounded-lg border border-orange-200 bg-orange-50 p-4 text-sm font-semibold text-ara-primary">
                   {error}
                 </div>
               )}
 
               {notice && (
-                <div className="rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">
+                <div className="rounded-lg border border-blue-200 bg-blue-50 p-4 text-sm font-semibold text-ara-primary">
                   {notice}
                 </div>
               )}
@@ -311,7 +311,7 @@ export default function EmployerAuthForm({ mode }: EmployerAuthFormProps) {
                   Already have an employer account?{' '}
                   <Link
                     href="/employers/sign-in"
-                    className="font-bold text-orange-700 hover:text-orange-800"
+                    className="font-bold text-ara-blue hover:underline"
                   >
                     Sign in
                   </Link>
@@ -321,7 +321,7 @@ export default function EmployerAuthForm({ mode }: EmployerAuthFormProps) {
                   Need an employer account?{' '}
                   <Link
                     href="/employers/sign-up"
-                    className="font-bold text-orange-700 hover:text-orange-800"
+                    className="font-bold text-ara-blue hover:underline"
                   >
                     Create one
                   </Link>

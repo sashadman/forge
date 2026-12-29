@@ -36,7 +36,7 @@ export default async function DashboardCareerPathsPage() {
         <div className="section-shell pt-8">
           <div className="mb-8 rounded-[2rem] border border-slate-200 bg-white p-6 shadow-sm">
             <div className="flex items-center gap-3">
-              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-orange-100 text-orange-700">
+              <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-ara-orange-muted text-ara-primary">
                 <Map className="h-6 w-6" />
               </div>
               <div>

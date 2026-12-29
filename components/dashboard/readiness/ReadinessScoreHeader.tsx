@@ -31,7 +31,7 @@ export default function ReadinessScoreHeader({
           />
 
           <div className="relative flex h-20 w-20 flex-col items-center justify-center rounded-full bg-white">
-            <p className="text-3xl font-bold text-orange-600">{percentage}</p>
+            <p className="text-3xl font-bold text-ara-blue">{percentage}</p>
             <p className="text-xs font-semibold text-slate-500">%</p>
           </div>
         </div>
@@ -39,14 +39,14 @@ export default function ReadinessScoreHeader({
         <div className="flex-1">
           <div className="flex items-center gap-2">
             {percentage === 100 ? (
-              <ShieldCheck className="h-5 w-5 text-emerald-600" />
+              <ShieldCheck className="h-5 w-5 text-ara-primary" />
             ) : percentage >= 80 ? (
-              <CheckCircle2 className="h-5 w-5 text-green-600" />
+              <CheckCircle2 className="h-5 w-5 text-ara-primary" />
             ) : (
-              <AlertCircle className="h-5 w-5 text-orange-600" />
+              <AlertCircle className="h-5 w-5 text-ara-blue" />
             )}
 
-            <p className="font-semibold text-orange-700">{config.label}</p>
+            <p className="font-semibold text-ara-blue">{config.label}</p>
           </div>
 
           <h2 className="mt-3 text-2xl font-bold tracking-tight text-slate-950">
@@ -68,7 +68,7 @@ export default function ReadinessScoreHeader({
             </span>
 
             {remaining > 0 && (
-              <span className="font-semibold text-orange-700">
+              <span className="font-semibold text-ara-blue">
                 {remaining} remaining
               </span>
             )}

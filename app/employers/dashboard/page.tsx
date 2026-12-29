@@ -66,7 +66,7 @@ function getSubmissionStatusMeta(status: string) {
     case 'rejected':
       return {
         label: 'Needs revision',
-        className: 'rounded-full bg-red-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-red-700 ring-1 ring-red-200',
+        className: 'rounded-full bg-orange-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-primary ring-1 ring-orange-200',
         icon: <XCircle className="h-4 w-4" />,
         description: 'Reviewed by admin. Check the note and submit an improved listing.',
       }
@@ -88,7 +88,7 @@ function getSubmissionStatusMeta(status: string) {
     default:
       return {
         label: 'Submitted',
-        className: 'rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-blue-700 ring-1 ring-blue-200',
+        className: 'rounded-full bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wide text-ara-blue ring-1 ring-blue-200',
         icon: <Clock3 className="h-4 w-4" />,
         description: 'Waiting for admin review before it can appear publicly.',
       }
@@ -405,7 +405,7 @@ export default async function EmployerDashboardPage() {
                     </h3>
                   </div>
 
-                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-lg font-bold text-orange-700">
+                  <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-orange-100 text-lg font-bold text-ara-blue">
                     {completenessScore}%
                   </div>
                 </div>
@@ -717,7 +717,7 @@ function EmployerMetricCard({
 }) {
   return (
     <div className="content-panel">
-      <div className="text-orange-600">{icon}</div>
+      <div className="text-ara-blue">{icon}</div>
       <p className="eyebrow mt-5">{label}</p>
       <h2
         className="mt-3 text-3xl font-bold"
@@ -791,7 +791,7 @@ function CompletenessItem({
     <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
       <div className="flex items-start gap-3">
         {complete ? (
-          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-orange-600" />
+          <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-ara-blue" />
         ) : (
           <Circle className="mt-0.5 h-5 w-5 shrink-0 text-slate-400" />
         )}

@@ -64,15 +64,15 @@ function formatLabel(value: string) {
 
 function statusBadgeClass(status: string) {
   if (status === 'approved') {
-    return 'bg-emerald-50 text-emerald-700 ring-emerald-100'
+    return 'bg-blue-50 text-ara-primary ring-blue-100'
   }
 
   if (status === 'rejected') {
-    return 'bg-red-50 text-red-700 ring-red-100'
+    return 'bg-orange-50 text-ara-primary ring-orange-100'
   }
 
   if (status === 'needs_more_info') {
-    return 'bg-orange-50 text-orange-700 ring-orange-100'
+    return 'bg-orange-50 text-ara-blue ring-orange-100'
   }
 
   return 'bg-slate-100 text-slate-700 ring-slate-200'
@@ -270,11 +270,11 @@ export default async function AdminProviderProgramsPage() {
 
                       {program.review_notes && (
                         <div className="mt-5 rounded-2xl border border-orange-200 bg-orange-50 p-4">
-                          <p className="text-sm font-bold text-orange-900">
+                          <p className="text-sm font-bold text-ara-primary">
                             Current review notes
                           </p>
 
-                          <p className="mt-2 whitespace-pre-line text-sm leading-6 text-orange-800">
+                          <p className="mt-2 whitespace-pre-line text-sm leading-6 text-ara-primary">
                             {program.review_notes}
                           </p>
                         </div>
@@ -352,7 +352,7 @@ function InfoLine({
 }) {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-orange-600">{icon}</span>
+      <span className="text-ara-blue">{icon}</span>
       <span>{value}</span>
     </div>
   )

@@ -74,19 +74,19 @@ function formatStatus(status: string) {
 
 function statusClass(status: string) {
   if (status === 'published') {
-    return 'bg-blue-50 text-blue-700 ring-blue-100'
+    return 'bg-blue-50 text-ara-blue ring-blue-100'
   }
 
   if (status === 'rejected') {
-    return 'bg-rose-50 text-rose-700 ring-rose-100'
+    return 'bg-orange-50 text-ara-primary ring-orange-100'
   }
 
   if (status === 'trusted_candidate' || status === 'approved') {
-    return 'bg-emerald-50 text-emerald-700 ring-emerald-100'
+    return 'bg-blue-50 text-ara-primary ring-blue-100'
   }
 
   if (status === 'needs_review') {
-    return 'bg-amber-50 text-amber-700 ring-amber-100'
+    return 'bg-orange-50 text-ara-primary ring-orange-100'
   }
 
   return 'bg-slate-100 text-slate-700 ring-slate-200'
@@ -199,7 +199,7 @@ export default async function CandidateDetailPage({
           <section className="mt-8">
             <Link
               href="/admin/program-candidates"
-              className="inline-flex items-center gap-2 text-sm font-semibold text-orange-700 hover:text-orange-800"
+              className="inline-flex items-center gap-2 text-sm font-semibold text-ara-blue hover:underline"
             >
               <ArrowLeft className="h-4 w-4" />
               Back to candidate review
@@ -217,12 +217,12 @@ export default async function CandidateDetailPage({
                       {formatStatus(typedCandidate.verification_status)}
                     </span>
 
-                    <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-700 ring-1 ring-orange-100">
+                    <span className="rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-ara-blue ring-1 ring-orange-100">
                       {typedCandidate.trade_slug}
                     </span>
 
                     {typedCandidate.published_program_id && (
-                      <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100">
+                      <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-bold text-ara-blue ring-1 ring-blue-100">
                         Published
                       </span>
                     )}
@@ -378,7 +378,7 @@ export default async function CandidateDetailPage({
                         />
                         <button
                           type="submit"
-                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-rose-200 bg-rose-50 px-5 py-3 text-sm font-bold text-rose-700 transition hover:bg-rose-100"
+                          className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-orange-200 bg-orange-50 px-5 py-3 text-sm font-bold text-ara-primary transition hover:bg-orange-100"
                         >
                           <XCircle className="h-4 w-4" />
                           Reject candidate
@@ -446,7 +446,7 @@ function DetailMetricCard({
 }) {
   return (
     <div className="content-panel">
-      <div className="text-orange-600">{icon}</div>
+      <div className="text-ara-blue">{icon}</div>
       <p className="eyebrow mt-5">{eyebrow}</p>
       <h2 className="mt-3 text-2xl font-bold text-slate-950">{value}</h2>
       <p className="muted-text mt-3">{description}</p>
