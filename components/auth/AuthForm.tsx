@@ -96,8 +96,11 @@ export default function AuthForm({ mode }: AuthFormProps) {
         return
       }
 
+      const next = new URLSearchParams(window.location.search).get('next')
       router.refresh()
-      window.location.href = '/auth/redirect'
+      window.location.href = next?.startsWith('/dashboard/')
+        ? `/auth/redirect?next=${encodeURIComponent(next)}`
+        : '/auth/redirect'
     } catch (error) {
       console.error(error)
       setError('Something went wrong. Please try again.')

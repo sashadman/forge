@@ -34,6 +34,18 @@ async function checkJobsRedirect() {
   assert.equal(new URL(location, site).pathname, '/opportunities')
 }
 
+async function checkReadinessRedirect() {
+  const html = await getHtml('/career-seeker')
+  assert.match(html, /href="\/dashboard\/readiness"/)
+  const response = await fetch(new URL('/dashboard/readiness', site), { redirect: 'manual' })
+  assert.equal(response.status, 307, 'Signed-out visitors should be sent to sign in')
+  const location = response.headers.get('location')
+  assert.ok(location, 'Missing sign-in redirect for readiness')
+  const signIn = new URL(location, site)
+  assert.equal(signIn.pathname, '/auth/sign-in')
+  assert.equal(signIn.searchParams.get('next'), '/dashboard/readiness')
+}
+
 async function checkTrades() {
   const directory = await getHtml('/trades')
   for (const trade of TRADES) {
@@ -52,6 +64,7 @@ async function checkTrades() {
 }
 
 Promise.all([
+  checkReadinessRedirect(),
   checkJobsRedirect(),
   checkDirectory('/programs', /href="\/programs\/[^"]+"/),
   checkDirectory('/opportunities', /href="(?:\/(?:opportunities|jobs)\/|https:\/\/)[^"]+"/),
